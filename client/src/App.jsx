@@ -1,0 +1,90 @@
+import { useEffect } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import ShopLayout from './components/ShopLayout';
+import AdminLayout from './components/admin/AdminLayout';
+import { useAuth } from './context/AuthContext';
+import { Spinner } from './components/ui';
+
+import Home from './pages/shop/Home';
+import Shop from './pages/shop/Shop';
+import ProductDetail from './pages/shop/ProductDetail';
+import Cart from './pages/shop/Cart';
+import Checkout from './pages/shop/Checkout';
+import OrderSuccess from './pages/shop/OrderSuccess';
+import OrderCancel from './pages/shop/OrderCancel';
+import TrackOrder from './pages/shop/TrackOrder';
+import About from './pages/shop/About';
+import Contact from './pages/shop/Contact';
+import NotFound from './pages/shop/NotFound';
+
+import Login from './pages/admin/Login';
+import Dashboard from './pages/admin/Dashboard';
+import Products from './pages/admin/Products';
+import ProductForm from './pages/admin/ProductForm';
+import Categories from './pages/admin/Categories';
+import Orders from './pages/admin/Orders';
+import OrderDetail from './pages/admin/OrderDetail';
+import SiteContent from './pages/admin/SiteContent';
+import Media from './pages/admin/Media';
+import Account from './pages/admin/Account';
+
+function RequireAdmin({ children }) {
+  const { user, checking } = useAuth();
+  const location = useLocation();
+  if (checking) return <Spinner className="h-screen" />;
+  if (!user) return <Navigate to="/admin/login" replace state={{ from: location.pathname }} />;
+  return children;
+}
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
+export default function App() {
+  return (
+    <>
+      <ScrollToTop />
+      <Routes>
+        <Route element={<ShopLayout />}>
+          <Route index element={<Home />} />
+          <Route path="shop" element={<Shop />} />
+          <Route path="product/:slug" element={<ProductDetail />} />
+          <Route path="cart" element={<Cart />} />
+          <Route path="checkout" element={<Checkout />} />
+          <Route path="order/success" element={<OrderSuccess />} />
+          <Route path="order/cancel" element={<OrderCancel />} />
+          <Route path="track" element={<TrackOrder />} />
+          <Route path="about" element={<About />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+
+        <Route path="admin/login" element={<Login />} />
+        <Route
+          path="admin"
+          element={
+            <RequireAdmin>
+              <AdminLayout />
+            </RequireAdmin>
+          }
+        >
+          <Route index element={<Dashboard />} />
+          <Route path="products" element={<Products />} />
+          <Route path="products/new" element={<ProductForm />} />
+          <Route path="products/:id" element={<ProductForm />} />
+          <Route path="categories" element={<Categories />} />
+          <Route path="orders" element={<Orders />} />
+          <Route path="orders/:id" element={<OrderDetail />} />
+          <Route path="content" element={<SiteContent />} />
+          <Route path="media" element={<Media />} />
+          <Route path="account" element={<Account />} />
+          <Route path="*" element={<Navigate to="/admin" replace />} />
+        </Route>
+      </Routes>
+    </>
+  );
+}

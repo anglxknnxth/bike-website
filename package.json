@@ -1,0 +1,16 @@
+{
+  "name": "bike-shop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Padyak Bike Co. - bicycle store with JSON database, admin CMS and Stripe checkout",
+  "scripts": {
+    "postinstall": "npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n server,client -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "seed": "npm --prefix server run seed",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

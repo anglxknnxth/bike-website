@@ -1,0 +1,54 @@
+[
+  {
+    "id": "cm9hvieubwtk",
+    "orderNumber": "PB-261203-8V3L5",
+    "customer": {
+      "name": "Angel Kenneth Reyes",
+      "email": "angelkennethreyes@gmail.com",
+      "phone": "+639957844897",
+      "address": {
+        "line1": "Antipolo City",
+        "barangay": "",
+        "city": "Antipolo City",
+        "province": "Rizal",
+        "zip": ""
+      }
+    },
+    "notes": "",
+    "items": [
+      {
+        "productId": "koxwwdfzhm9v",
+        "name": "Bundok Trail 29",
+        "slug": "bundok-trail-29",
+        "color": "Forest Green",
+        "price": 28500,
+        "qty": 1,
+        "image": "/uploads/mountain-bikes/sample-bundok-trail-29-1.svg",
+        "lineTotal": 28500
+      }
+    ],
+    "subtotal": 28500,
+    "shippingFee": 0,
+    "total": 28500,
+    "currency": "PHP",
+    "status": "paid",
+    "paymentStatus": "paid",
+    "stockDeducted": true,
+    "stripeSessionId": "cs_test_a0ai7tZlWagizkujubGp1QShvpcaa8fwu7jGvH3YIHyw2qA8s0WDDJkWtO",
+    "history": [
+      {
+        "status": "pending",
+        "at": "2026-12-02T20:34:54.771Z",
+        "note": "Order placed, waiting for payment"
+      },
+      {
+        "status": "paid",
+        "at": "2026-12-02T20:35:17.263Z",
+        "note": "Payment received via Stripe"
+      }
+    ],
+    "createdAt": "2026-12-02T20:34:54.771Z",
+    "paidAt": "2026-12-02T20:35:17.263Z",
+    "stripePaymentIntent": "pi_3UiKFDBRc9mp8OaK0XQ1PQOf"
+  }
+]

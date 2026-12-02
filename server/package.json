@@ -1,0 +1,20 @@
+{
+  "name": "bike-shop-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch-path=./routes --watch-path=./lib --watch-path=../.env --watch index.js",
+    "start": "node index.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
+    "nanoid": "^5.1.5",
+    "stripe": "^18.0.0"
+  }
+}

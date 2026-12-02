@@ -1,0 +1,11 @@
+[
+  {
+    "id": "tzmj0mcer5at",
+    "email": "admin@padyak.local",
+    "name": "Store Admin",
+    "role": "admin",
+    "passwordHash": "$2b$10$34BUkJj19pJzv.L/33BXJ.M9bJv2x7YQE32FPAlS/ebJadEfcxVPC",
+    "createdAt": "2026-11-30T16:43:16.212Z",
+    "username": "admin"
+  }
+]

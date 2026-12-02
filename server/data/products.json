@@ -1,0 +1,481 @@
+[
+  {
+    "id": "koxwwdfzhm9v",
+    "slug": "bundok-trail-29",
+    "name": "Bundok Trail 29",
+    "brand": "Padyak",
+    "price": 28500,
+    "compareAtPrice": 32000,
+    "stock": 7,
+    "featured": true,
+    "colors": [
+      "Forest Green",
+      "Matte Black"
+    ],
+    "shortDescription": "A do-it-all 29er hardtail built for Philippine trails.",
+    "description": "The Bundok Trail 29 is our best selling hardtail. Big 29 inch wheels roll over roots and rocks, the 120mm air fork keeps the front planted, and the 1x12 drivetrain gives you a gear for every climb.\n\nPerfect for first-time trail riders who want a bike they will not outgrow.",
+    "specs": {
+      "Frame": "6061 Aluminum, internal routing",
+      "Fork": "120mm air suspension, lockout",
+      "Wheel Size": "29 inch",
+      "Drivetrain": "1x12 speed",
+      "Brakes": "Hydraulic disc",
+      "Weight": "13.4 kg",
+      "Sizes": "S, M, L, XL"
+    },
+    "sku": "PB-0001",
+    "categoryId": "wfiowoa66c56",
+    "images": [
+      "/uploads/mountain-bikes/sample-bundok-trail-29-1.svg",
+      "/uploads/mountain-bikes/sample-bundok-trail-29-2.svg"
+    ],
+    "active": true,
+    "createdAt": "2026-11-30T16:53:17.714Z"
+  },
+  {
+    "id": "pscdd9599lzw",
+    "slug": "bundok-enduro-fs",
+    "name": "Bundok Enduro FS",
+    "brand": "Padyak",
+    "price": 64900,
+    "stock": 3,
+    "featured": true,
+    "colors": [
+      "Sunset Orange"
+    ],
+    "shortDescription": "Full suspension for steep, rowdy descents.",
+    "description": "Long travel, modern geometry and a dropper post as standard. The Bundok Enduro FS is made for riders who climb to earn the descent.",
+    "specs": {
+      "Frame": "Aluminum, 150mm rear travel",
+      "Fork": "160mm air, 3-position",
+      "Wheel Size": "27.5 inch",
+      "Drivetrain": "1x12 speed",
+      "Brakes": "4-piston hydraulic disc",
+      "Weight": "15.2 kg",
+      "Sizes": "M, L, XL"
+    },
+    "compareAtPrice": null,
+    "sku": "PB-0002",
+    "categoryId": "wfiowoa66c56",
+    "images": [
+      "/uploads/mountain-bikes/sample-bundok-enduro-fs-1.svg",
+      "/uploads/mountain-bikes/sample-bundok-enduro-fs-2.svg"
+    ],
+    "active": true,
+    "createdAt": "2026-11-30T15:53:17.714Z"
+  },
+  {
+    "id": "rkkk33wj6810",
+    "slug": "talampas-xc-29er",
+    "name": "Talampas XC 29er",
+    "brand": "Talampas",
+    "price": 18900,
+    "stock": 12,
+    "colors": [
+      "Ocean Blue",
+      "White"
+    ],
+    "shortDescription": "An affordable cross-country hardtail to start your trail life.",
+    "description": "Simple, reliable and light enough to enjoy. The Talampas XC is a great entry point into mountain biking with a coil fork and mechanical disc brakes.",
+    "specs": {
+      "Frame": "6061 Aluminum",
+      "Fork": "100mm coil, lockout",
+      "Wheel Size": "29 inch",
+      "Drivetrain": "2x9 speed",
+      "Brakes": "Mechanical disc",
+      "Weight": "14.6 kg",
+      "Sizes": "S, M, L"
+    },
+    "compareAtPrice": null,
+    "sku": "PB-0003",
+    "categoryId": "wfiowoa66c56",
+    "images": [
+      "/uploads/mountain-bikes/sample-talampas-xc-29er-1.svg",
+      "/uploads/mountain-bikes/sample-talampas-xc-29er-2.svg"
+    ],
+    "featured": false,
+    "active": true,
+    "createdAt": "2026-11-30T14:53:17.714Z"
+  },
+  {
+    "id": "fvm203898uyk",
+    "slug": "habagat-aero-700c",
+    "name": "Habagat Aero 700c",
+    "brand": "Habagat",
+    "price": 72000,
+    "compareAtPrice": 78000,
+    "stock": 4,
+    "featured": true,
+    "colors": [
+      "Racing Red",
+      "Stealth Black"
+    ],
+    "shortDescription": "Carbon aero road bike for speed on long flats.",
+    "description": "Aero tube shapes, a full carbon frame and fork, and 2x11 shifting. The Habagat Aero is for riders chasing faster group rides and personal records.",
+    "specs": {
+      "Frame": "Full carbon, aero profile",
+      "Fork": "Carbon, tapered",
+      "Wheel Size": "700c",
+      "Drivetrain": "2x11 speed",
+      "Brakes": "Hydraulic disc",
+      "Weight": "8.1 kg",
+      "Sizes": "50, 52, 54, 56"
+    },
+    "sku": "PB-0004",
+    "categoryId": "36f9aw9yds7h",
+    "images": [
+      "/uploads/road-bikes/sample-habagat-aero-700c-1.svg",
+      "/uploads/road-bikes/sample-habagat-aero-700c-2.svg"
+    ],
+    "active": true,
+    "createdAt": "2026-11-30T13:53:17.714Z"
+  },
+  {
+    "id": "avut4ws94vlk",
+    "slug": "kalsada-sport-700c",
+    "name": "Kalsada Sport 700c",
+    "brand": "Padyak",
+    "price": 24500,
+    "stock": 10,
+    "colors": [
+      "Teal",
+      "Silver"
+    ],
+    "shortDescription": "Comfortable endurance road bike for fitness and commuting.",
+    "description": "Relaxed geometry, smooth aluminum frame and reliable 2x8 gearing. The Kalsada Sport is perfect for your first road bike.",
+    "specs": {
+      "Frame": "6061 Aluminum",
+      "Fork": "Carbon blades",
+      "Wheel Size": "700c",
+      "Drivetrain": "2x8 speed",
+      "Brakes": "Rim caliper",
+      "Weight": "10.2 kg",
+      "Sizes": "50, 52, 54, 56"
+    },
+    "compareAtPrice": null,
+    "sku": "PB-0005",
+    "categoryId": "36f9aw9yds7h",
+    "images": [
+      "/uploads/road-bikes/sample-kalsada-sport-700c-1.svg",
+      "/uploads/road-bikes/sample-kalsada-sport-700c-2.svg"
+    ],
+    "featured": false,
+    "active": true,
+    "createdAt": "2026-11-30T12:53:17.714Z"
+  },
+  {
+    "id": "4ielodkxcaom",
+    "slug": "lakbay-gravel-grx",
+    "name": "Lakbay Gravel GRX",
+    "brand": "Lakbay",
+    "price": 45800,
+    "stock": 5,
+    "featured": true,
+    "colors": [
+      "Earth Brown",
+      "Sand"
+    ],
+    "shortDescription": "Fast on pavement, confident on dirt. Built for adventure.",
+    "description": "Wide 45mm tires, mounts for racks and bags, and a 1x11 gravel drivetrain. Ride from the city to the mountains in one trip.",
+    "specs": {
+      "Frame": "Aluminum, rack and fender mounts",
+      "Fork": "Carbon, thru-axle",
+      "Wheel Size": "700c x 45mm",
+      "Drivetrain": "1x11 speed",
+      "Brakes": "Hydraulic disc",
+      "Weight": "9.9 kg",
+      "Sizes": "S, M, L"
+    },
+    "compareAtPrice": null,
+    "sku": "PB-0006",
+    "categoryId": "95y33uu22kd9",
+    "images": [
+      "/uploads/gravel-bikes/sample-lakbay-gravel-grx-1.svg",
+      "/uploads/gravel-bikes/sample-lakbay-gravel-grx-2.svg"
+    ],
+    "active": true,
+    "createdAt": "2026-11-30T11:53:17.714Z"
+  },
+  {
+    "id": "dhrno2a2y26p",
+    "slug": "lakbay-adventure",
+    "name": "Lakbay Adventure",
+    "brand": "Lakbay",
+    "price": 29900,
+    "stock": 7,
+    "colors": [
+      "Olive"
+    ],
+    "shortDescription": "A tough, value-packed bike for touring and bikepacking.",
+    "description": "Steel frame comfort, plenty of mounts and gearing low enough for loaded climbs.",
+    "specs": {
+      "Frame": "Chromoly steel",
+      "Fork": "Steel, triple mounts",
+      "Wheel Size": "700c x 40mm",
+      "Drivetrain": "2x9 speed",
+      "Brakes": "Mechanical disc",
+      "Weight": "11.8 kg",
+      "Sizes": "S, M, L"
+    },
+    "compareAtPrice": null,
+    "sku": "PB-0007",
+    "categoryId": "95y33uu22kd9",
+    "images": [
+      "/uploads/gravel-bikes/sample-lakbay-adventure-1.svg",
+      "/uploads/gravel-bikes/sample-lakbay-adventure-2.svg"
+    ],
+    "featured": false,
+    "active": true,
+    "createdAt": "2026-11-30T10:53:17.714Z"
+  },
+  {
+    "id": "z5qwgc6wtyks",
+    "slug": "agos-e-city-250w",
+    "name": "Agos E-City 250W",
+    "brand": "Agos",
+    "price": 54000,
+    "stock": 6,
+    "featured": true,
+    "colors": [
+      "Violet",
+      "Pearl White"
+    ],
+    "shortDescription": "Pedal-assist city e-bike. Arrive fresh, skip the traffic.",
+    "description": "A 250W hub motor and removable battery give you up to 80 km of assisted range. Fenders, rack and lights included, so it is ready for the daily commute.",
+    "specs": {
+      "Frame": "Aluminum step-through",
+      "Fork": "Suspension, 60mm",
+      "Wheel Size": "700c",
+      "Drivetrain": "1x8 speed",
+      "Brakes": "Hydraulic disc",
+      "Weight": "22 kg",
+      "Sizes": "One size",
+      "Motor": "250W rear hub",
+      "Battery": "36V 13Ah, removable",
+      "Range": "Up to 80 km"
+    },
+    "compareAtPrice": null,
+    "sku": "PB-0008",
+    "categoryId": "feusjfitl7zp",
+    "images": [
+      "/uploads/e-bikes/sample-agos-e-city-250w-1.svg",
+      "/uploads/e-bikes/sample-agos-e-city-250w-2.svg"
+    ],
+    "active": true,
+    "createdAt": "2026-11-30T09:53:17.714Z"
+  },
+  {
+    "id": "mz4hbysube2t",
+    "slug": "agos-e-trail",
+    "name": "Agos E-Trail",
+    "brand": "Agos",
+    "price": 98500,
+    "stock": 2,
+    "colors": [
+      "Midnight Blue"
+    ],
+    "shortDescription": "Electric mountain bike with a powerful mid-drive motor.",
+    "description": "Climb anything. The Agos E-Trail pairs a mid-drive motor with full suspension for twice the trail time.",
+    "specs": {
+      "Frame": "Aluminum full suspension",
+      "Fork": "150mm air",
+      "Wheel Size": "29 / 27.5 mullet",
+      "Drivetrain": "1x12 speed",
+      "Brakes": "4-piston hydraulic disc",
+      "Weight": "24.5 kg",
+      "Sizes": "M, L",
+      "Motor": "250W mid-drive, 85Nm",
+      "Battery": "625Wh integrated",
+      "Range": "Up to 120 km"
+    },
+    "compareAtPrice": null,
+    "sku": "PB-0009",
+    "categoryId": "feusjfitl7zp",
+    "images": [
+      "/uploads/e-bikes/sample-agos-e-trail-1.svg",
+      "/uploads/e-bikes/sample-agos-e-trail-2.svg"
+    ],
+    "featured": false,
+    "active": true,
+    "createdAt": "2026-11-30T08:53:17.714Z"
+  },
+  {
+    "id": "hzlcc2shb3p6",
+    "slug": "batang-padyak-16in",
+    "name": "Batang Padyak 16\"",
+    "brand": "Padyak",
+    "price": 6800,
+    "stock": 15,
+    "colors": [
+      "Sunny Yellow",
+      "Pink",
+      "Sky Blue"
+    ],
+    "shortDescription": "A light first pedal bike with training wheels included.",
+    "description": "For kids 4 to 6 years old. Light frame, easy-reach brakes and removable training wheels.",
+    "specs": {
+      "Frame": "Aluminum",
+      "Fork": "Rigid steel",
+      "Wheel Size": "16 inch",
+      "Drivetrain": "Single speed",
+      "Brakes": "V-brake + coaster",
+      "Weight": "7.5 kg",
+      "Sizes": "For 100 to 120 cm"
+    },
+    "compareAtPrice": null,
+    "sku": "PB-0010",
+    "categoryId": "ewj1dew2ixj5",
+    "images": [
+      "/uploads/kids-bikes/sample-batang-padyak-16in-1.svg",
+      "/uploads/kids-bikes/sample-batang-padyak-16in-2.svg"
+    ],
+    "featured": false,
+    "active": true,
+    "createdAt": "2026-11-30T07:53:17.714Z"
+  },
+  {
+    "id": "z26bezavzo9a",
+    "slug": "batang-padyak-20in",
+    "name": "Batang Padyak 20\"",
+    "brand": "Padyak",
+    "price": 8900,
+    "stock": 9,
+    "colors": [
+      "Magenta",
+      "Lime"
+    ],
+    "shortDescription": "A geared bike for growing riders ready for more.",
+    "description": "For kids 6 to 9 years old. Six speeds help them keep up on family rides.",
+    "specs": {
+      "Frame": "Aluminum",
+      "Fork": "Rigid steel",
+      "Wheel Size": "20 inch",
+      "Drivetrain": "1x6 speed",
+      "Brakes": "V-brake",
+      "Weight": "9.8 kg",
+      "Sizes": "For 115 to 135 cm"
+    },
+    "compareAtPrice": null,
+    "sku": "PB-0011",
+    "categoryId": "ewj1dew2ixj5",
+    "images": [
+      "/uploads/kids-bikes/sample-batang-padyak-20in-1.svg",
+      "/uploads/kids-bikes/sample-batang-padyak-20in-2.svg"
+    ],
+    "featured": false,
+    "active": true,
+    "createdAt": "2026-11-30T06:53:17.714Z"
+  },
+  {
+    "id": "e9d5gzpxg1j0",
+    "slug": "halo-ventilated-helmet",
+    "name": "Halo Ventilated Helmet",
+    "brand": "Padyak",
+    "price": 2450,
+    "stock": 25,
+    "featured": true,
+    "colors": [
+      "Green",
+      "Black",
+      "White"
+    ],
+    "shortDescription": "Light, cool and certified. 18 vents for hot Manila rides.",
+    "description": "In-mold construction, adjustable fit dial and removable washable pads.",
+    "specs": {
+      "Certification": "CPSC / EN1078",
+      "Vents": "18",
+      "Weight": "260 g",
+      "Sizes": "M (54-58cm), L (58-62cm)"
+    },
+    "compareAtPrice": null,
+    "sku": "PB-0012",
+    "categoryId": "cljuru2g8hve",
+    "images": [
+      "/uploads/accessories/sample-halo-ventilated-helmet-1.svg"
+    ],
+    "active": true,
+    "createdAt": "2026-11-30T05:53:17.714Z"
+  },
+  {
+    "id": "0xzitj9r1j3s",
+    "slug": "ilaw-usb-light-set",
+    "name": "Ilaw USB Light Set",
+    "brand": "Padyak",
+    "price": 1150,
+    "stock": 40,
+    "colors": [],
+    "shortDescription": "Bright front and rear lights, rechargeable via USB-C.",
+    "description": "400 lumen front light and 50 lumen rear light with 5 modes each. Tool-free mount.",
+    "specs": {
+      "Front": "400 lumens",
+      "Rear": "50 lumens",
+      "Charging": "USB-C",
+      "Runtime": "Up to 10 hours",
+      "Water resistance": "IPX5"
+    },
+    "compareAtPrice": null,
+    "sku": "PB-0013",
+    "categoryId": "cljuru2g8hve",
+    "images": [
+      "/uploads/accessories/sample-ilaw-usb-light-set-1.svg"
+    ],
+    "featured": false,
+    "active": true,
+    "createdAt": "2026-11-30T04:53:17.714Z"
+  },
+  {
+    "id": "1dk7u6ozdsfm",
+    "slug": "kandado-u-lock",
+    "name": "Kandado U-Lock",
+    "brand": "Padyak",
+    "price": 1690,
+    "stock": 18,
+    "colors": [],
+    "shortDescription": "Hardened steel U-lock with frame mount and 3 keys.",
+    "description": "16mm hardened steel shackle and anti-pick cylinder. Comes with a mounting bracket.",
+    "specs": {
+      "Shackle": "16mm hardened steel",
+      "Size": "245 x 160 mm",
+      "Keys": "3",
+      "Weight": "1.2 kg"
+    },
+    "compareAtPrice": null,
+    "sku": "PB-0014",
+    "categoryId": "cljuru2g8hve",
+    "images": [
+      "/uploads/accessories/sample-kandado-u-lock-1.svg"
+    ],
+    "featured": false,
+    "active": true,
+    "createdAt": "2026-11-30T03:53:17.714Z"
+  },
+  {
+    "id": "y75ln70xjzt0",
+    "slug": "tubig-bottle-750ml",
+    "name": "Tubig Bottle 750ml",
+    "brand": "Padyak",
+    "price": 350,
+    "stock": 60,
+    "colors": [
+      "Blue",
+      "Clear",
+      "Black"
+    ],
+    "shortDescription": "BPA-free squeeze bottle that fits every cage.",
+    "description": "Soft, easy-squeeze body and a high-flow valve. Dishwasher safe.",
+    "specs": {
+      "Capacity": "750 ml",
+      "Material": "BPA-free LDPE",
+      "Dishwasher safe": "Yes"
+    },
+    "compareAtPrice": null,
+    "sku": "PB-0015",
+    "categoryId": "cljuru2g8hve",
+    "images": [
+      "/uploads/accessories/sample-tubig-bottle-750ml-1.svg"
+    ],
+    "featured": false,
+    "active": true,
+    "createdAt": "2026-11-30T02:53:17.714Z"
+  }
+]
