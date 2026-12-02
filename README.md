@@ -1,0 +1,49 @@
+# Padyak Bike Co. (bicycle store)
+
+React (Vite + Tailwind) storefront, admin CMS, and a Node/Express API. The database is JSON files and payments go through Stripe Checkout.
+
+## Run it
+
+```bash
+npm install            # installs root, server/ and client/
+cp .env.example .env   # then add your Stripe test key
+npm run seed           # sample data + placeholder images (RESETS products, categories, orders, settings)
+npm run dev            # API on :4000, site on http://localhost:5173
+```
+
+- Store: http://localhost:5173
+- Admin: http://localhost:5173/admin (default `admin@padyak.local` / `admin123`, set in `.env` before first run)
+
+## Where things live
+
+| What | Where |
+|---|---|
+| Database (JSON) | `server/data/` holds `products`, `categories`, `orders`, `settings`, `users` |
+| Images | `server/uploads/<category-slug>/`, with one subfolder per category, plus `site/` for logo, hero and banners |
+| API routes | `server/routes/` |
+| Storefront pages | `client/src/pages/shop/` |
+| Admin pages | `client/src/pages/admin/` |
+
+Image folders stay in sync automatically:
+- Creating a category creates its folder.
+- Moving a product to another category moves its photos.
+- Renaming a category slug renames the folder and updates every link.
+- Removed images are deleted when nothing uses them anymore. The Media library shows unused files.
+
+Everything on the storefront can be edited in **Admin > Site content**: hero, selling points, banners, about, contact, social links, shipping fee and free-shipping threshold, and SEO.
+
+## Stripe
+
+1. Put your test secret key in `.env` as `STRIPE_SECRET_KEY=sk_test_...`.
+2. Pay with test card `4242 4242 4242 4242`, any future date, any CVC.
+3. The success page confirms the payment by itself. For webhooks too (recommended, and needed for expired sessions):
+   ```bash
+   stripe listen --forward-to localhost:4000/api/stripe/webhook
+   ```
+   Copy the `whsec_...` it prints into `STRIPE_WEBHOOK_SECRET`.
+
+The server always recalculates prices and stock from the database, so the browser cart is never trusted. Stock is deducted only once payment succeeds.
+
+## Production
+
+`npm run build` and then `npm start`. The Express server serves the built site and the API from one port. Set `JWT_SECRET`, `CLIENT_URL`, and optionally `PUBLIC_URL` (https) so product images appear on the Stripe page.
