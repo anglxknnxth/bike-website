@@ -11,7 +11,7 @@ const TABS = ['', 'pending', 'paid', 'processing', 'shipped', 'delivered', 'canc
 export default function Orders() {
   const [params, setParams] = useSearchParams();
   const status = params.get('status') || '';
-  const [q, setQ] = useState('');
+  const [q, setQ] = useState(params.get('q') || '');
   const { data: orders, loading, error, reload } = useFetch(`/api/orders${qs({ status, q })}`);
   const { price } = useSettings();
 

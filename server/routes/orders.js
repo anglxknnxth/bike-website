@@ -30,31 +30,63 @@ router.get('/', requireAdmin, async (req, res) => {
 });
 
 router.get('/stats', requireAdmin, async (req, res) => {
-  const [orders, products] = await Promise.all([read('orders'), read('products')]);
+  const [orders, products, customers, subscribers] = await Promise.all([read('orders'), read('products'), read('customers'), read('subscribers')]);
   const paid = orders.filter((o) => o.paymentStatus === 'paid' && o.status !== 'cancelled');
   const byStatus = Object.fromEntries(ORDER_STATUSES.map((s) => [s, 0]));
   for (const o of orders) byStatus[o.status] = (byStatus[o.status] || 0) + 1;
+  const paidDate = (o) => o.paidAt || o.createdAt;
+  const sum = (list) => list.reduce((s, o) => s + o.total, 0);
 
+  // Last 30 days of paid revenue.
   const days = [];
-  for (let i = 13; i >= 0; i--) {
+  for (let i = 29; i >= 0; i--) {
     const d = new Date();
     d.setHours(0, 0, 0, 0);
     d.setDate(d.getDate() - i);
     const key = d.toISOString().slice(0, 10);
-    const dayOrders = paid.filter((o) => (o.paidAt || o.createdAt).slice(0, 10) === key);
-    days.push({ date: key, revenue: dayOrders.reduce((s, o) => s + o.total, 0), orders: dayOrders.length });
+    const dayOrders = paid.filter((o) => paidDate(o).slice(0, 10) === key);
+    days.push({ date: key, revenue: sum(dayOrders), orders: dayOrders.length });
   }
 
+  // Last 12 months of paid revenue.
+  const now = new Date();
+  const months = [];
+  for (let i = 11; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    const list = paid.filter((o) => paidDate(o).slice(0, 7) === key);
+    months.push({ month: key, revenue: sum(list), orders: list.length });
+  }
+  const thisMonth = months.at(-1);
+  const lastMonth = months.at(-2);
+  const monthKey = thisMonth.month;
+  const prevKey = lastMonth.month;
+  const countIn = (list, key, field = 'createdAt') => list.filter((x) => (x[field] || '').slice(0, 7) === key).length;
+  const todayKey = now.toISOString().slice(0, 10);
+
   res.json({
-    revenue: paid.reduce((s, o) => s + o.total, 0),
+    revenue: sum(paid),
     paidOrders: paid.length,
     totalOrders: orders.length,
     byStatus,
     productCount: products.length,
     activeProducts: products.filter((p) => p.active).length,
-    lowStock: products.filter((p) => p.active && p.stock <= 3).map((p) => ({ id: p.id, name: p.name, stock: p.stock })),
+    customerCount: customers.length,
+    subscriberCount: subscribers.length,
+    lowStock: products.filter((p) => p.active && p.stock <= 3).map((p) => ({ id: p.id, name: p.name, stock: p.stock, image: p.images?.[0] || '' })),
     recent: orders.sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 6),
     days,
+    months,
+    month: {
+      revenue: thisMonth.revenue,
+      prevRevenue: lastMonth.revenue,
+      orders: countIn(orders, monthKey),
+      prevOrders: countIn(orders, prevKey),
+      customers: countIn(customers, monthKey),
+      prevCustomers: countIn(customers, prevKey),
+      todayRevenue: days.at(-1).revenue,
+    },
+    today: todayKey,
   });
 });
 

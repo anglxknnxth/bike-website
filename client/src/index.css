@@ -126,3 +126,140 @@
   from { width: 0; }
   to { width: 100%; }
 }
+
+/* ------------------------------------------------------------------
+   Admin: AdminLTE 3 style theme. Scoped to .admin-ui so the storefront
+   keeps its own look. The ink/brand variables are remapped to Bootstrap
+   grays and primary, so Tailwind utilities on admin pages follow along.
+   ------------------------------------------------------------------ */
+.admin-ui {
+  --font-sans: "Source Sans 3", "Source Sans Pro", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --color-brand-50: #e7f1ff;
+  --color-brand-100: #cce5ff;
+  --color-brand-200: #b8daff;
+  --color-brand-300: #80bdff;
+  --color-brand-400: #3395ff;
+  --color-brand-500: #007bff;
+  --color-brand-600: #0069d9;
+  --color-brand-700: #0062cc;
+  --color-brand-800: #004085;
+  --color-brand-900: #002752;
+  --color-ink-50: #f8f9fa;
+  --color-ink-100: #e9ecef;
+  --color-ink-200: #dee2e6;
+  --color-ink-300: #ced4da;
+  --color-ink-400: #adb5bd;
+  --color-ink-500: #6c757d;
+  --color-ink-600: #495057;
+  --color-ink-700: #495057;
+  --color-ink-800: #343a40;
+  --color-ink-900: #212529;
+  --color-ink-950: #1f2d3d;
+  --admin-surface: #ffffff;
+  --admin-bg: #f4f6f9;
+  --chart-series: #007bff;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  background: var(--admin-bg);
+  color: #212529;
+}
+.admin-ui h1, .admin-ui h2, .admin-ui h3, .admin-ui h4 { font-family: var(--font-sans); letter-spacing: normal; }
+
+/* Cards: AdminLTE flat card with soft shadow */
+.admin-ui .card {
+  border: 0;
+  border-radius: 0.25rem;
+  background: var(--admin-surface);
+  box-shadow: 0 0 1px rgba(0, 0, 0, 0.125), 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+.admin-ui .card-outline { border-top: 3px solid #007bff; }
+
+/* Buttons: Bootstrap 4 */
+.admin-ui :is(.btn, .btn-primary, .btn-dark, .btn-outline, .btn-ghost, .btn-danger, .btn-accent, .btn-light) {
+  border-radius: 0.25rem;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 1rem;
+  font-weight: 400;
+  padding: 0.375rem 0.75rem;
+  line-height: 1.5;
+  border: 1px solid transparent;
+}
+.admin-ui :is(.btn-primary, .btn-dark, .btn-accent) { background: #007bff; border-color: #007bff; color: #fff; }
+.admin-ui :is(.btn-primary, .btn-dark, .btn-accent):hover { background: #0069d9; border-color: #0062cc; }
+.admin-ui .btn-outline { background: #f8f9fa; border-color: #ddd; color: #444; }
+.admin-ui .btn-outline:hover { background: #e9ecef; color: #2b2b2b; }
+.admin-ui .btn-danger { background: #dc3545; border-color: #dc3545; color: #fff; }
+.admin-ui .btn-danger:hover { background: #c82333; }
+.admin-ui .btn-sm { padding: 0.25rem 0.5rem; font-size: 0.875rem; border-radius: 0.2rem; }
+
+/* Form controls */
+.admin-ui .input {
+  border-radius: 0.25rem;
+  border: 1px solid #ced4da;
+  background: var(--admin-surface);
+  min-height: calc(2.25rem + 2px);
+  padding: 0.375rem 0.75rem;
+  font-size: 1rem;
+  color: #495057;
+  box-shadow: none;
+}
+.admin-ui .input:focus { border-color: #80bdff; box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); }
+.admin-ui .label { text-transform: none; letter-spacing: normal; font-size: 1rem; font-weight: 700; color: #212529; margin-bottom: 0.5rem; }
+.admin-ui .badge { border-radius: 0.25rem; text-transform: none; letter-spacing: normal; font-size: 75%; font-weight: 700; padding: 0.25em 0.4em; }
+.admin-ui .admin-th { font-size: 1rem; font-weight: 700; text-transform: none; letter-spacing: normal; color: #212529; border-bottom: 2px solid #dee2e6; padding: 0.75rem; }
+.admin-ui .admin-td { padding: 0.75rem; font-size: 1rem; }
+.admin-ui table thead { background: transparent !important; }
+.admin-ui :is(.bg-ink-900, .bg-ink-950).text-white { background: #007bff; color: #fff; }
+
+/* Bootstrap contextual colors used by small boxes and badges */
+.admin-ui .bg-info { background: #17a2b8; color: #fff; }
+.admin-ui .bg-success { background: #28a745; color: #fff; }
+.admin-ui .bg-warning { background: #ffc107; color: #1f2d3d; }
+.admin-ui .bg-danger { background: #dc3545; color: #fff; }
+.admin-ui .bg-primary { background: #007bff; color: #fff; }
+.admin-ui .bg-secondary { background: #6c757d; color: #fff; }
+
+/* Sidebar (always dark, like AdminLTE's sidebar-dark-primary) */
+.admin-ui .lte-sidebar { background: #343a40; box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22); }
+.admin-ui .lte-sidebar .lte-link { color: #c2c7d0; }
+.admin-ui .lte-sidebar .lte-link:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.admin-ui .lte-sidebar .lte-link.active { background: #007bff; color: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24); }
+.admin-ui .lte-divider { border-color: #4b545c; }
+
+/* Dark mode (AdminLTE .dark-mode) */
+.admin-ui.dark {
+  color-scheme: dark;
+  --color-ink-50: #3f474e;
+  --color-ink-100: #3f474e;
+  --color-ink-200: #56606a;
+  --color-ink-300: #6c757d;
+  --color-ink-400: #adb5bd;
+  --color-ink-500: #adb5bd;
+  --color-ink-600: #ced4da;
+  --color-ink-700: #dee2e6;
+  --color-ink-800: #f8f9fa;
+  --color-ink-900: #ffffff;
+  --color-ink-950: #ffffff;
+  --color-brand-50: rgba(63, 156, 255, 0.15);
+  --color-brand-100: rgba(63, 156, 255, 0.25);
+  --admin-surface: #343a40;
+  --admin-bg: #454d55;
+  --color-white: #343a40;
+  --chart-series: #3f9cff;
+  color: #fff;
+}
+.admin-ui.dark .text-white { color: #fff; }
+.admin-ui.dark .label, .admin-ui.dark .admin-th { color: #fff; }
+.admin-ui.dark .admin-th { border-color: #56606a; }
+.admin-ui.dark .input { background: #343a40; border-color: #6c757d; color: #fff; }
+.admin-ui.dark .btn-outline { background: #3f474e; border-color: #6c757d; color: #fff; }
+.admin-ui.dark .lte-navbar { background: #343a40; border-color: #4b545c; }
+.admin-ui.dark .lte-sidebar { background: #343a40; }
+.admin-ui.dark :is(.bg-emerald-50, .bg-emerald-100) { background: rgba(40, 167, 69, 0.2); color: #6fdc8c; }
+.admin-ui.dark :is(.bg-amber-50, .bg-amber-100) { background: rgba(255, 193, 7, 0.2); color: #ffd75e; }
+.admin-ui.dark :is(.bg-red-50, .bg-red-100) { background: rgba(220, 53, 69, 0.2); color: #f1838e; }
+.admin-ui.dark :is(.bg-sky-100, .bg-indigo-100) { background: rgba(63, 156, 255, 0.2); color: #8ec5ff; }
+.admin-ui.dark .dark-nav-icon { color: rgba(255, 255, 255, 0.75); }
+.admin-ui.dark .dark-nav-icon:hover { color: #fff; }
