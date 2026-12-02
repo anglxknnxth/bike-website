@@ -22,7 +22,7 @@ export default function Cart() {
 
   return (
     <div className="container-x py-10">
-      <h1 className="text-4xl font-extrabold">Your cart</h1>
+      <h1 className="heading text-5xl sm:text-6xl">Your cart</h1>
       <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_380px]">
         <ul className="divide-y divide-ink-100 border-y border-ink-100">
           {items.map((i) => (

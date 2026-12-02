@@ -15,7 +15,7 @@ export default function Contact() {
 
   return (
     <div className="container-x py-14">
-      <h1 className="text-5xl font-black">Get in touch</h1>
+      <h1 className="heading text-5xl sm:text-6xl">Get in touch</h1>
       <p className="mt-3 max-w-xl text-lg text-ink-500">Questions about sizing, parts or your order? Message us or drop by the shop for a test ride.</p>
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((x) => (

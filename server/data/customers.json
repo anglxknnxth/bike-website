@@ -1,18 +1,1 @@
-[
-  {
-    "id": "yis66g0cv1ut",
-    "name": "Test Rider",
-    "email": "rider.test@example.com",
-    "phone": "09170000000",
-    "address": {
-      "line1": "1 Test St",
-      "barangay": "",
-      "city": "Marikina",
-      "province": "Metro Manila",
-      "zip": ""
-    },
-    "passwordHash": "$2b$10$4rYQyqhtwqi/SIdrfMfZb.pM5hfFlnriUFMpsSAbOpukrpe9GVaRy",
-    "createdAt": "2026-12-02T20:56:06.896Z",
-    "updatedAt": "2026-12-02T20:56:07.468Z"
-  }
-]
+[]

@@ -31,7 +31,7 @@ export default function TrackOrder() {
 
   return (
     <div className="container-x max-w-3xl py-14">
-      <h1 className="text-4xl font-black">Track your order</h1>
+      <h1 className="heading text-5xl sm:text-6xl">Track your order</h1>
       <p className="mt-2 text-ink-500">Enter the order number from your confirmation and the email you used at checkout.</p>
       <form onSubmit={submit} className="card mt-8 grid gap-4 p-6 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
         <Field label="Order number">

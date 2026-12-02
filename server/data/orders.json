@@ -50,51 +50,5 @@
     "createdAt": "2026-12-02T20:34:54.771Z",
     "paidAt": "2026-12-02T20:35:17.263Z",
     "stripePaymentIntent": "pi_3UiKFDBRc9mp8OaK0XQ1PQOf"
-  },
-  {
-    "id": "zvngmwyjxuzf",
-    "orderNumber": "PB-261203-D7JFJ",
-    "customerId": "yis66g0cv1ut",
-    "customer": {
-      "name": "Test Rider",
-      "email": "rider.test@example.com",
-      "phone": "09170000000",
-      "address": {
-        "line1": "1 Test St",
-        "barangay": "",
-        "city": "Marikina",
-        "province": "Metro Manila",
-        "zip": ""
-      }
-    },
-    "notes": "",
-    "items": [
-      {
-        "productId": "y75ln70xjzt0",
-        "name": "Tubig Bottle 750ml",
-        "slug": "tubig-bottle-750ml",
-        "color": "Blue",
-        "price": 350,
-        "qty": 1,
-        "image": "/uploads/accessories/sample-tubig-bottle-750ml-1.jpg",
-        "lineTotal": 350
-      }
-    ],
-    "subtotal": 350,
-    "shippingFee": 350,
-    "total": 700,
-    "currency": "PHP",
-    "status": "pending",
-    "paymentStatus": "unpaid",
-    "stockDeducted": false,
-    "stripeSessionId": "cs_test_b0GWt4CIE8vinqX24T3sxLq7QQzhvIB64EQOZDfsgaTR96JLCleh68YOka",
-    "history": [
-      {
-        "status": "pending",
-        "at": "2026-12-02T20:56:07.469Z",
-        "note": "Order placed, waiting for payment"
-      }
-    ],
-    "createdAt": "2026-12-02T20:56:07.469Z"
   }
 ]

@@ -69,7 +69,7 @@ export default function ProductDetail() {
 
       <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
         {/* Gallery: thumbnail rail + large image */}
-        <div className="flex flex-col-reverse gap-3 sm:flex-row">
+        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-start lg:sticky lg:top-28 lg:self-start">
           {images.length > 1 && (
             <div className="no-scrollbar flex gap-3 overflow-x-auto sm:w-20 sm:flex-col sm:overflow-visible">
               {images.map((src, i) => (

@@ -7,19 +7,21 @@ React (Vite + Tailwind) storefront, admin CMS, and a Node/Express API. The datab
 ```bash
 npm install            # installs root, server/ and client/
 cp .env.example .env   # then add your Stripe test key
-npm run seed           # sample data + placeholder images (RESETS products, categories, orders, settings)
+npm run seed           # sample data + photos (RESETS products, categories, orders, settings)
 npm run dev            # API on :4000, site on http://localhost:5173
 ```
 
 - Store: http://localhost:5173
-- Admin: http://localhost:5173/admin (default `admin@padyak.local` / `admin123`, set in `.env` before first run)
+- Admin: http://localhost:5173/admin (username `admin`, password `admin`; set `ADMIN_USERNAME` / `ADMIN_PASSWORD` in `.env` before the first run, and change the password under Admin > Account)
+- Customers: create an account at `/register`. Checkout requires login, and the session stays saved for 30 days.
 
 ## Where things live
 
 | What | Where |
 |---|---|
-| Database (JSON) | `server/data/` holds `products`, `categories`, `orders`, `settings`, `users` |
-| Images | `server/uploads/<category-slug>/`, with one subfolder per category, plus `site/` for logo, hero and banners |
+| Database (JSON) | `server/data/` holds `products`, `categories`, `orders`, `settings`, `users` (admins), `customers`, `subscribers` |
+| Images | `server/uploads/<category-slug>/`, with one subfolder per category, plus `site/` for logo, slides and banners |
+| Sample photos | `client/src/assets/images/` (credits in `CREDITS.md`). `npm run photos` copies them into `uploads/` without touching orders or customers |
 | API routes | `server/routes/` |
 | Storefront pages | `client/src/pages/shop/` |
 | Admin pages | `client/src/pages/admin/` |
@@ -30,7 +32,9 @@ Image folders stay in sync automatically:
 - Renaming a category slug renames the folder and updates every link.
 - Removed images are deleted when nothing uses them anymore. The Media library shows unused files.
 
-Everything on the storefront can be edited in **Admin > Site content**: hero, selling points, banners, about, contact, social links, shipping fee and free-shipping threshold, and SEO.
+Everything on the storefront can be edited in **Admin > Site content**: rotating announcement bar, hero slideshow, selling points, product rows, promo banners, services block, newsletter text, about, contact, social links, shipping fee and free-shipping threshold, and SEO.
+
+**Admin > Customers** lists registered shoppers and newsletter subscribers.
 
 ## Stripe
 

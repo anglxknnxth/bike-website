@@ -55,7 +55,7 @@ export default function OrderSuccess() {
     <div className="container-x max-w-3xl py-14">
       <div className="text-center">
         <div className={`mx-auto flex h-16 w-16 items-center justify-center rounded-full text-3xl ${paid ? 'bg-emerald-100' : 'bg-amber-100'}`}>{paid ? '✓' : '…'}</div>
-        <h1 className="mt-5 text-4xl font-black">{paid ? 'Salamat! Order confirmed.' : 'Confirming your payment'}</h1>
+        <h1 className="heading mt-5 text-5xl sm:text-6xl">{paid ? 'Salamat! Order confirmed.' : 'Confirming your payment'}</h1>
         <p className="mt-3 text-ink-500">
           {paid
             ? `We sent a receipt to ${order.customer.email}. We will message you once your order ships.`

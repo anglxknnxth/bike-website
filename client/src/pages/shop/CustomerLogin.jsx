@@ -47,7 +47,7 @@ export default function CustomerLogin({ mode = 'login' }) {
   return (
     <div className="container-x flex justify-center py-14">
       <form onSubmit={submit} className="card w-full max-w-md p-8">
-        <h1 className="text-3xl font-black">{isRegister ? 'Create your account' : 'Welcome back'}</h1>
+        <h1 className="heading text-4xl">{isRegister ? 'Create your account' : 'Welcome back'}</h1>
         <p className="mt-2 text-sm text-ink-500">
           {next === '/checkout'
             ? 'Log in or create an account to place your order.'

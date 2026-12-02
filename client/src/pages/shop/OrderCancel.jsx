@@ -9,7 +9,7 @@ export default function OrderCancel() {
   return (
     <div className="container-x max-w-xl py-20 text-center">
       <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-amber-100 text-3xl">!</div>
-      <h1 className="mt-5 text-4xl font-black">Payment not completed</h1>
+      <h1 className="heading mt-5 text-5xl sm:text-6xl">Payment not completed</h1>
       <p className="mt-3 text-ink-500">
         No worries, you were not charged. Your cart is still saved, so you can try again whenever you are ready.
         {params.get('order') && (

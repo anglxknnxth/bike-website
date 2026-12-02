@@ -57,7 +57,7 @@ export default function Checkout() {
 
   return (
     <div className="container-x py-10">
-      <h1 className="text-4xl font-extrabold">Checkout</h1>
+      <h1 className="heading text-5xl sm:text-6xl">Checkout</h1>
       <p className="mt-2 text-ink-500">Enter your delivery details. You will pay securely on the next page.</p>
 
       <form onSubmit={submit} className="mt-8 grid gap-10 lg:grid-cols-[1fr_400px]">
