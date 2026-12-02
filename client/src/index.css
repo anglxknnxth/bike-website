@@ -15,17 +15,19 @@
   --color-brand-800: #9b2612;
   --color-brand-900: #7d2312;
 
-  --color-ink-50: #f6f7f9;
-  --color-ink-100: #eceef2;
-  --color-ink-200: #d5d9e2;
-  --color-ink-300: #b0b8c9;
-  --color-ink-400: #8592ab;
-  --color-ink-500: #667391;
-  --color-ink-600: #515c78;
-  --color-ink-700: #424b62;
-  --color-ink-800: #2a303e;
-  --color-ink-900: #171b24;
-  --color-ink-950: #0d1017;
+  --color-ink-50: #f7f7f7;
+  --color-ink-100: #efefef;
+  --color-ink-200: #dedede;
+  --color-ink-300: #c4c4c4;
+  --color-ink-400: #9a9a9a;
+  --color-ink-500: #737373;
+  --color-ink-600: #595959;
+  --color-ink-700: #404040;
+  --color-ink-800: #262626;
+  --color-ink-900: #141414;
+  --color-ink-950: #0a0a0a;
+
+  --animate-marquee: marquee 40s linear infinite;
 }
 
 @layer base {
@@ -45,40 +47,55 @@
 
 @layer components {
   .container-x {
-    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] transition disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 bg-brand-500 text-white hover:bg-brand-600 active:bg-brand-700;
+    @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] transition disabled:cursor-not-allowed disabled:opacity-50 bg-ink-950 text-white hover:bg-brand-500 active:bg-brand-600;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] transition disabled:cursor-not-allowed disabled:opacity-50 bg-brand-500 text-white hover:bg-brand-600 active:bg-brand-700;
   }
   .btn-dark {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 bg-ink-900 text-white hover:bg-ink-800;
+    @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] transition disabled:cursor-not-allowed disabled:opacity-50 bg-ink-950 text-white hover:bg-ink-800;
+  }
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] transition disabled:cursor-not-allowed disabled:opacity-50 bg-white text-ink-950 hover:bg-ink-950 hover:text-white;
   }
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 border border-ink-200 bg-white text-ink-900 hover:border-ink-900;
+    @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] transition disabled:cursor-not-allowed disabled:opacity-50 border border-ink-950 bg-white text-ink-950 hover:bg-ink-950 hover:text-white;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 text-ink-700 hover:bg-ink-100;
+    @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] transition disabled:cursor-not-allowed disabled:opacity-50 text-ink-700 hover:bg-ink-100;
   }
   .btn-danger {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 bg-red-600 text-white hover:bg-red-700;
+    @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] transition disabled:cursor-not-allowed disabled:opacity-50 bg-red-600 text-white hover:bg-red-700;
   }
   .btn-sm {
-    @apply px-3.5 py-1.5 text-xs;
+    @apply px-3.5 py-2 text-[11px];
   }
   .input {
-    @apply w-full rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100;
+    @apply w-full rounded-[3px] border border-ink-300 bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 transition focus:border-ink-950 focus:outline-none focus:ring-2 focus:ring-ink-200;
   }
   .label {
-    @apply mb-1.5 block text-sm font-medium text-ink-700;
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-600;
   }
   .card {
-    @apply rounded-2xl border border-ink-100 bg-white;
+    @apply rounded-md border border-ink-200 bg-white;
   }
   .badge {
-    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+    @apply inline-flex items-center rounded-[3px] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide;
+  }
+  .heading {
+    @apply font-display font-black uppercase leading-[0.95] tracking-tight [font-stretch:78%];
+  }
+  .eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-[0.22em] text-brand-600;
+  }
+  .nav-link {
+    @apply text-[13px] font-bold uppercase tracking-[0.1em] text-ink-900 transition hover:text-brand-600;
   }
   .admin-th {
     @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-ink-500;
@@ -90,4 +107,22 @@
 
 .prose-plain p + p {
   margin-top: 1rem;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes grow {
+  from { width: 0; }
+  to { width: 100%; }
 }

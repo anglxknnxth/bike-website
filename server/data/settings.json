@@ -12,7 +12,7 @@
     "ctaLink": "/shop",
     "secondaryText": "Browse e-bikes",
     "secondaryLink": "/shop?category=e-bikes",
-    "image": "/uploads/site/sample-hero.svg"
+    "image": "/uploads/site/sample-slide-alpine.jpg"
   },
   "features": [
     {
@@ -38,20 +38,20 @@
       "text": "Pedal-assist e-bikes with up to 80 km of range.",
       "ctaText": "Shop e-bikes",
       "link": "/shop?category=e-bikes",
-      "image": "/uploads/site/sample-banner-ebike.svg"
+      "image": "/uploads/site/sample-banner-ebike.jpg"
     },
     {
       "title": "Hit the trails",
       "text": "Hardtails and full suspension bikes for every level.",
       "ctaText": "Shop mountain bikes",
       "link": "/shop?category=mountain-bikes",
-      "image": "/uploads/site/sample-banner-trail.svg"
+      "image": "/uploads/site/sample-banner-trail.jpg"
     }
   ],
   "about": {
     "title": "Our story",
     "body": "Padyak Bike Co. started as a small repair stall in Marikina, fixing bikes for neighbors on weekends. Today we are a full bicycle shop, but we still treat every customer like a kapitbahay.\n\nEvery bike we sell is assembled, tuned and test ridden by our own mechanics. We only stock bikes we would ride ourselves, and we stay around after the sale for tune ups, repairs and advice.\n\nWhether it is your first bike or your fifth, we are here to help you ride further and happier.",
-    "image": "/uploads/site/sample-about.svg"
+    "image": "/uploads/site/sample-about.jpg"
   },
   "contact": {
     "email": "hello@padyak.example",
@@ -73,5 +73,70 @@
   "seo": {
     "title": "Padyak Bike Co. | Bicycles in the Philippines",
     "description": "Shop mountain, road, gravel, e-bikes and kids bikes online."
-  }
+  },
+  "home": {
+    "slides": [
+      {
+        "image": "/uploads/site/sample-slide-alpine.jpg",
+        "eyebrow": "New season lineup",
+        "title": "Built for the climb",
+        "subtitle": "Trail-ready mountain bikes, tuned by our mechanics before they reach your door.",
+        "ctaText": "Shop mountain bikes",
+        "ctaLink": "/shop?category=mountain-bikes"
+      },
+      {
+        "image": "/uploads/site/sample-slide-road.jpg",
+        "eyebrow": "Road and gravel",
+        "title": "Go further, faster",
+        "subtitle": "Light road bikes and do-it-all gravel machines for long weekend rides.",
+        "ctaText": "Shop road bikes",
+        "ctaLink": "/shop?category=road-bikes"
+      },
+      {
+        "image": "/uploads/site/sample-slide-sunset.jpg",
+        "eyebrow": "Ride every day",
+        "title": "Your next ride starts here",
+        "subtitle": "Bikes, gear and service from riders who love it as much as you do.",
+        "ctaText": "Shop all",
+        "ctaLink": "/shop"
+      }
+    ],
+    "rows": [
+      {
+        "title": "Featured bikes",
+        "subtitle": "Hand-picked by our mechanics",
+        "source": "featured",
+        "ctaText": "Explore range"
+      },
+      {
+        "title": "On sale now",
+        "subtitle": "Great bikes at better prices",
+        "source": "sale",
+        "ctaText": "Shop the sale"
+      },
+      {
+        "title": "Ride essentials",
+        "subtitle": "Helmets, lights, locks and more",
+        "source": "accessories",
+        "ctaText": "Explore range"
+      }
+    ],
+    "services": {
+      "eyebrow": "Padyak Service Center",
+      "title": "Expert service, every ride",
+      "text": "From quick tune-ups to full overhauls and bike fitting, our mechanics keep you rolling. Every bike bought from us gets a free first tune-up.",
+      "ctaText": "Book a service",
+      "ctaLink": "/contact",
+      "image": "/uploads/site/sample-services.jpg"
+    },
+    "newsletter": {
+      "title": "Join the Padyak crew",
+      "text": "New arrivals, group ride invites and members-only deals. No spam, promise."
+    }
+  },
+  "announcements": [
+    "Free shipping nationwide on orders over ₱10,000",
+    "Every bike is assembled and tuned by our mechanics",
+    "Free first tune-up within 30 days of purchase"
+  ]
 }

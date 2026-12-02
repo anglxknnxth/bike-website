@@ -6,6 +6,7 @@ import path from 'path';
 import { UPLOADS_DIR } from './lib/paths.js';
 import { replace } from './lib/jsonDb.js';
 import { ensureAdmin } from './lib/auth.js';
+import { applyPhotos } from './photos.js';
 import { newId } from './lib/util.js';
 
 // ---------------------------------------------------------------------------
@@ -322,6 +323,8 @@ async function main() {
   await replace('orders', []);
   await replace('settings', settings);
   await ensureAdmin();
+  // Swap the generated art for the real sample photos in client/src/assets/images.
+  await applyPhotos();
 
   console.log(`Seeded ${outCategories.length} categories, ${outProducts.length} products. Images in server/uploads/<category>/`);
 }

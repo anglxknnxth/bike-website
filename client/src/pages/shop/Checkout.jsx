@@ -2,26 +2,21 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../../api';
 import { useCart } from '../../context/CartContext';
+import { useCustomer } from '../../context/CustomerContext';
 import { useSettings } from '../../context/SettingsContext';
 import { useDocumentTitle } from '../../hooks';
 import { EmptyState, ErrorBox, Field, Img } from '../../components/ui';
 
-const SAVED_KEY = 'padyak_customer';
-const EMPTY = { name: '', email: '', phone: '', address: { line1: '', barangay: '', city: '', province: '', zip: '' } };
+const EMPTY_ADDRESS = { line1: '', barangay: '', city: '', province: '', zip: '' };
 
-function loadSaved() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(SAVED_KEY) || 'null');
-    return saved ? { ...EMPTY, ...saved, address: { ...EMPTY.address, ...saved.address } } : EMPTY;
-  } catch {
-    return EMPTY;
-  }
-}
+// Prefill from the logged-in account's saved details.
+const fromAccount = (c) => ({ name: c.name || '', email: c.email, phone: c.phone || '', address: { ...EMPTY_ADDRESS, ...(c.address || {}) } });
 
 export default function Checkout() {
   const { items, subtotal } = useCart();
   const { price, shippingFor, settings } = useSettings();
-  const [customer, setCustomer] = useState(loadSaved);
+  const { customer: account, refresh } = useCustomer();
+  const [customer, setCustomer] = useState(() => fromAccount(account));
   const [notes, setNotes] = useState('');
   const [remember, setRemember] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -45,13 +40,13 @@ export default function Checkout() {
     setError(null);
     setSubmitting(true);
     try {
-      if (remember) localStorage.setItem(SAVED_KEY, JSON.stringify(customer));
-      else localStorage.removeItem(SAVED_KEY);
       const res = await api.post('/api/checkout', {
         customer,
         notes,
+        saveDetails: remember,
         items: items.map((i) => ({ productId: i.productId, qty: i.qty, color: i.color })),
       });
+      if (remember) await refresh().catch(() => {});
       window.location.href = res.url; // Stripe hosted checkout
     } catch (err) {
       setError(err);
@@ -74,8 +69,8 @@ export default function Checkout() {
               <Field label="Full name" className="sm:col-span-2">
                 <input className="input" required autoComplete="name" value={customer.name} onChange={set('name')} />
               </Field>
-              <Field label="Email" hint="We will send your receipt here">
-                <input className="input" type="email" required autoComplete="email" value={customer.email} onChange={set('email')} />
+              <Field label="Email" hint="Your receipt goes to your account email">
+                <input className="input bg-ink-50 text-ink-500" type="email" value={customer.email} readOnly />
               </Field>
               <Field label="Mobile number">
                 <input className="input" type="tel" required autoComplete="tel" placeholder="09XX XXX XXXX" value={customer.phone} onChange={set('phone')} />
@@ -107,7 +102,7 @@ export default function Checkout() {
             </div>
             <label className="mt-4 flex items-center gap-3 text-sm text-ink-600">
               <input type="checkbox" className="h-4 w-4 accent-brand-500" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
-              Save my details on this device for next time
+              Save as my default delivery details
             </label>
           </section>
         </div>

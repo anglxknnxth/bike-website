@@ -11,6 +11,7 @@ import { getStripe } from './lib/stripe.js';
 import authRouter from './routes/auth.js';
 import accountRouter from './routes/account.js';
 import customersRouter from './routes/customers.js';
+import newsletterRouter from './routes/newsletter.js';
 import categoriesRouter from './routes/categories.js';
 import productsRouter from './routes/products.js';
 import settingsRouter from './routes/settings.js';
@@ -35,6 +36,7 @@ app.get('/api/health', (req, res) => res.json({ ok: true, stripe: Boolean(getStr
 app.use('/api/auth', authRouter);
 app.use('/api/account', accountRouter);
 app.use('/api/customers', customersRouter);
+app.use('/api/newsletter', newsletterRouter);
 app.use('/api/categories', categoriesRouter);
 app.use('/api/products', productsRouter);
 app.use('/api/settings', settingsRouter);

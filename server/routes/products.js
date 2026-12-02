@@ -32,6 +32,7 @@ function filterProducts(products, categories, q) {
   if (q.max) list = list.filter((p) => p.price <= num(q.max, Infinity));
   if (q.featured) list = list.filter((p) => p.featured);
   if (q.inStock) list = list.filter((p) => p.stock > 0);
+  if (q.sale) list = list.filter((p) => p.compareAtPrice > p.price);
   return [...list].sort(SORTS[q.sort] || SORTS.newest);
 }
 

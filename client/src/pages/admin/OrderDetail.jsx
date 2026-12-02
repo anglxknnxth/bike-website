@@ -91,6 +91,11 @@ export default function OrderDetail() {
             <button className="btn-dark w-full" disabled={busy || (status === order.status && !note)}>Update order</button>
           </form>
 
+          <div className="card space-y-1 p-5 text-sm">
+            <h2 className="font-bold">Customer</h2>
+            <p className="text-ink-600">{order.customerId ? 'Registered customer account' : 'Guest checkout (before accounts were required)'}</p>
+          </div>
+
           <div className="card space-y-3 p-5 text-sm">
             <h2 className="font-bold">Payment</h2>
             <div className="flex justify-between">

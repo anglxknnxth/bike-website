@@ -3,8 +3,21 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { useSettings } from '../../context/SettingsContext';
 import { useDocumentTitle, useFetch } from '../../hooks';
-import ProductCard from '../../components/ProductCard';
+import { ProductCarousel, productBadges } from '../../components/ProductCard';
 import { EmptyState, Img, Paragraphs, QtyStepper, Spinner } from '../../components/ui';
+
+function Accordion({ title, children, defaultOpen = false }) {
+  const [open, setOpen] = useState(defaultOpen);
+  return (
+    <div className="border-b border-ink-200">
+      <button onClick={() => setOpen((o) => !o)} className="flex w-full items-center justify-between py-5 text-left text-xs font-bold uppercase tracking-[0.15em]" aria-expanded={open}>
+        {title}
+        <span className={`text-lg transition ${open ? 'rotate-45' : ''}`}>+</span>
+      </button>
+      {open && <div className="pb-6 text-sm leading-relaxed text-ink-700">{children}</div>}
+    </div>
+  );
+}
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -34,69 +47,82 @@ export default function ProductDetail() {
 
   const inCart = items.filter((i) => i.productId === product.id).reduce((s, i) => s + i.qty, 0);
   const available = Math.max(0, product.stock - inCart);
-  const onSale = product.compareAtPrice && product.compareAtPrice > product.price;
+  const onSale = product.compareAtPrice > product.price;
   const images = product.images?.length ? product.images : [''];
   const specs = Object.entries(product.specs || {});
+  const ship = settings.shipping || {};
+  const contact = settings.contact || {};
 
   return (
-    <div className="container-x py-10">
-      <nav className="mb-6 text-sm text-ink-500">
-        <Link to="/shop" className="hover:text-ink-900">Shop</Link>
+    <div className="container-x py-8">
+      <nav className="mb-6 text-xs font-semibold uppercase tracking-[0.12em] text-ink-400">
+        <Link to="/" className="hover:text-ink-950">Home</Link>
+        <span className="mx-2">/</span>
+        <Link to="/shop" className="hover:text-ink-950">Shop</Link>
         {product.category && (
           <>
             <span className="mx-2">/</span>
-            <Link to={`/shop?category=${product.category.slug}`} className="hover:text-ink-900">{product.category.name}</Link>
+            <Link to={`/shop?category=${product.category.slug}`} className="hover:text-ink-950">{product.category.name}</Link>
           </>
         )}
-        <span className="mx-2">/</span>
-        <span className="text-ink-900">{product.name}</span>
       </nav>
 
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-        {/* Gallery */}
-        <div>
-          <div className="overflow-hidden rounded-3xl bg-ink-50">
-            <Img src={images[active]} alt={product.name} className="aspect-[4/3] w-full object-cover" />
-          </div>
+      <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+        {/* Gallery: thumbnail rail + large image */}
+        <div className="flex flex-col-reverse gap-3 sm:flex-row">
           {images.length > 1 && (
-            <div className="mt-4 grid grid-cols-5 gap-3">
+            <div className="no-scrollbar flex gap-3 overflow-x-auto sm:w-20 sm:flex-col sm:overflow-visible">
               {images.map((src, i) => (
-                <button key={src + i} onClick={() => setActive(i)} className={`overflow-hidden rounded-xl border-2 ${i === active ? 'border-brand-500' : 'border-transparent opacity-70 hover:opacity-100'}`}>
+                <button key={src + i} onClick={() => setActive(i)} className={`w-20 shrink-0 overflow-hidden rounded-[3px] border-2 ${i === active ? 'border-ink-950' : 'border-transparent opacity-60 hover:opacity-100'}`}>
                   <Img src={src} alt="" className="aspect-square w-full object-cover" />
                 </button>
               ))}
             </div>
           )}
-        </div>
-
-        {/* Info */}
-        <div>
-          {product.brand && <p className="text-sm font-semibold uppercase tracking-widest text-brand-600">{product.brand}</p>}
-          <h1 className="mt-2 text-4xl font-black leading-tight">{product.name}</h1>
-          {product.shortDescription && <p className="mt-3 text-lg text-ink-600">{product.shortDescription}</p>}
-
-          <div className="mt-6 flex items-baseline gap-3">
-            <span className="text-3xl font-extrabold">{price(product.price)}</span>
-            {onSale && (
+          <div className="relative flex-1 overflow-hidden rounded-md bg-ink-100">
+            <Img src={images[active]} alt={product.name} className="aspect-square w-full object-cover sm:aspect-[5/4]" />
+            <div className="absolute left-4 top-4 flex flex-col items-start gap-1.5">
+              {productBadges(product).map((b) => (
+                <span key={b.label} className={`badge shadow-sm ${b.cls}`}>{b.label}</span>
+              ))}
+            </div>
+            {images.length > 1 && (
               <>
-                <span className="text-lg text-ink-400 line-through">{price(product.compareAtPrice)}</span>
-                <span className="badge bg-brand-100 text-brand-700">Save {price(product.compareAtPrice - product.price)}</span>
+                <button onClick={() => setActive((active - 1 + images.length) % images.length)} className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 shadow hover:bg-ink-950 hover:text-white" aria-label="Previous image">←</button>
+                <button onClick={() => setActive((active + 1) % images.length)} className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 shadow hover:bg-ink-950 hover:text-white" aria-label="Next image">→</button>
               </>
             )}
           </div>
+        </div>
 
-          <p className={`mt-3 text-sm font-medium ${product.stock > 0 ? (product.stock <= 3 ? 'text-amber-600' : 'text-emerald-600') : 'text-red-600'}`}>
+        {/* Info */}
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          {product.brand && <p className="eyebrow">{product.brand}</p>}
+          <h1 className="heading mt-2 text-4xl sm:text-5xl">{product.name}</h1>
+          {product.shortDescription && <p className="mt-4 text-ink-600">{product.shortDescription}</p>}
+
+          <div className="mt-6 flex flex-wrap items-baseline gap-3">
+            <span className={`text-3xl font-extrabold ${onSale ? 'text-brand-600' : ''}`}>{price(product.price)}</span>
+            {onSale && (
+              <>
+                <span className="text-lg text-ink-400 line-through">{price(product.compareAtPrice)}</span>
+                <span className="badge bg-brand-500 text-white">Save {price(product.compareAtPrice - product.price)}</span>
+              </>
+            )}
+          </div>
+          <p className={`mt-3 flex items-center gap-2 text-sm font-semibold ${product.stock > 0 ? (product.stock <= 3 ? 'text-amber-600' : 'text-emerald-700') : 'text-red-600'}`}>
+            <span className="h-2 w-2 rounded-full bg-current" />
             {product.stock > 0 ? (product.stock <= 3 ? `Only ${product.stock} left in stock` : 'In stock, ready to ship') : 'Sold out'}
           </p>
 
           {product.colors?.length > 0 && (
             <div className="mt-8">
               <p className="label">
-                Color: <span className="font-normal text-ink-500">{color}</span>
+                Color: <span className="font-normal normal-case tracking-normal text-ink-900">{color}</span>
               </p>
               <div className="flex flex-wrap gap-2">
                 {product.colors.map((c) => (
-                  <button key={c} onClick={() => setColor(c)} className={`rounded-full border px-4 py-2 text-sm ${color === c ? 'border-ink-900 bg-ink-900 text-white' : 'border-ink-200 hover:border-ink-900'}`}>
+                  <button key={c} onClick={() => setColor(c)} className={`rounded-[3px] border px-4 py-2.5 text-sm font-semibold ${color === c ? 'border-ink-950 bg-ink-950 text-white' : 'border-ink-300 hover:border-ink-950'}`}>
                     {c}
                   </button>
                 ))}
@@ -104,59 +130,68 @@ export default function ProductDetail() {
             </div>
           )}
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex gap-3">
             <QtyStepper value={Math.min(qty, Math.max(1, available))} max={Math.max(1, available)} onChange={setQty} />
-            <button className="btn-dark flex-1 py-3" disabled={available <= 0} onClick={() => add(product, qty, color)}>
-              {product.stock <= 0 ? 'Sold out' : available <= 0 ? 'All stock in cart' : 'Add to cart'}
+            <button className="btn-primary flex-1 py-4" disabled={available <= 0} onClick={() => add(product, qty, color)}>
+              {product.stock <= 0 ? 'Sold out' : available <= 0 ? 'All stock in your bag' : 'Add to cart'}
             </button>
           </div>
           <button
-            className="btn-primary mt-3 w-full py-3"
+            className="btn-accent mt-3 w-full py-4"
             disabled={product.stock <= 0}
             onClick={() => {
               if (available > 0) add(product, qty, color, { silent: true, openDrawer: false });
               navigate('/checkout');
             }}
           >
-            Buy now
+            Buy it now
           </button>
 
-          <div className="mt-8 grid grid-cols-3 gap-3 text-center text-xs text-ink-600">
-            <div className="rounded-2xl bg-ink-50 p-3">🔧<br />Shop assembled</div>
-            <div className="rounded-2xl bg-ink-50 p-3">🚚<br />Nationwide shipping</div>
-            <div className="rounded-2xl bg-ink-50 p-3">🔒<br />Secure checkout</div>
-          </div>
-        </div>
-      </div>
+          <ul className="mt-8 space-y-3 border-y border-ink-200 py-6 text-sm">
+            <li className="flex gap-3"><span aria-hidden="true">🔧</span> Assembled, tuned and test ridden by our mechanics</li>
+            <li className="flex gap-3"><span aria-hidden="true">🚚</span> {ship.freeThreshold ? `Free shipping on orders over ${price(ship.freeThreshold)}` : 'Nationwide shipping'}</li>
+            <li className="flex gap-3"><span aria-hidden="true">🔒</span> Secure card payment through Stripe</li>
+          </ul>
 
-      <div className="mt-16 grid gap-12 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <h2 className="text-2xl font-extrabold">Overview</h2>
-          <Paragraphs text={product.description} className="mt-4 leading-relaxed text-ink-700" />
-        </div>
-        {specs.length > 0 && (
           <div>
-            <h2 className="text-2xl font-extrabold">Specifications</h2>
-            <dl className="mt-4 divide-y divide-ink-100 rounded-2xl border border-ink-100">
-              {specs.map(([k, v]) => (
-                <div key={k} className="grid grid-cols-3 gap-4 px-5 py-3 text-sm">
-                  <dt className="font-medium text-ink-500">{k}</dt>
-                  <dd className="col-span-2">{v}</dd>
-                </div>
-              ))}
-            </dl>
+            <Accordion title="Description" defaultOpen>
+              <Paragraphs text={product.description} />
+            </Accordion>
+            {specs.length > 0 && (
+              <Accordion title="Specifications">
+                <dl className="divide-y divide-ink-100">
+                  {specs.map(([k, v]) => (
+                    <div key={k} className="grid grid-cols-5 gap-4 py-2.5">
+                      <dt className="col-span-2 font-semibold text-ink-500">{k}</dt>
+                      <dd className="col-span-3 text-ink-900">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </Accordion>
+            )}
+            <Accordion title="Shipping & returns">
+              <p>
+                Shipping fee is {price(ship.fee || 0)} per order{ship.freeThreshold ? `, free for orders over ${price(ship.freeThreshold)}` : ''}. Bikes ship
+                mostly assembled with simple instructions for the final steps. Contact us within 7 days of delivery if something is wrong with your order.
+              </p>
+            </Accordion>
+            <Accordion title="Need help?">
+              <p>Not sure about sizing or which bike fits your riding? Talk to our team.</p>
+              <p className="mt-2">
+                {contact.phone && <a href={`tel:${contact.phone}`} className="font-semibold underline">{contact.phone}</a>}
+                {contact.phone && contact.email && ' · '}
+                {contact.email && <a href={`mailto:${contact.email}`} className="font-semibold underline">{contact.email}</a>}
+              </p>
+            </Accordion>
           </div>
-        )}
+        </div>
       </div>
 
       {product.related?.length > 0 && (
-        <section className="mt-20">
-          <h2 className="text-2xl font-extrabold">You might also like</h2>
-          <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {product.related.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-          </div>
+        <section className="mt-24">
+          <p className="eyebrow">More to ride</p>
+          <h2 className="heading mb-8 mt-2 text-4xl sm:text-5xl">You might also like</h2>
+          <ProductCarousel products={product.related} />
         </section>
       )}
     </div>

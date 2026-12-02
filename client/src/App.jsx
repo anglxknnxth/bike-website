@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import ShopLayout from './components/ShopLayout';
 import AdminLayout from './components/admin/AdminLayout';
 import { useAuth } from './context/AuthContext';
+import { useCustomer } from './context/CustomerContext';
 import { Spinner } from './components/ui';
 
 import Home from './pages/shop/Home';
@@ -16,6 +17,9 @@ import TrackOrder from './pages/shop/TrackOrder';
 import About from './pages/shop/About';
 import Contact from './pages/shop/Contact';
 import NotFound from './pages/shop/NotFound';
+import CustomerLogin from './pages/shop/CustomerLogin';
+import Account from './pages/shop/Account';
+import AccountOrder from './pages/shop/AccountOrder';
 
 import Login from './pages/admin/Login';
 import Dashboard from './pages/admin/Dashboard';
@@ -26,13 +30,22 @@ import Orders from './pages/admin/Orders';
 import OrderDetail from './pages/admin/OrderDetail';
 import SiteContent from './pages/admin/SiteContent';
 import Media from './pages/admin/Media';
-import Account from './pages/admin/Account';
+import AdminAccount from './pages/admin/Account';
+import Customers from './pages/admin/Customers';
 
 function RequireAdmin({ children }) {
   const { user, checking } = useAuth();
   const location = useLocation();
   if (checking) return <Spinner className="h-screen" />;
   if (!user) return <Navigate to="/admin/login" replace state={{ from: location.pathname }} />;
+  return children;
+}
+
+function RequireCustomer({ children }) {
+  const { customer, checking } = useCustomer();
+  const location = useLocation();
+  if (checking) return <Spinner />;
+  if (!customer) return <Navigate to={`/login?next=${encodeURIComponent(location.pathname + location.search)}`} replace />;
   return children;
 }
 
@@ -54,7 +67,11 @@ export default function App() {
           <Route path="shop" element={<Shop />} />
           <Route path="product/:slug" element={<ProductDetail />} />
           <Route path="cart" element={<Cart />} />
-          <Route path="checkout" element={<Checkout />} />
+          <Route path="checkout" element={<RequireCustomer><Checkout /></RequireCustomer>} />
+          <Route path="login" element={<CustomerLogin />} />
+          <Route path="register" element={<CustomerLogin mode="register" />} />
+          <Route path="account" element={<RequireCustomer><Account /></RequireCustomer>} />
+          <Route path="account/orders/:orderNumber" element={<RequireCustomer><AccountOrder /></RequireCustomer>} />
           <Route path="order/success" element={<OrderSuccess />} />
           <Route path="order/cancel" element={<OrderCancel />} />
           <Route path="track" element={<TrackOrder />} />
@@ -81,7 +98,8 @@ export default function App() {
           <Route path="orders/:id" element={<OrderDetail />} />
           <Route path="content" element={<SiteContent />} />
           <Route path="media" element={<Media />} />
-          <Route path="account" element={<Account />} />
+          <Route path="account" element={<AdminAccount />} />
+          <Route path="customers" element={<Customers />} />
           <Route path="*" element={<Navigate to="/admin" replace />} />
         </Route>
       </Routes>

@@ -5,7 +5,7 @@
     "slug": "mountain-bikes",
     "description": "Hardtails and full suspension rigs for trails, bundok, and rough roads.",
     "order": 1,
-    "image": "/uploads/mountain-bikes/sample-bundok-trail-29-1.svg",
+    "image": "/uploads/mountain-bikes/sample-category-mountain-bikes.jpg",
     "createdAt": "2026-11-30T16:53:17.714Z"
   },
   {
@@ -14,7 +14,7 @@
     "slug": "road-bikes",
     "description": "Light, fast and efficient for long rides on smooth pavement.",
     "order": 2,
-    "image": "/uploads/road-bikes/sample-habagat-aero-700c-1.svg",
+    "image": "/uploads/road-bikes/sample-category-road-bikes.jpg",
     "createdAt": "2026-11-30T16:53:17.714Z"
   },
   {
@@ -23,7 +23,7 @@
     "slug": "gravel-bikes",
     "description": "One bike for pavement, dirt roads and weekend adventures.",
     "order": 3,
-    "image": "/uploads/gravel-bikes/sample-lakbay-gravel-grx-1.svg",
+    "image": "/uploads/gravel-bikes/sample-category-gravel-bikes.jpg",
     "createdAt": "2026-11-30T16:53:17.714Z"
   },
   {
@@ -32,7 +32,7 @@
     "slug": "e-bikes",
     "description": "Pedal-assist bikes that make the daily commute easy, even uphill.",
     "order": 4,
-    "image": "/uploads/e-bikes/sample-agos-e-city-250w-1.svg",
+    "image": "/uploads/e-bikes/sample-category-e-bikes.jpg",
     "createdAt": "2026-11-30T16:53:17.714Z"
   },
   {
@@ -41,7 +41,7 @@
     "slug": "kids-bikes",
     "description": "Safe, sturdy and fun first bikes for the little riders.",
     "order": 5,
-    "image": "/uploads/kids-bikes/sample-batang-padyak-16in-1.svg",
+    "image": "/uploads/kids-bikes/sample-category-kids-bikes.jpg",
     "createdAt": "2026-11-30T16:53:17.714Z"
   },
   {
@@ -50,7 +50,7 @@
     "slug": "accessories",
     "description": "Helmets, lights, locks and everything else for the ride.",
     "order": 6,
-    "image": "/uploads/accessories/sample-halo-ventilated-helmet-1.svg",
+    "image": "/uploads/accessories/sample-category-accessories.jpg",
     "createdAt": "2026-11-30T16:53:17.714Z"
   }
 ]

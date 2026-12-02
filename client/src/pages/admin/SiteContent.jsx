@@ -5,6 +5,7 @@ import { useSettings } from '../../context/SettingsContext';
 import { PageHeader } from '../../components/admin/AdminLayout';
 import ImageUploader from '../../components/admin/ImageUploader';
 import { Field, Spinner } from '../../components/ui';
+import { useFetch } from '../../hooks';
 
 const SITE = 'site';
 const TABS = [
@@ -73,7 +74,13 @@ function ListEditor({ items = [], onChange, fields, newItem, label, max = 8 }) {
                 </div>
               ) : (
                 <Field key={f.key} label={f.label} hint={f.hint} className={f.wide ? 'sm:col-span-2' : ''}>
-                  {f.type === 'textarea' ? (
+                  {f.type === 'select' ? (
+                    <select className="input" value={item[f.key] || ''} onChange={(e) => update(i, f.key, e.target.value)}>
+                      {f.options.map(([value, text]) => (
+                        <option key={value} value={value}>{text}</option>
+                      ))}
+                    </select>
+                  ) : f.type === 'textarea' ? (
                     <textarea className="input min-h-20" value={item[f.key] || ''} onChange={(e) => update(i, f.key, e.target.value)} />
                   ) : (
                     <input className="input" value={item[f.key] || ''} onChange={(e) => update(i, f.key, e.target.value)} />
@@ -99,6 +106,13 @@ export default function SiteContent() {
   const [tab, setTab] = useState('general');
   const [saving, setSaving] = useState(false);
   const [dirty, setDirty] = useState(false);
+  const { data: categories } = useFetch('/api/categories');
+  const rowSources = [
+    ['featured', 'Featured products'],
+    ['new', 'Newest products'],
+    ['sale', 'Products on sale'],
+    ...(categories || []).map((c) => [c.slug, `Category: ${c.name}`]),
+  ];
 
   useEffect(() => {
     api.get('/api/settings').then(setS).catch((e) => toast.error(e.message));
@@ -164,7 +178,15 @@ export default function SiteContent() {
                 <Field label="Store name">{text('storeName')}</Field>
                 <Field label="Tagline">{text('tagline')}</Field>
               </div>
-              <Field label="Announcement bar" hint="Thin bar at the very top of every page. Leave empty to hide.">{text('announcement')}</Field>
+              <Field label="Announcement bar" hint="Black bar at the top of every page. One message per line; they rotate. Leave empty to hide.">
+                <textarea
+                  className="input"
+                  rows={3}
+                  value={(s.announcements || []).join('\n')}
+                  onChange={(e) => set('announcements', e.target.value.split('\n'))}
+                  onBlur={() => set('announcements', (s.announcements || []).map((m) => m.trim()).filter(Boolean))}
+                />
+              </Field>
               <Field label="Footer text">{area('footerText', 2)}</Field>
               <div>
                 <span className="label">Logo</span>
@@ -177,20 +199,37 @@ export default function SiteContent() {
 
         {tab === 'home' && (
           <>
-            <Section title="Hero" description="The big banner at the top of the home page.">
-              <Field label="Small label above the title">{text('hero.eyebrow')}</Field>
-              <Field label="Title">{text('hero.title')}</Field>
-              <Field label="Subtitle">{area('hero.subtitle', 3)}</Field>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Main button text">{text('hero.ctaText')}</Field>
-                <Field label="Main button link" hint="e.g. /shop or /shop?category=road-bikes">{text('hero.ctaLink')}</Field>
-                <Field label="Second button text" hint="Leave empty to hide">{text('hero.secondaryText')}</Field>
-                <Field label="Second button link">{text('hero.secondaryLink')}</Field>
-              </div>
-              <div>
-                <span className="label">Background image</span>
-                {image('hero.image')}
-              </div>
+            <Section title="Hero slideshow" description="Full-width slides at the top of the home page. They change every 6 seconds. Wide landscape photos work best (at least 1600px wide).">
+              <ListEditor
+                label="Slide"
+                max={6}
+                items={s.home?.slides || []}
+                onChange={(v) => set('home.slides', v)}
+                newItem={{ eyebrow: '', title: '', subtitle: '', ctaText: 'Shop now', ctaLink: '/shop', image: '' }}
+                fields={[
+                  { key: 'eyebrow', label: 'Small label' },
+                  { key: 'title', label: 'Title' },
+                  { key: 'subtitle', label: 'Subtitle', type: 'textarea', wide: true },
+                  { key: 'ctaText', label: 'Button text' },
+                  { key: 'ctaLink', label: 'Button link', hint: 'e.g. /shop?category=road-bikes' },
+                  { key: 'image', label: 'Image', type: 'image' },
+                ]}
+              />
+            </Section>
+            <Section title="Product rows" description="Scrolling rows of products. The first row shows above the promo banners, the rest below them.">
+              <ListEditor
+                label="Row"
+                max={6}
+                items={s.home?.rows || []}
+                onChange={(v) => set('home.rows', v)}
+                newItem={{ title: '', subtitle: '', source: 'featured', ctaText: 'Explore range' }}
+                fields={[
+                  { key: 'title', label: 'Title' },
+                  { key: 'subtitle', label: 'Small label' },
+                  { key: 'source', label: 'Products to show', type: 'select', options: rowSources },
+                  { key: 'ctaText', label: 'Link text' },
+                ]}
+              />
             </Section>
             <Section title="Selling points" description="Short highlights under the hero.">
               <ListEditor
@@ -205,7 +244,7 @@ export default function SiteContent() {
                 ]}
               />
             </Section>
-            <Section title="Promo banners" description="Large image cards shown below the featured products.">
+            <Section title="Promo banners" description="Full-width image banners between the product rows.">
               <ListEditor
                 label="Banner"
                 max={4}
@@ -220,6 +259,23 @@ export default function SiteContent() {
                   { key: 'image', label: 'Image', type: 'image' },
                 ]}
               />
+            </Section>
+            <Section title="Services block" description="Image and text block near the bottom of the home page. Leave the title empty to hide it.">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label="Small label">{text('home.services.eyebrow')}</Field>
+                <Field label="Title">{text('home.services.title')}</Field>
+                <Field label="Text" className="sm:col-span-2">{area('home.services.text', 3)}</Field>
+                <Field label="Button text">{text('home.services.ctaText')}</Field>
+                <Field label="Button link">{text('home.services.ctaLink')}</Field>
+              </div>
+              <div>
+                <span className="label">Image</span>
+                {image('home.services.image')}
+              </div>
+            </Section>
+            <Section title="Newsletter" description="Sign-up strip at the top of the footer. Subscribers appear in Admin > Customers.">
+              <Field label="Title">{text('home.newsletter.title')}</Field>
+              <Field label="Text">{area('home.newsletter.text', 2)}</Field>
             </Section>
           </>
         )}

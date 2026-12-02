@@ -3,11 +3,12 @@ import { read, transact } from '../lib/jsonDb.js';
 import { requireAdmin } from '../lib/auth.js';
 import { httpError } from '../lib/util.js';
 import { deleteIfUnused, parseUrl } from '../lib/files.js';
+import { withDefaults } from '../lib/siteDefaults.js';
 
 const router = Router();
 
 router.get('/', async (req, res) => {
-  res.json(await read('settings'));
+  res.json(withDefaults(await read('settings')));
 });
 
 function collectUploads(value, out = new Set()) {
@@ -33,7 +34,7 @@ router.put('/', requireAdmin, async (req, res) => {
   });
   const after = collectUploads(saved);
   await deleteIfUnused([...before].filter((u) => !after.has(u)));
-  res.json(saved);
+  res.json(withDefaults(saved));
 });
 
 export default router;

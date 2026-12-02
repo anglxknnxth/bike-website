@@ -1,12 +1,12 @@
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { qs } from '../../api';
 import { useSettings } from '../../context/SettingsContext';
 import { useDocumentTitle, useFetch } from '../../hooks';
-import { ProductGrid } from '../../components/ProductCard';
+import { ProductCarousel } from '../../components/ProductCard';
 import { Img, Spinner } from '../../components/ui';
 
-const FEATURE_ICONS = ['🚚', '🔧', '🔒', '🛡️', '⭐', '💬'];
-
-function SmartLink({ to, className, children }) {
+export function SmartLink({ to, className, children }) {
   if (!to) return null;
   return /^https?:\/\//.test(to) ? (
     <a href={to} className={className} target="_blank" rel="noreferrer">
@@ -19,47 +19,129 @@ function SmartLink({ to, className, children }) {
   );
 }
 
-export default function Home() {
-  const { settings } = useSettings();
-  const hero = settings.hero || {};
-  const { data: categories } = useFetch('/api/categories');
-  const { data: featured, loading } = useFetch('/api/products?featured=1&limit=8');
-  const { data: newest } = useFetch('/api/products?sort=newest&limit=4');
-  useDocumentTitle(settings.seo?.title ? '' : settings.tagline, settings.seo?.title || settings.storeName);
+// Line icons for the selling-points strip, picked in order.
+const USP_ICONS = [
+  'M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zm10 0a2 2 0 100-4 2 2 0 000 4z',
+  'M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z',
+  'M6 11V8a6 6 0 0112 0v3M5 11h14v10H5z',
+  'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zm-3 9l2 2 4-4',
+  'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3z',
+];
 
+// ---------- hero slider ----------
+function HeroSlider({ slides }) {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const count = slides.length;
+  const go = useCallback((n) => setIndex((n + count) % count), [count]);
+
+  useEffect(() => {
+    if (paused || count < 2) return undefined;
+    const t = setTimeout(() => go(index + 1), 6000);
+    return () => clearTimeout(t);
+  }, [index, paused, count, go]);
+
+  if (!count) return null;
   return (
-    <>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-ink-950 text-white">
-        {hero.image && <img src={hero.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-70" />}
-        <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/70 to-transparent" />
-        <div className="container-x relative flex min-h-[560px] flex-col justify-center py-20 lg:min-h-[640px]">
-          {hero.eyebrow && <p className="mb-4 inline-flex w-fit rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-brand-300 backdrop-blur">{hero.eyebrow}</p>}
-          <h1 className="max-w-2xl text-5xl font-black leading-[1.05] sm:text-6xl lg:text-7xl">{hero.title}</h1>
-          {hero.subtitle && <p className="mt-6 max-w-xl text-lg text-ink-200">{hero.subtitle}</p>}
-          <div className="mt-8 flex flex-wrap gap-3">
-            <SmartLink to={hero.ctaLink} className="btn-primary px-7 py-3 text-base">
-              {hero.ctaText || 'Shop now'}
-            </SmartLink>
-            {hero.secondaryText && (
-              <SmartLink to={hero.secondaryLink} className="btn border border-white/30 px-7 py-3 text-base text-white hover:bg-white hover:text-ink-900">
-                {hero.secondaryText}
+    <section className="relative h-[78vh] min-h-[520px] max-h-[820px] overflow-hidden bg-ink-950 text-white" aria-roledescription="carousel">
+      {slides.map((s, i) => (
+        <div key={i} className={`absolute inset-0 transition-opacity duration-1000 ${i === index ? 'opacity-100' : 'pointer-events-none opacity-0'}`} aria-hidden={i !== index}>
+          {s.image && <img src={s.image} alt="" className={`h-full w-full object-cover transition-transform duration-[7000ms] ease-out ${i === index ? 'scale-105' : 'scale-100'}`} />}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10" />
+          <div className="container-x absolute inset-x-0 bottom-0 pb-20 sm:pb-24">
+            {s.eyebrow && <p className="eyebrow text-brand-400">{s.eyebrow}</p>}
+            <h2 className="heading mt-3 max-w-4xl text-5xl sm:text-7xl lg:text-8xl">{s.title}</h2>
+            {s.subtitle && <p className="mt-5 max-w-xl text-base text-white/85 sm:text-lg">{s.subtitle}</p>}
+            {s.ctaLink && (
+              <SmartLink to={s.ctaLink} className="btn-light mt-8">
+                {s.ctaText || 'Shop now'}
               </SmartLink>
             )}
           </div>
         </div>
-      </section>
+      ))}
+      {count > 1 && (
+        <div className="container-x absolute inset-x-0 bottom-6 flex items-center gap-4">
+          <div className="flex flex-1 gap-2">
+            {slides.map((_, i) => (
+              <button key={i} onClick={() => go(i)} className="group h-6 flex-1 max-w-24" aria-label={`Go to slide ${i + 1}`}>
+                <span className="block h-[3px] overflow-hidden bg-white/30">
+                  <span key={`${index}-${paused}`} className={`block h-full bg-white ${i < index ? 'w-full' : i === index ? (paused ? 'w-full' : 'animate-[grow_6s_linear_forwards]') : 'w-0'}`} />
+                </span>
+              </button>
+            ))}
+          </div>
+          <button onClick={() => setPaused((p) => !p)} className="flex h-9 w-9 items-center justify-center rounded-full border border-white/40 text-xs hover:bg-white hover:text-ink-950" aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}>
+            {paused ? '▶' : '❚❚'}
+          </button>
+          <button onClick={() => go(index - 1)} className="flex h-9 w-9 items-center justify-center rounded-full border border-white/40 hover:bg-white hover:text-ink-950" aria-label="Previous slide">←</button>
+          <button onClick={() => go(index + 1)} className="flex h-9 w-9 items-center justify-center rounded-full border border-white/40 hover:bg-white hover:text-ink-950" aria-label="Next slide">→</button>
+        </div>
+      )}
+    </section>
+  );
+}
 
-      {/* Features */}
+function SectionHead({ eyebrow, title, link, linkText }) {
+  return (
+    <div className="mb-8 flex items-end justify-between gap-4">
+      <div>
+        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+        <h2 className="heading mt-2 text-4xl sm:text-5xl">{title}</h2>
+      </div>
+      {link && (
+        <Link to={link} className="shrink-0 text-xs font-bold uppercase tracking-[0.15em] underline underline-offset-[6px] hover:text-brand-600">
+          {linkText || 'View all'}
+        </Link>
+      )}
+    </div>
+  );
+}
+
+// ---------- product rows ----------
+function rowQuery(source) {
+  if (source === 'featured') return { api: { featured: 1 }, link: '/shop' };
+  if (source === 'new') return { api: { sort: 'newest' }, link: '/shop?sort=newest' };
+  if (source === 'sale') return { api: { sale: 1 }, link: '/shop?sale=1' };
+  return { api: { category: source }, link: `/shop?category=${source}` };
+}
+
+function ProductRow({ row }) {
+  const { api, link } = rowQuery(row.source || 'featured');
+  const { data, loading } = useFetch(`/api/products${qs({ ...api, limit: 12 })}`);
+  if (!loading && !data?.length) return null;
+  return (
+    <section className="container-x py-14">
+      <SectionHead eyebrow={row.subtitle} title={row.title} link={link} linkText={row.ctaText || 'Explore range'} />
+      {loading ? <Spinner /> : <ProductCarousel products={data} />}
+    </section>
+  );
+}
+
+export default function Home() {
+  const { settings } = useSettings();
+  const home = settings.home || {};
+  const { data: categories } = useFetch('/api/categories');
+  useDocumentTitle(settings.seo?.title ? '' : settings.tagline, settings.seo?.title || settings.storeName);
+  const rows = home.rows || [];
+  const services = home.services;
+
+  return (
+    <>
+      <HeroSlider slides={home.slides || []} />
+
+      {/* Selling points */}
       {(settings.features || []).length > 0 && (
-        <section className="border-b border-ink-100 bg-ink-50">
-          <div className="container-x grid gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="border-b border-ink-200">
+          <div className="container-x grid grid-cols-2 divide-ink-200 lg:grid-cols-4 lg:divide-x">
             {settings.features.map((f, i) => (
-              <div key={i} className="flex gap-3">
-                <span className="text-2xl" aria-hidden="true">{FEATURE_ICONS[i % FEATURE_ICONS.length]}</span>
+              <div key={i} className="flex items-center gap-4 px-2 py-6 lg:justify-center lg:px-6">
+                <svg className="h-8 w-8 shrink-0 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d={USP_ICONS[i % USP_ICONS.length]} />
+                </svg>
                 <div>
-                  <p className="font-semibold">{f.title}</p>
-                  <p className="text-sm text-ink-500">{f.text}</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.12em]">{f.title}</p>
+                  <p className="mt-0.5 hidden text-xs text-ink-500 sm:block">{f.text}</p>
                 </div>
               </div>
             ))}
@@ -67,26 +149,21 @@ export default function Home() {
         </section>
       )}
 
-      {/* Categories */}
+      {/* Category tiles */}
       {categories?.length > 0 && (
-        <section className="container-x py-20">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-widest text-brand-600">Find your ride</p>
-              <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">Shop by category</h2>
-            </div>
-            <Link to="/shop" className="hidden text-sm font-semibold hover:text-brand-600 sm:block">
-              View all products →
-            </Link>
-          </div>
-          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 lg:gap-6">
+        <section className="container-x py-16">
+          <SectionHead eyebrow="Find your ride" title="Shop by category" link="/shop" linkText="Shop all" />
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
             {categories.map((c) => (
-              <Link key={c.id} to={`/shop?category=${c.slug}`} className="group relative overflow-hidden rounded-3xl bg-ink-100">
-                <Img src={c.image} alt={c.name} className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-ink-950/10 to-transparent" />
-                <div className="absolute bottom-0 left-0 p-4 text-white sm:p-6">
-                  <p className="font-display text-lg font-extrabold sm:text-2xl">{c.name}</p>
-                  <p className="text-xs text-ink-200 sm:text-sm">{c.productCount} products</p>
+              <Link key={c.id} to={`/shop?category=${c.slug}`} className="group relative block overflow-hidden rounded-md bg-ink-100">
+                <Img src={c.image} alt={c.name} className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 text-white sm:p-6">
+                  <div>
+                    <p className="heading text-2xl sm:text-4xl">{c.name}</p>
+                    <p className="mt-1 text-xs text-white/70">{c.productCount} products</p>
+                  </div>
+                  <span className="btn-light btn-sm hidden sm:inline-flex">Shop now</span>
                 </div>
               </Link>
             ))}
@@ -94,47 +171,44 @@ export default function Home() {
         </section>
       )}
 
-      {/* Featured products */}
-      <section className="container-x pb-20">
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-widest text-brand-600">Staff picks</p>
-            <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">Featured</h2>
-          </div>
-          <Link to="/shop" className="text-sm font-semibold hover:text-brand-600">
-            Shop all →
-          </Link>
-        </div>
-        <div className="mt-10">{loading ? <Spinner /> : <ProductGrid products={featured || []} />}</div>
-      </section>
+      {/* First product row, then banners, then the remaining rows (Wolfi's-style rhythm) */}
+      {rows.slice(0, 1).map((r, i) => <ProductRow key={`r${i}`} row={r} />)}
 
-      {/* Banners */}
-      {(settings.banners || []).length > 0 && (
-        <section className="container-x grid gap-6 pb-20 md:grid-cols-2">
-          {settings.banners.map((b, i) => (
-            <div key={i} className="relative overflow-hidden rounded-3xl bg-ink-900 text-white">
-              {b.image && <img src={b.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-60" />}
-              <div className="absolute inset-0 bg-gradient-to-r from-ink-950/90 to-ink-950/20" />
-              <div className="relative flex min-h-72 flex-col justify-end p-8">
-                <h3 className="text-3xl font-extrabold">{b.title}</h3>
-                {b.text && <p className="mt-2 max-w-sm text-ink-200">{b.text}</p>}
-                {b.link && (
-                  <SmartLink to={b.link} className="btn mt-5 w-fit bg-white text-ink-900 hover:bg-brand-500 hover:text-white">
-                    {b.ctaText || 'Shop now'}
-                  </SmartLink>
-                )}
-              </div>
+      {(settings.banners || []).map((b, i) => (
+        <section key={i} className="relative my-6 overflow-hidden bg-ink-950 text-white">
+          {b.image && <img src={b.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-75" />}
+          <div className={`absolute inset-0 ${i % 2 ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-black/80 via-black/40 to-transparent`} />
+          <div className={`container-x relative flex min-h-[420px] items-center py-16 sm:min-h-[480px] ${i % 2 ? 'justify-end text-right' : ''}`}>
+            <div className="max-w-lg">
+              <h2 className="heading text-5xl sm:text-6xl">{b.title}</h2>
+              {b.text && <p className="mt-4 text-white/85 sm:text-lg">{b.text}</p>}
+              {b.link && (
+                <SmartLink to={b.link} className="btn-light mt-7">
+                  {b.ctaText || 'Shop now'}
+                </SmartLink>
+              )}
             </div>
-          ))}
+          </div>
         </section>
-      )}
+      ))}
 
-      {/* New arrivals */}
-      {newest?.length > 0 && (
-        <section className="container-x">
-          <h2 className="text-3xl font-extrabold sm:text-4xl">New arrivals</h2>
-          <div className="mt-10">
-            <ProductGrid products={newest} />
+      {rows.slice(1).map((r, i) => <ProductRow key={`r${i + 1}`} row={r} />)}
+
+      {/* Services block */}
+      {services?.title && (
+        <section className="container-x py-14">
+          <div className="grid overflow-hidden rounded-md bg-ink-950 text-white lg:grid-cols-2">
+            <Img src={services.image} alt="" className="aspect-[4/3] h-full w-full object-cover lg:aspect-auto" />
+            <div className="flex flex-col justify-center p-8 sm:p-14">
+              {services.eyebrow && <p className="eyebrow text-brand-400">{services.eyebrow}</p>}
+              <h2 className="heading mt-3 text-4xl sm:text-6xl">{services.title}</h2>
+              {services.text && <p className="mt-5 max-w-md text-white/75">{services.text}</p>}
+              {services.ctaLink && (
+                <SmartLink to={services.ctaLink} className="btn-accent mt-8 w-fit">
+                  {services.ctaText || 'Learn more'}
+                </SmartLink>
+              )}
+            </div>
           </div>
         </section>
       )}

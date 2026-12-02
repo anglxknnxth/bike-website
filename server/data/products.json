@@ -26,8 +26,8 @@
     "sku": "PB-0001",
     "categoryId": "wfiowoa66c56",
     "images": [
-      "/uploads/mountain-bikes/sample-bundok-trail-29-1.svg",
-      "/uploads/mountain-bikes/sample-bundok-trail-29-2.svg"
+      "/uploads/mountain-bikes/sample-bundok-trail-29-1.jpg",
+      "/uploads/mountain-bikes/sample-bundok-trail-29-2.jpg"
     ],
     "active": true,
     "createdAt": "2026-11-30T16:53:17.714Z"
@@ -58,8 +58,8 @@
     "sku": "PB-0002",
     "categoryId": "wfiowoa66c56",
     "images": [
-      "/uploads/mountain-bikes/sample-bundok-enduro-fs-1.svg",
-      "/uploads/mountain-bikes/sample-bundok-enduro-fs-2.svg"
+      "/uploads/mountain-bikes/sample-bundok-enduro-fs-1.jpg",
+      "/uploads/mountain-bikes/sample-bundok-enduro-fs-2.jpg"
     ],
     "active": true,
     "createdAt": "2026-11-30T15:53:17.714Z"
@@ -90,8 +90,8 @@
     "sku": "PB-0003",
     "categoryId": "wfiowoa66c56",
     "images": [
-      "/uploads/mountain-bikes/sample-talampas-xc-29er-1.svg",
-      "/uploads/mountain-bikes/sample-talampas-xc-29er-2.svg"
+      "/uploads/mountain-bikes/sample-talampas-xc-29er-1.jpg",
+      "/uploads/mountain-bikes/sample-talampas-xc-29er-2.jpg"
     ],
     "featured": false,
     "active": true,
@@ -124,8 +124,8 @@
     "sku": "PB-0004",
     "categoryId": "36f9aw9yds7h",
     "images": [
-      "/uploads/road-bikes/sample-habagat-aero-700c-1.svg",
-      "/uploads/road-bikes/sample-habagat-aero-700c-2.svg"
+      "/uploads/road-bikes/sample-habagat-aero-700c-1.jpg",
+      "/uploads/road-bikes/sample-habagat-aero-700c-2.jpg"
     ],
     "active": true,
     "createdAt": "2026-11-30T13:53:17.714Z"
@@ -156,8 +156,8 @@
     "sku": "PB-0005",
     "categoryId": "36f9aw9yds7h",
     "images": [
-      "/uploads/road-bikes/sample-kalsada-sport-700c-1.svg",
-      "/uploads/road-bikes/sample-kalsada-sport-700c-2.svg"
+      "/uploads/road-bikes/sample-kalsada-sport-700c-1.jpg",
+      "/uploads/road-bikes/sample-kalsada-sport-700c-2.jpg"
     ],
     "featured": false,
     "active": true,
@@ -190,8 +190,8 @@
     "sku": "PB-0006",
     "categoryId": "95y33uu22kd9",
     "images": [
-      "/uploads/gravel-bikes/sample-lakbay-gravel-grx-1.svg",
-      "/uploads/gravel-bikes/sample-lakbay-gravel-grx-2.svg"
+      "/uploads/gravel-bikes/sample-lakbay-gravel-grx-1.jpg",
+      "/uploads/gravel-bikes/sample-lakbay-gravel-grx-2.jpg"
     ],
     "active": true,
     "createdAt": "2026-11-30T11:53:17.714Z"
@@ -221,8 +221,8 @@
     "sku": "PB-0007",
     "categoryId": "95y33uu22kd9",
     "images": [
-      "/uploads/gravel-bikes/sample-lakbay-adventure-1.svg",
-      "/uploads/gravel-bikes/sample-lakbay-adventure-2.svg"
+      "/uploads/gravel-bikes/sample-lakbay-adventure-1.jpg",
+      "/uploads/gravel-bikes/sample-lakbay-adventure-2.jpg"
     ],
     "featured": false,
     "active": true,
@@ -258,8 +258,8 @@
     "sku": "PB-0008",
     "categoryId": "feusjfitl7zp",
     "images": [
-      "/uploads/e-bikes/sample-agos-e-city-250w-1.svg",
-      "/uploads/e-bikes/sample-agos-e-city-250w-2.svg"
+      "/uploads/e-bikes/sample-agos-e-city-250w-1.jpg",
+      "/uploads/e-bikes/sample-agos-e-city-250w-2.jpg"
     ],
     "active": true,
     "createdAt": "2026-11-30T09:53:17.714Z"
@@ -292,8 +292,8 @@
     "sku": "PB-0009",
     "categoryId": "feusjfitl7zp",
     "images": [
-      "/uploads/e-bikes/sample-agos-e-trail-1.svg",
-      "/uploads/e-bikes/sample-agos-e-trail-2.svg"
+      "/uploads/e-bikes/sample-agos-e-trail-1.jpg",
+      "/uploads/e-bikes/sample-agos-e-trail-2.jpg"
     ],
     "featured": false,
     "active": true,
@@ -326,8 +326,8 @@
     "sku": "PB-0010",
     "categoryId": "ewj1dew2ixj5",
     "images": [
-      "/uploads/kids-bikes/sample-batang-padyak-16in-1.svg",
-      "/uploads/kids-bikes/sample-batang-padyak-16in-2.svg"
+      "/uploads/kids-bikes/sample-batang-padyak-16in-1.jpg",
+      "/uploads/kids-bikes/sample-batang-padyak-16in-2.jpg"
     ],
     "featured": false,
     "active": true,
@@ -359,8 +359,8 @@
     "sku": "PB-0011",
     "categoryId": "ewj1dew2ixj5",
     "images": [
-      "/uploads/kids-bikes/sample-batang-padyak-20in-1.svg",
-      "/uploads/kids-bikes/sample-batang-padyak-20in-2.svg"
+      "/uploads/kids-bikes/sample-batang-padyak-20in-1.jpg",
+      "/uploads/kids-bikes/sample-batang-padyak-20in-2.jpg"
     ],
     "featured": false,
     "active": true,
@@ -391,7 +391,7 @@
     "sku": "PB-0012",
     "categoryId": "cljuru2g8hve",
     "images": [
-      "/uploads/accessories/sample-halo-ventilated-helmet-1.svg"
+      "/uploads/accessories/sample-halo-ventilated-helmet-1.jpg"
     ],
     "active": true,
     "createdAt": "2026-11-30T05:53:17.714Z"
@@ -417,7 +417,7 @@
     "sku": "PB-0013",
     "categoryId": "cljuru2g8hve",
     "images": [
-      "/uploads/accessories/sample-ilaw-usb-light-set-1.svg"
+      "/uploads/accessories/sample-ilaw-usb-light-set-1.jpg"
     ],
     "featured": false,
     "active": true,
@@ -443,7 +443,7 @@
     "sku": "PB-0014",
     "categoryId": "cljuru2g8hve",
     "images": [
-      "/uploads/accessories/sample-kandado-u-lock-1.svg"
+      "/uploads/accessories/sample-kandado-u-lock-1.jpg"
     ],
     "featured": false,
     "active": true,
@@ -472,7 +472,7 @@
     "sku": "PB-0015",
     "categoryId": "cljuru2g8hve",
     "images": [
-      "/uploads/accessories/sample-tubig-bottle-750ml-1.svg"
+      "/uploads/accessories/sample-tubig-bottle-750ml-1.jpg"
     ],
     "featured": false,
     "active": true,

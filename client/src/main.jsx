@@ -6,6 +6,7 @@ import App from './App';
 import { SettingsProvider } from './context/SettingsContext';
 import { CartProvider } from './context/CartContext';
 import { AuthProvider } from './context/AuthContext';
+import { CustomerProvider } from './context/CustomerContext';
 import './index.css';
 
 createRoot(document.getElementById('root')).render(
@@ -13,10 +14,12 @@ createRoot(document.getElementById('root')).render(
     <BrowserRouter>
       <SettingsProvider>
         <AuthProvider>
-          <CartProvider>
-            <App />
-            <Toaster position="bottom-center" toastOptions={{ style: { borderRadius: '999px', fontSize: '14px' } }} />
-          </CartProvider>
+          <CustomerProvider>
+            <CartProvider>
+              <App />
+              <Toaster position="bottom-center" toastOptions={{ style: { borderRadius: '4px', fontSize: '14px' } }} />
+            </CartProvider>
+          </CustomerProvider>
         </AuthProvider>
       </SettingsProvider>
     </BrowserRouter>

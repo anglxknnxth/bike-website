@@ -68,7 +68,7 @@ export default function OrderSuccess() {
       <OrderSummary order={order} className="mt-10" />
       <div className="mt-8 flex justify-center gap-3">
         <Link to="/shop" className="btn-dark">Continue shopping</Link>
-        <Link to={`/track?order=${order.orderNumber}`} className="btn-outline">Track order</Link>
+        <Link to="/account" className="btn-outline">View my orders</Link>
       </div>
     </div>
   );

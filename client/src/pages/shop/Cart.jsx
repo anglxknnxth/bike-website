@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
+import { useCustomer } from '../../context/CustomerContext';
 import { useSettings } from '../../context/SettingsContext';
 import { useDocumentTitle } from '../../hooks';
 import { EmptyState, Img, QtyStepper } from '../../components/ui';
 
 export default function Cart() {
   const { items, subtotal, setQty, remove } = useCart();
+  const { customer } = useCustomer();
   const { price, shippingFor, settings } = useSettings();
   useDocumentTitle('Cart', settings.storeName);
   const shipping = shippingFor(subtotal);
@@ -64,8 +66,8 @@ export default function Cart() {
             <span>Total</span>
             <span>{price(subtotal + shipping)}</span>
           </div>
-          <Link to="/checkout" className="btn-primary w-full py-3">
-            Proceed to checkout
+          <Link to={customer ? '/checkout' : '/login?next=%2Fcheckout'} className="btn-primary w-full py-3">
+            {customer ? 'Proceed to checkout' : 'Log in to check out'}
           </Link>
           <Link to="/shop" className="block text-center text-sm font-medium text-ink-500 hover:text-ink-900">
             Continue shopping
