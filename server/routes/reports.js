@@ -61,7 +61,7 @@ router.get('/sales', async (req, res) => {
       prod.set(i.productId, cur);
     }
   }
-  const bestSellers = [...prod.values()].sort((a, b) => b.units - a.units || b.revenue - a.revenue).slice(0, 10);
+  const bestSellers = [...prod.values()].sort((a, b) => b.units - a.units || b.revenue - a.revenue).slice(0, 50);
   const cat = new Map();
   for (const ps of prod.values()) {
     const p = products.find((x) => x.id === ps.productId);
@@ -80,6 +80,22 @@ router.get('/sales', async (req, res) => {
     coupons.set(o.couponCode, cur);
   }
 
+  // Customers who spent the most in the range.
+  const customers = await read('customers');
+  const spend = new Map();
+  for (const o of sales) {
+    const key = o.customerId || o.customer.email;
+    const cur = spend.get(key) || { customerId: o.customerId || null, name: o.customer.name, email: o.customer.email, orders: 0, spent: 0, last: '' };
+    cur.orders += 1;
+    cur.spent += netTotal(o);
+    if (saleDate(o) > cur.last) cur.last = saleDate(o);
+    spend.set(key, cur);
+  }
+  const topCustomers = [...spend.values()]
+    .map((c) => ({ ...c, name: customers.find((x) => x.id === c.customerId)?.name || c.name }))
+    .sort((a, b) => b.spent - a.spent)
+    .slice(0, 20);
+
   res.json({
     from: dayKey(r.from),
     to: dayKey(r.to),
@@ -90,11 +106,12 @@ router.get('/sales', async (req, res) => {
     refunds,
     discounts,
     shipping,
-    newCustomers: (await read('customers')).filter((c) => inRange(c.createdAt, r)).length,
+    newCustomers: customers.filter((c) => inRange(c.createdAt, r)).length,
     days: [...byDay.values()],
     bestSellers,
     categories: [...cat.values()].sort((a, b) => b.revenue - a.revenue),
     coupons: [...coupons.values()].sort((a, b) => b.orders - a.orders),
+    topCustomers,
   });
 });
 

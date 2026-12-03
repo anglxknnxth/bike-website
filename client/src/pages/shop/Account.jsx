@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import AddressFields from '../../components/AddressFields';
+import MyReviews from '../../components/MyReviews';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { api, formatDate } from '../../api';
@@ -11,6 +12,7 @@ import { EmptyState, ErrorBox, Field, Img, Spinner, StatusBadge } from '../../co
 const TABS = [
   { id: 'orders', label: 'My orders' },
   { id: 'profile', label: 'Profile & address' },
+  { id: 'reviews', label: 'Reviews' },
   { id: 'password', label: 'Password' },
 ];
 
@@ -166,6 +168,7 @@ export default function Account() {
         <div>
           {tab === 'orders' && <Orders />}
           {tab === 'profile' && <Profile />}
+          {tab === 'reviews' && <MyReviews />}
           {tab === 'password' && <Password />}
         </div>
       </div>

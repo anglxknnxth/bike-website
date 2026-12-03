@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useSettings } from '../context/SettingsContext';
 import { Img } from './ui';
+import { Stars } from './Stars';
 
 const NEW_DAYS = 30;
 
@@ -57,6 +58,11 @@ export default function ProductCard({ product }) {
           </div>
         )}
         <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-ink-400">{product.brand || product.category?.name}</p>
+        {product.ratingCount > 0 && (
+          <p className="mt-1 flex items-center gap-1.5 text-xs text-ink-500">
+            <Stars value={product.rating} size="h-3.5 w-3.5" /> {product.rating.toFixed(1)} ({product.ratingCount})
+          </p>
+        )}
         <Link to={`/product/${product.slug}`} className="mt-1 text-[15px] font-semibold leading-snug hover:text-brand-600">
           {product.name}
         </Link>

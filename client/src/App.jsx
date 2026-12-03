@@ -21,6 +21,8 @@ import CustomerLogin from './pages/shop/CustomerLogin';
 import Account from './pages/shop/Account';
 import AccountOrder from './pages/shop/AccountOrder';
 import InfoPage from './pages/shop/InfoPage';
+import Reviews from './pages/shop/Reviews';
+import AdminReviews from './pages/admin/Reviews';
 
 import Login from './pages/admin/Login';
 import Dashboard from './pages/admin/Dashboard';
@@ -89,6 +91,7 @@ export default function App() {
           <Route path="about" element={<About />} />
           <Route path="contact" element={<Contact />} />
           <Route path="page/:slug" element={<InfoPage />} />
+          <Route path="reviews" element={<Reviews />} />
           <Route path="*" element={<NotFound />} />
         </Route>
 
@@ -117,7 +120,9 @@ export default function App() {
           <Route path="deliveries" element={<Deliveries />} />
           <Route path="shipping" element={<ShippingRates />} />
           <Route path="coupons" element={<Coupons />} />
-          <Route path="reports" element={<Reports />} />
+          <Route path="reviews" element={<AdminReviews />} />
+          <Route path="reports" element={<Navigate to="/admin/reports/sales" replace />} />
+          <Route path="reports/:section" element={<Reports />} />
           <Route path="pages" element={<AdminPages />} />
           <Route path="users" element={<Users />} />
           <Route path="activity" element={<Activity />} />

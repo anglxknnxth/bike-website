@@ -419,6 +419,7 @@ function Footer() {
           <ul className="mt-5 space-y-2.5 text-sm">
             <li><Link to="/account" className="hover:text-white">My account</Link></li>
             <li><Link to="/track" className="hover:text-white">Track your order</Link></li>
+            <li><Link to="/reviews" className="hover:text-white">Customer reviews</Link></li>
             <li><Link to="/contact" className="hover:text-white">Contact us</Link></li>
             <li><Link to="/about" className="hover:text-white">About us</Link></li>
             {(pages || []).filter((p) => p.showInFooter).map((p) => (

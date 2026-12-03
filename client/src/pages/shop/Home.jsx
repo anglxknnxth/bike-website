@@ -5,6 +5,7 @@ import { useSettings } from '../../context/SettingsContext';
 import { useDocumentTitle, useFetch, useMeta } from '../../hooks';
 import { ProductCarousel } from '../../components/ProductCard';
 import { Img, Spinner } from '../../components/ui';
+import { Stars } from '../../components/Stars';
 
 export function SmartLink({ to, className, children }) {
   if (!to) return null;
@@ -195,6 +196,8 @@ export default function Home() {
 
       {rows.slice(1).map((r, i) => <ProductRow key={`r${i + 1}`} row={r} />)}
 
+      <FeaturedReviews />
+
       {/* Services block */}
       {services?.title && (
         <section className="container-x py-14">
@@ -214,5 +217,32 @@ export default function Home() {
         </section>
       )}
     </>
+  );
+}
+
+/** Reviews the admin pinned. Hidden when none are pinned. */
+function FeaturedReviews() {
+  const { data } = useFetch('/api/reviews/featured');
+  if (!data?.length) return null;
+  return (
+    <section className="container-x py-14">
+      <SectionHead eyebrow="Verified purchases" title="What riders say" link="/reviews" linkText="All reviews" />
+      <div className="no-scrollbar -mx-4 flex snap-x gap-4 overflow-x-auto px-4 sm:gap-6">
+        {data.map((r) => (
+          <figure key={r.id} className="card flex w-[85%] shrink-0 snap-start flex-col p-6 sm:w-[45%] lg:w-[31.5%]">
+            <Stars value={r.rating} size="h-5 w-5" />
+            {r.title && <p className="mt-3 font-bold">{r.title}</p>}
+            <blockquote className="mt-2 line-clamp-5 flex-1 leading-relaxed text-ink-700">“{r.body}”</blockquote>
+            <figcaption className="mt-5 flex items-center gap-3 border-t border-ink-200 pt-4">
+              <Img src={r.productImage} alt="" className="h-11 w-11 rounded object-cover" />
+              <span className="text-sm">
+                <b className="block">{r.name}</b>
+                <Link to={`/product/${r.productSlug}`} className="text-ink-500 hover:text-ink-900 hover:underline">{r.productName}</Link>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
   );
 }

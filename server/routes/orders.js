@@ -67,7 +67,7 @@ router.get('/', requireAdmin, async (req, res) => {
 });
 
 router.get('/stats', requireAdmin, async (req, res) => {
-  const [orders, products, customers, subscribers] = await Promise.all([read('orders'), read('products'), read('customers'), read('subscribers')]);
+  const [orders, products, customers, subscribers, reviews] = await Promise.all([read('orders'), read('products'), read('customers'), read('subscribers'), read('reviews')]);
   const sales = orders.filter(isSale);
   const byStatus = Object.fromEntries(ORDER_STATUSES.map((s) => [s, 0]));
   for (const o of orders) byStatus[o.status] = (byStatus[o.status] || 0) + 1;
@@ -106,6 +106,8 @@ router.get('/stats', requireAdmin, async (req, res) => {
     subscriberCount: subscribers.length,
     lowStock: products.filter((p) => p.active && p.stock <= 3).map((p) => ({ id: p.id, name: p.name, stock: p.stock, image: p.images?.[0] || '' })),
     recent: orders.sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 6),
+    newReviews: reviews.filter((r) => !r.seen).length,
+    latestReviews: [...reviews].sort((x, y) => y.createdAt.localeCompare(x.createdAt)).slice(0, 5).map((r) => ({ id: r.id, productName: r.productName, productImage: r.productImage, name: r.name, rating: r.rating, title: r.title, body: r.body, pinned: Boolean(r.pinned), hidden: Boolean(r.hidden), seen: Boolean(r.seen), createdAt: r.createdAt })),
     days,
     months,
     month: {

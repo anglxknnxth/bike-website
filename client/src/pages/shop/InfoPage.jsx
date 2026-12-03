@@ -33,6 +33,7 @@ export default function InfoPage() {
               </Link>
             </li>
           ))}
+          <li><Link to="/reviews" className="text-ink-600 hover:text-ink-950">Customer reviews</Link></li>
           <li><Link to="/contact" className="text-ink-600 hover:text-ink-950">Contact us</Link></li>
         </ul>
       </aside>

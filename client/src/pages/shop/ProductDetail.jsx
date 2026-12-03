@@ -5,6 +5,9 @@ import { useSettings } from '../../context/SettingsContext';
 import { useDocumentTitle, useFetch, useMeta } from '../../hooks';
 import { ProductCarousel, productBadges } from '../../components/ProductCard';
 import { EmptyState, Img, Paragraphs, QtyStepper, Spinner } from '../../components/ui';
+import { Stars } from '../../components/Stars';
+import { RatingSummary, ReviewCard } from '../../components/ReviewList';
+import { qs } from '../../api';
 
 function Accordion({ title, children, defaultOpen = false }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -147,6 +150,11 @@ export default function ProductDetail() {
         <div className="lg:sticky lg:top-28 lg:self-start">
           {product.brand && <p className="eyebrow">{product.brand}</p>}
           <h1 className="heading mt-2 text-4xl sm:text-5xl">{product.name}</h1>
+          {product.ratingCount > 0 && (
+            <a href="#reviews" className="mt-2 inline-flex items-center gap-2 text-sm hover:underline">
+              <Stars value={product.rating} /> {product.rating.toFixed(1)} · {product.ratingCount} review{product.ratingCount === 1 ? '' : 's'}
+            </a>
+          )}
           {product.shortDescription && <p className="mt-4 text-ink-600">{product.shortDescription}</p>}
 
           <div className="mt-6 flex flex-wrap items-baseline gap-3">
@@ -263,6 +271,8 @@ export default function ProductDetail() {
         </div>
       </div>
 
+      <ProductReviews productId={product.id} />
+
       {product.related?.length > 0 && (
         <section className="mt-24">
           <p className="eyebrow">More to ride</p>
@@ -271,5 +281,33 @@ export default function ProductDetail() {
         </section>
       )}
     </div>
+  );
+}
+
+function ProductReviews({ productId }) {
+  const [rating, setRating] = useState(0);
+  const { data } = useFetch(`/api/reviews${qs({ productId, rating })}`);
+  return (
+    <section id="reviews" className="mt-24 scroll-mt-28">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="eyebrow">Verified purchases</p>
+          <h2 className="heading mt-2 text-4xl sm:text-5xl">Reviews</h2>
+        </div>
+        <Link to="/account?tab=reviews" className="btn-outline btn-sm">Bought this? Write a review</Link>
+      </div>
+      {!data ? (
+        <Spinner />
+      ) : !data.summary.count ? (
+        <p className="mt-6 text-ink-500">No reviews yet. Be the first to share how it rides.</p>
+      ) : (
+        <div className="mt-8 grid gap-10 lg:grid-cols-[320px_1fr]">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <RatingSummary summary={data.summary} rating={rating} onRating={setRating} />
+          </div>
+          <div>{data.reviews.map((r) => <ReviewCard key={r.id} review={r} />)}</div>
+        </div>
+      )}
+    </section>
   );
 }
