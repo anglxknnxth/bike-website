@@ -1,11 +1,14 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { api, formatPrice } from '../api';
+import { usePreviewDraft } from '../components/previewBridge';
 
 const SettingsContext = createContext(null);
 
 export function SettingsProvider({ children }) {
   const [settings, setSettings] = useState(null);
   const [error, setError] = useState(null);
+  // In the admin live preview, unsaved settings from the editor replace the saved ones.
+  const draft = usePreviewDraft('settings');
 
   const reload = () =>
     api
@@ -32,17 +35,19 @@ export function SettingsProvider({ children }) {
   }, [settings]);
 
   const value = useMemo(() => {
-    const currency = settings?.currency || 'PHP';
+    const active = draft || settings;
+    const currency = active?.currency || 'PHP';
     return {
-      settings: settings || {},
+      settings: active || {},
       loaded: Boolean(settings),
+      preview: Boolean(draft),
       error,
       reload,
       price: (n) => formatPrice(n, currency),
       // Shipping depends on the address, so the cart only knows the free-shipping rule.
-      freeShipping: settings?.shippingRates?.freeShipping || { threshold: 0, maxSubsidy: 0 },
+      freeShipping: active?.shippingRates?.freeShipping || { threshold: 0, maxSubsidy: 0 },
     };
-  }, [settings, error]);
+  }, [settings, draft, error]);
 
   return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>;
 }

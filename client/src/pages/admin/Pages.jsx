@@ -3,7 +3,7 @@ import toast from 'react-hot-toast';
 import { api, formatDate } from '../../api';
 import { useFetch } from '../../hooks';
 import { PageHeader } from '../../components/admin/adminLayout';
-import RichText from '../../components/richText';
+import SitePreview from '../../components/admin/sitePreview';
 import { ErrorBox, Field, Modal, Spinner } from '../../components/ui';
 
 const EMPTY = { title: '', slug: '', body: '', showInFooter: true, published: true, order: 10 };
@@ -47,7 +47,7 @@ function PageForm({ initial, onClose, onSaved }) {
         {tab === 'write' ? (
           <textarea className="input min-h-[360px] font-mono text-sm" value={f.body} onChange={set('body')} />
         ) : (
-          <div className="min-h-[360px] rounded border border-ink-300 p-4"><RichText text={f.body} /></div>
+          <SitePreview kind="page" path={`/page/${initial?.id && initial.slug ? initial.slug : '__preview'}`} draft={{ ...f, updatedAt: new Date().toISOString() }} height={520} />
         )}
         <p className="mt-1 text-xs text-ink-500">Leave an empty line between paragraphs. Start a line with "## " for a heading and "- " for a bullet point.</p>
       </div>

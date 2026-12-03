@@ -4,16 +4,22 @@ import { useSettings } from '../../context/settingsContext';
 import { useDocumentTitle, useFetch, useMeta } from '../../hooks';
 import { EmptyState, Spinner } from '../../components/ui';
 import RichText from '../../components/richText';
+import { usePreviewDraft } from '../../components/previewBridge';
 
 export default function InfoPage() {
   const { slug } = useParams();
   const { settings } = useSettings();
-  const { data: page, loading, error } = useFetch(`/api/pages/${slug}`);
+  const draft = usePreviewDraft('page');
+  const { data: saved, loading: loadingSaved, error: savedError } = useFetch(slug === '__preview' ? null : `/api/pages/${slug}`);
+  // In the admin live preview the unsaved page from the editor is shown.
+  const page = draft || saved;
+  const loading = !draft && loadingSaved;
+  const error = draft ? null : slug === '__preview' ? null : savedError;
   const { data: pages } = useFetch('/api/pages');
   useDocumentTitle(page?.title, settings.storeName);
   useMeta({ title: page?.title, description: page?.body?.replace(/[#-]/g, '').slice(0, 155) });
 
-  if (loading) return <Spinner />;
+  if (loading || (slug === '__preview' && !draft)) return <Spinner />;
   if (error || !page) {
     return (
       <div className="container-x py-16">

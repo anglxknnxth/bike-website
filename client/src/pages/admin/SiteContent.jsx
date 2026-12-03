@@ -3,6 +3,11 @@ import toast from 'react-hot-toast';
 import { api } from '../../api';
 import { useSettings } from '../../context/settingsContext';
 import { PageHeader } from '../../components/admin/adminLayout';
+import SitePreview from '../../components/admin/sitePreview';
+
+// Which storefront page best shows each tab.
+const PREVIEW_FOR_TAB = { general: '/', home: '/', about: '/about', contact: '/contact', shipping: '/shop', seo: '/' };
+const PREVIEW_PATHS = [['/', 'Home'], ['/shop', 'Shop'], ['/about', 'About'], ['/contact', 'Contact'], ['/reviews', 'Reviews'], ['/page/faq', 'FAQ page']];
 import ImageUploader from '../../components/admin/imageUploader';
 import { Field, Spinner } from '../../components/ui';
 import { useFetch } from '../../hooks';
@@ -104,6 +109,14 @@ export default function SiteContent() {
   const { settings: live, reload } = useSettings();
   const [s, setS] = useState(null);
   const [tab, setTab] = useState('general');
+  const [showPreview, setShowPreview] = useState(() => localStorage.getItem('admin_show_preview') !== '0');
+  const [previewPath, setPreviewPath] = useState('/');
+  useEffect(() => {
+    setPreviewPath(PREVIEW_FOR_TAB[tab] || '/');
+  }, [tab]);
+  useEffect(() => {
+    localStorage.setItem('admin_show_preview', showPreview ? '1' : '0');
+  }, [showPreview]);
   const [saving, setSaving] = useState(false);
   const [dirty, setDirty] = useState(false);
   const { data: categories } = useFetch('/api/categories');
@@ -150,6 +163,9 @@ export default function SiteContent() {
         subtitle="Edit the text and images shown on the storefront"
         actions={
           <>
+            <button className={`${showPreview ? 'btn-primary' : 'btn-outline'} btn-sm`} onClick={() => setShowPreview((v) => !v)} aria-pressed={showPreview}>
+              {showPreview ? 'Hide preview' : 'Show preview'}
+            </button>
             {dirty && (
               <button className="btn-ghost" onClick={() => { setS(live); setDirty(false); }}>
                 Discard changes
@@ -170,6 +186,7 @@ export default function SiteContent() {
         ))}
       </div>
 
+      <div className={showPreview ? 'grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]' : ''}>
       <div className="space-y-6">
         {tab === 'general' && (
           <>
@@ -349,6 +366,12 @@ export default function SiteContent() {
             <Field label="Meta description">{area('seo.description', 3)}</Field>
           </Section>
         )}
+      </div>
+      {showPreview && (
+        <div className="xl:sticky xl:top-20">
+          <SitePreview kind="settings" draft={s} path={previewPath} paths={PREVIEW_PATHS} onPathChange={setPreviewPath} height={760} />
+        </div>
+      )}
       </div>
     </>
   );
