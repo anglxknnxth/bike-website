@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { api } from '../../api';
-import { useAuth } from '../../context/AuthContext';
-import { PageHeader } from '../../components/admin/AdminLayout';
+import { useAuth } from '../../context/authContext';
+import { PageHeader } from '../../components/admin/adminLayout';
 import { Field } from '../../components/ui';
 
 export default function Account() {

@@ -1,9 +1,9 @@
 import { Link, useParams } from 'react-router-dom';
 import { formatDate } from '../../api';
-import { useSettings } from '../../context/SettingsContext';
+import { useSettings } from '../../context/settingsContext';
 import { useDocumentTitle, useFetch, useMeta } from '../../hooks';
 import { EmptyState, Spinner } from '../../components/ui';
-import RichText from '../../components/RichText';
+import RichText from '../../components/richText';
 
 export default function InfoPage() {
   const { slug } = useParams();

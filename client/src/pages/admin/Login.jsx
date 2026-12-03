@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
-import { useSettings } from '../../context/SettingsContext';
+import { useAuth } from '../../context/authContext';
+import { useSettings } from '../../context/settingsContext';
 import { ErrorBox } from '../../components/ui';
-import { AdminIcon, useAdminTheme } from '../../components/admin/AdminLayout';
+import { AdminIcon, useAdminTheme } from '../../components/admin/adminLayout';
 
 // AdminLTE "login-page" layout: logo text above a centered login box.
 export default function Login() {

@@ -1,4 +1,4 @@
-import { useSettings } from '../../context/SettingsContext';
+import { useSettings } from '../../context/settingsContext';
 import { useDocumentTitle } from '../../hooks';
 
 export default function Contact() {

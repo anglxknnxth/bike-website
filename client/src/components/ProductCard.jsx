@@ -1,9 +1,9 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { useCart } from '../context/CartContext';
-import { useSettings } from '../context/SettingsContext';
+import { useCart } from '../context/cartContext';
+import { useSettings } from '../context/settingsContext';
 import { Img } from './ui';
-import { Stars } from './Stars';
+import { Stars } from './stars';
 
 const NEW_DAYS = 30;
 

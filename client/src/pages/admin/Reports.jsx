@@ -4,10 +4,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { downloadFile, formatDate, qs } from '../../api';
-import { useSettings } from '../../context/SettingsContext';
+import { useSettings } from '../../context/settingsContext';
 import { useFetch } from '../../hooks';
-import { PageHeader } from '../../components/admin/AdminLayout';
-import { AreaChart, DataTable } from '../../components/admin/Charts';
+import { PageHeader } from '../../components/admin/adminLayout';
+import { AreaChart, DataTable } from '../../components/admin/charts';
 import { ErrorBox, Img, Spinner } from '../../components/ui';
 
 export const REPORT_PAGES = [

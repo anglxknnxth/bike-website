@@ -1,9 +1,9 @@
 // Shared review UI for the product page and the /reviews page.
 import { Link } from 'react-router-dom';
 import { formatDate } from '../api';
-import { useSettings } from '../context/SettingsContext';
+import { useSettings } from '../context/settingsContext';
 import { Img } from './ui';
-import { Stars } from './Stars';
+import { Stars } from './stars';
 
 export function RatingSummary({ summary, rating, onRating }) {
   if (!summary?.count) return null;

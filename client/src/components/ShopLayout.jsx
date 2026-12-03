@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { useSettings } from '../context/SettingsContext';
-import { useCart } from '../context/CartContext';
-import { useCustomer } from '../context/CustomerContext';
+import { useSettings } from '../context/settingsContext';
+import { useCart } from '../context/cartContext';
+import { useCustomer } from '../context/customerContext';
 import { useFetch } from '../hooks';
 import { BikeIcon, Img, QtyStepper, Spinner } from './ui';
-import NewsletterForm from './Newsletter';
+import NewsletterForm from './newsletter';
 
 // ---------- small icons ----------
 const Icon = ({ d, className = 'h-5 w-5' }) => (

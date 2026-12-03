@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { qs } from '../../api';
-import { useSettings } from '../../context/SettingsContext';
+import { useSettings } from '../../context/settingsContext';
 import { useDocumentTitle, useFetch, useMeta } from '../../hooks';
-import { ProductCarousel } from '../../components/ProductCard';
+import { ProductCarousel } from '../../components/productCard';
 import { Img, Spinner } from '../../components/ui';
-import { Stars } from '../../components/Stars';
+import { Stars } from '../../components/stars';
 
 export function SmartLink({ to, className, children }) {
   if (!to) return null;

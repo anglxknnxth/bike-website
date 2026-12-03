@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import { api, formatDate, uploadImages } from '../../api';
 import { useFetch } from '../../hooks';
-import { PageHeader } from '../../components/admin/AdminLayout';
+import { PageHeader } from '../../components/admin/adminLayout';
 import { ErrorBox, Img, Spinner } from '../../components/ui';
 
 const kb = (n) => (n > 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.ceil(n / 1024)} KB`);

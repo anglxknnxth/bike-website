@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { useCart } from '../../context/CartContext';
-import { useCustomer } from '../../context/CustomerContext';
-import { useSettings } from '../../context/SettingsContext';
+import { useCart } from '../../context/cartContext';
+import { useCustomer } from '../../context/customerContext';
+import { useSettings } from '../../context/settingsContext';
 import { useDocumentTitle } from '../../hooks';
 import { EmptyState, Img, QtyStepper } from '../../components/ui';
 

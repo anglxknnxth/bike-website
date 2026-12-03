@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { qs } from '../../api';
-import { useSettings } from '../../context/SettingsContext';
+import { useSettings } from '../../context/settingsContext';
 import { useDocumentTitle, useFetch, useMeta } from '../../hooks';
 import { EmptyState, Spinner } from '../../components/ui';
-import { RatingSummary, ReviewCard } from '../../components/ReviewList';
+import { RatingSummary, ReviewCard } from '../../components/reviewList';
 
 export default function Reviews() {
   const { settings } = useSettings();

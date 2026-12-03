@@ -2,10 +2,10 @@ import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
 import { api, downloadFile, formatDate } from '../../api';
-import { useAuth } from '../../context/AuthContext';
-import { useSettings } from '../../context/SettingsContext';
+import { useAuth } from '../../context/authContext';
+import { useSettings } from '../../context/settingsContext';
 import { useFetch } from '../../hooks';
-import { PageHeader } from '../../components/admin/AdminLayout';
+import { PageHeader } from '../../components/admin/adminLayout';
 import { EmptyState, ErrorBox, Spinner } from '../../components/ui';
 
 function CustomerTable() {

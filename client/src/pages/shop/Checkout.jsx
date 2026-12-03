@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import AddressFields from '../../components/AddressFields';
+import AddressFields from '../../components/addressFields';
 import { Link } from 'react-router-dom';
 import { api } from '../../api';
-import { useCart } from '../../context/CartContext';
-import { useCustomer } from '../../context/CustomerContext';
-import { useSettings } from '../../context/SettingsContext';
+import { useCart } from '../../context/cartContext';
+import { useCustomer } from '../../context/customerContext';
+import { useSettings } from '../../context/settingsContext';
 import { useDocumentTitle } from '../../hooks';
 import { EmptyState, ErrorBox, Field, Img } from '../../components/ui';
 

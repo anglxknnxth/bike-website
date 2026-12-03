@@ -3,8 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { api, formatDate } from '../../api';
 import { useFetch } from '../../hooks';
-import { PageHeader } from '../../components/admin/AdminLayout';
-import ImageUploader from '../../components/admin/ImageUploader';
+import { PageHeader } from '../../components/admin/adminLayout';
+import ImageUploader from '../../components/admin/imageUploader';
 import { ErrorBox, Field, Spinner } from '../../components/ui';
 
 const BIKE_SPEC_KEYS = ['Frame', 'Fork', 'Wheel Size', 'Drivetrain', 'Brakes', 'Weight', 'Sizes'];

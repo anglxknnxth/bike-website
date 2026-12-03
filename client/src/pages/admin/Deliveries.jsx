@@ -3,10 +3,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { api, formatDate } from '../../api';
-import { useAuth } from '../../context/AuthContext';
-import { useSettings } from '../../context/SettingsContext';
+import { useAuth } from '../../context/authContext';
+import { useSettings } from '../../context/settingsContext';
 import { useFetch } from '../../hooks';
-import { AdminIcon, PageHeader } from '../../components/admin/AdminLayout';
+import { AdminIcon, PageHeader } from '../../components/admin/adminLayout';
 import { ErrorBox, Spinner, StatusBadge } from '../../components/ui';
 
 const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

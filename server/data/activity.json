@@ -568,5 +568,20 @@
     },
     "details": "",
     "ip": "::1"
+  },
+  {
+    "id": "4q7qp2nif9oe",
+    "at": "2026-12-03T04:57:44.780Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "auth.login",
+    "target": {
+      "type": "user",
+      "id": "tzmj0mcer5at",
+      "label": "admin"
+    },
+    "details": "",
+    "ip": "::1"
   }
 ]

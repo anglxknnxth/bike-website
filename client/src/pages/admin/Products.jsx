@@ -2,9 +2,9 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { api, downloadFile, qs } from '../../api';
-import { useSettings } from '../../context/SettingsContext';
+import { useSettings } from '../../context/settingsContext';
 import { useFetch } from '../../hooks';
-import { PageHeader } from '../../components/admin/AdminLayout';
+import { PageHeader } from '../../components/admin/adminLayout';
 import { EmptyState, ErrorBox, Img, Modal, Spinner } from '../../components/ui';
 
 const ACTION_BADGE = { update: 'bg-primary', same: 'bg-secondary', skip: 'bg-danger' };

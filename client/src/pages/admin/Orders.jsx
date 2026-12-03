@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { formatDate, qs } from '../../api';
-import { useSettings } from '../../context/SettingsContext';
+import { useSettings } from '../../context/settingsContext';
 import { useFetch } from '../../hooks';
-import { PageHeader } from '../../components/admin/AdminLayout';
+import { PageHeader } from '../../components/admin/adminLayout';
 import { EmptyState, ErrorBox, Spinner, StatusBadge, statusLabel } from '../../components/ui';
 
 const TABS = ['', 'pending', 'paid', 'processing', 'shipped', 'out_for_delivery', 'delivered', 'cancelled'];

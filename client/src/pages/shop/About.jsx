@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useSettings } from '../../context/SettingsContext';
+import { useSettings } from '../../context/settingsContext';
 import { useDocumentTitle } from '../../hooks';
 import { Paragraphs } from '../../components/ui';
 

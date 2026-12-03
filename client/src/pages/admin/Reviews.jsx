@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { api, formatDate, qs } from '../../api';
 import { useFetch } from '../../hooks';
-import { PageHeader } from '../../components/admin/AdminLayout';
-import ReviewActions from '../../components/admin/ReviewActions';
-import { Stars } from '../../components/Stars';
+import { PageHeader } from '../../components/admin/adminLayout';
+import ReviewActions from '../../components/admin/reviewActions';
+import { Stars } from '../../components/stars';
 import { EmptyState, ErrorBox, Img, Spinner } from '../../components/ui';
 
 const FILTERS = [['', 'All'], ['new', 'New'], ['visible', 'Visible'], ['pinned', 'Pinned'], ['hidden', 'Hidden']];

@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { api, qs } from '../../api';
-import { useSettings } from '../../context/SettingsContext';
+import { useSettings } from '../../context/settingsContext';
 import { useDocumentTitle } from '../../hooks';
 import { ErrorBox, Field } from '../../components/ui';
-import OrderSummary from '../../components/OrderSummary';
+import OrderSummary from '../../components/orderSummary';
 
 export default function TrackOrder() {
   const [params] = useSearchParams();

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
-import { useCustomer } from '../../context/CustomerContext';
-import { useSettings } from '../../context/SettingsContext';
+import { useCustomer } from '../../context/customerContext';
+import { useSettings } from '../../context/settingsContext';
 import { useDocumentTitle } from '../../hooks';
 import { ErrorBox, Field, Spinner } from '../../components/ui';
 

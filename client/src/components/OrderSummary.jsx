@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { formatDate, formatPrice } from '../api';
 import { Img, StatusBadge } from './ui';
-import { StatusTimeline, TrackingCard } from './OrderTracking';
+import { StatusTimeline, TrackingCard } from './orderTracking';
 
 export { StatusTimeline };
 

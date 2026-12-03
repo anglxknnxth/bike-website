@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { qs } from '../../api';
-import { useSettings } from '../../context/SettingsContext';
+import { useSettings } from '../../context/settingsContext';
 import { useDocumentTitle, useFetch } from '../../hooks';
-import { ProductGrid } from '../../components/ProductCard';
+import { ProductGrid } from '../../components/productCard';
 import { EmptyState, ErrorBox, Spinner } from '../../components/ui';
 
 const SORTS = [

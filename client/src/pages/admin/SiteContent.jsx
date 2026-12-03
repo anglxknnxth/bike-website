@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { api } from '../../api';
-import { useSettings } from '../../context/SettingsContext';
-import { PageHeader } from '../../components/admin/AdminLayout';
-import ImageUploader from '../../components/admin/ImageUploader';
+import { useSettings } from '../../context/settingsContext';
+import { PageHeader } from '../../components/admin/adminLayout';
+import ImageUploader from '../../components/admin/imageUploader';
 import { Field, Spinner } from '../../components/ui';
 import { useFetch } from '../../hooks';
 

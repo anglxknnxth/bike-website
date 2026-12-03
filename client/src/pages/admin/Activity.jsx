@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { formatDate, qs } from '../../api';
 import { useFetch } from '../../hooks';
-import { PageHeader } from '../../components/admin/AdminLayout';
+import { PageHeader } from '../../components/admin/adminLayout';
 import { EmptyState, ErrorBox, Spinner } from '../../components/ui';
 
 const TYPES = [

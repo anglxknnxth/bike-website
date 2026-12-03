@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import AddressFields from '../../components/AddressFields';
-import MyReviews from '../../components/MyReviews';
+import AddressFields from '../../components/addressFields';
+import MyReviews from '../../components/myReviews';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { api, formatDate } from '../../api';
-import { useCustomer } from '../../context/CustomerContext';
-import { useSettings } from '../../context/SettingsContext';
+import { useCustomer } from '../../context/customerContext';
+import { useSettings } from '../../context/settingsContext';
 import { useDocumentTitle, useFetch } from '../../hooks';
 import { EmptyState, ErrorBox, Field, Img, Spinner, StatusBadge } from '../../components/ui';
 

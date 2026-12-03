@@ -2,8 +2,8 @@ import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { api } from '../../api';
 import { useFetch } from '../../hooks';
-import { PageHeader } from '../../components/admin/AdminLayout';
-import ImageUploader from '../../components/admin/ImageUploader';
+import { PageHeader } from '../../components/admin/adminLayout';
+import ImageUploader from '../../components/admin/imageUploader';
 import { EmptyState, ErrorBox, Field, Img, Modal, Spinner } from '../../components/ui';
 
 const EMPTY = { name: '', slug: '', description: '', order: '', image: '' };

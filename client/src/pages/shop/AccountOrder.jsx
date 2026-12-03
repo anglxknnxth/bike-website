@@ -1,8 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
-import { useSettings } from '../../context/SettingsContext';
+import { useSettings } from '../../context/settingsContext';
 import { useDocumentTitle, useFetch } from '../../hooks';
 import { ErrorBox, Spinner } from '../../components/ui';
-import OrderSummary from '../../components/OrderSummary';
+import OrderSummary from '../../components/orderSummary';
 
 export default function AccountOrder() {
   const { orderNumber } = useParams();

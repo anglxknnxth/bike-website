@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { api, formatDate } from '../../api';
-import { useAuth } from '../../context/AuthContext';
-import { useSettings } from '../../context/SettingsContext';
+import { useAuth } from '../../context/authContext';
+import { useSettings } from '../../context/settingsContext';
 import { useFetch } from '../../hooks';
-import { AdminIcon, PageHeader } from '../../components/admin/AdminLayout';
-import OrderSummary from '../../components/OrderSummary';
+import { AdminIcon, PageHeader } from '../../components/admin/adminLayout';
+import OrderSummary from '../../components/orderSummary';
 import { ErrorBox, Field, Modal, Spinner, StatusBadge, statusLabel } from '../../components/ui';
 
 const STATUSES = ['pending', 'paid', 'processing', 'shipped', 'out_for_delivery', 'delivered', 'cancelled'];

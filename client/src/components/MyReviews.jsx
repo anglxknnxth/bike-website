@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 import { api, formatDate } from '../api';
 import { useFetch } from '../hooks';
 import { EmptyState, ErrorBox, Img, Spinner } from './ui';
-import { StarInput, Stars } from './Stars';
+import { StarInput, Stars } from './stars';
 
 function ReviewForm({ item, onSaved, onCancel }) {
   const r = item.review;

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../../api';
-import { useCart } from '../../context/CartContext';
-import { useSettings } from '../../context/SettingsContext';
+import { useCart } from '../../context/cartContext';
+import { useSettings } from '../../context/settingsContext';
 import { useDocumentTitle } from '../../hooks';
 import { EmptyState, Spinner } from '../../components/ui';
-import OrderSummary from '../../components/OrderSummary';
+import OrderSummary from '../../components/orderSummary';
 
 export default function OrderSuccess() {
   const [params] = useSearchParams();

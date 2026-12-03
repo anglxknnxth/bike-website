@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { formatDate } from '../../api';
-import { useSettings } from '../../context/SettingsContext';
+import { useSettings } from '../../context/settingsContext';
 import { useFetch } from '../../hooks';
-import { AdminIcon, PageHeader } from '../../components/admin/AdminLayout';
-import { AreaChart, BarChart, DataTable } from '../../components/admin/Charts';
+import { AdminIcon, PageHeader } from '../../components/admin/adminLayout';
+import { AreaChart, BarChart, DataTable } from '../../components/admin/charts';
 import { ErrorBox, Img, Spinner, statusLabel } from '../../components/ui';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

@@ -2,7 +2,7 @@
 // the courier, tracking number (copyable) and a link to the courier's tracker.
 import toast from 'react-hot-toast';
 import { formatDate } from '../api';
-import { useSettings } from '../context/SettingsContext';
+import { useSettings } from '../context/settingsContext';
 
 export const TRACK_STEPS = [
   { status: 'paid', label: 'Order confirmed', text: 'Payment received', icon: 'M5 13l4 4L19 7' },

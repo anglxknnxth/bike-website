@@ -3,10 +3,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import toast from 'react-hot-toast';
 import { api } from '../../api';
-import { useSettings } from '../../context/SettingsContext';
+import { useSettings } from '../../context/settingsContext';
 import { useFetch } from '../../hooks';
-import { PageHeader } from '../../components/admin/AdminLayout';
-import AddressFields from '../../components/AddressFields';
+import { PageHeader } from '../../components/admin/adminLayout';
+import AddressFields from '../../components/addressFields';
 import { ErrorBox, Field, Spinner } from '../../components/ui';
 
 const CLASSES = [

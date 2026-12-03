@@ -2,8 +2,8 @@ import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { api, formatDate } from '../../api';
 import { useFetch } from '../../hooks';
-import { PageHeader } from '../../components/admin/AdminLayout';
-import RichText from '../../components/RichText';
+import { PageHeader } from '../../components/admin/adminLayout';
+import RichText from '../../components/richText';
 import { ErrorBox, Field, Modal, Spinner } from '../../components/ui';
 
 const EMPTY = { title: '', slug: '', body: '', showInFooter: true, published: true, order: 10 };

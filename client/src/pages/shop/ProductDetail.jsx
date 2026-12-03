@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { useCart } from '../../context/CartContext';
-import { useSettings } from '../../context/SettingsContext';
+import { useCart } from '../../context/cartContext';
+import { useSettings } from '../../context/settingsContext';
 import { useDocumentTitle, useFetch, useMeta } from '../../hooks';
-import { ProductCarousel, productBadges } from '../../components/ProductCard';
+import { ProductCarousel, productBadges } from '../../components/productCard';
 import { EmptyState, Img, Paragraphs, QtyStepper, Spinner } from '../../components/ui';
-import { Stars } from '../../components/Stars';
-import { RatingSummary, ReviewCard } from '../../components/ReviewList';
+import { Stars } from '../../components/stars';
+import { RatingSummary, ReviewCard } from '../../components/reviewList';
 import { qs } from '../../api';
 
 function Accordion({ title, children, defaultOpen = false }) {

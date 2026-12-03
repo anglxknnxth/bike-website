@@ -2,7 +2,7 @@ import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { api, downloadFile, formatDate } from '../../api';
 import { useFetch } from '../../hooks';
-import { PageHeader } from '../../components/admin/AdminLayout';
+import { PageHeader } from '../../components/admin/adminLayout';
 import { ErrorBox, Spinner } from '../../components/ui';
 
 const KIND = { auto: ['Daily', 'bg-info'], manual: ['Manual', 'bg-primary'], 'before-restore': ['Before restore', 'bg-warning'] };

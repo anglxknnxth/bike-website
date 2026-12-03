@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { api, formatDate } from '../../api';
-import { useSettings } from '../../context/SettingsContext';
+import { useSettings } from '../../context/settingsContext';
 import { useFetch } from '../../hooks';
-import { PageHeader } from '../../components/admin/AdminLayout';
+import { PageHeader } from '../../components/admin/adminLayout';
 import { EmptyState, ErrorBox, Field, Modal, Spinner } from '../../components/ui';
 
 const EMPTY = { code: '', type: 'percent', value: '', description: '', minSubtotal: '', maxUses: '', onePerCustomer: false, startsAt: '', endsAt: '', active: true };
