@@ -8,6 +8,8 @@ import { effectiveProduct } from '../lib/pricing.js';
 import { addStockLog, variantLabel } from '../lib/orders.js';
 import { parseVariants, syncTotals } from '../lib/variants.js';
 import { parseCsv, sendCsv, toCsv } from '../lib/csv.js';
+import { CLASSES } from '../lib/shipping.js';
+import { ratingSummaries } from './reviews.js';
 
 const router = Router();
 
@@ -17,6 +19,7 @@ const SORTS = {
   'price-desc': (a, b) => b.price - a.price,
   name: (a, b) => a.name.localeCompare(b.name),
   stock: (a, b) => a.stock - b.stock,
+  rating: (a, b) => (b.rating || 0) - (a.rating || 0) || (b.ratingCount || 0) - (a.ratingCount || 0),
 };
 
 function withCategory(p, categories) {
@@ -45,9 +48,15 @@ function filterProducts(products, categories, q) {
 
 // ---------- Public ----------
 
+/** Adds rating average/count from visible reviews. */
+const withRating = (p, ratings) => {
+  const r = ratings.get(p.id);
+  return r ? { ...p, rating: Math.round((r.sum / r.count) * 10) / 10, ratingCount: r.count } : { ...p, rating: 0, ratingCount: 0 };
+};
+
 router.get('/', async (req, res) => {
-  const [products, categories] = await Promise.all([read('products'), read('categories')]);
-  const live = products.filter((p) => p.active).map((p) => effectiveProduct(p));
+  const [products, categories, ratings] = await Promise.all([read('products'), read('categories'), ratingSummaries()]);
+  const live = products.filter((p) => p.active).map((p) => withRating(effectiveProduct(p), ratings));
   const list = filterProducts(live, categories, req.query);
   const limit = int(req.query.limit, 0);
   res.json((limit ? list.slice(0, limit) : list).map((p) => withCategory(p, categories)));
@@ -253,6 +262,7 @@ function parseBody(body, categories) {
     variantsReview: false,
     featured: bool(body.featured),
     active: body.active === undefined ? true : bool(body.active),
+    shippingClass: CLASSES.includes(body.shippingClass) ? body.shippingClass : 'bulky',
   };
   syncTotals(fields);
   return { category, fields };
@@ -331,14 +341,14 @@ router.delete('/:id', requireAdmin, allow(...MANAGERS), async (req, res) => {
 // ---------- Public single product (keep last so it does not shadow /admin routes) ----------
 
 router.get('/:slug', async (req, res) => {
-  const [products, categories] = await Promise.all([read('products'), read('categories')]);
+  const [products, categories, ratings] = await Promise.all([read('products'), read('categories'), ratingSummaries()]);
   const p = products.find((x) => x.slug === req.params.slug && x.active);
   if (!p) throw httpError(404, 'Product not found');
   const related = products
     .filter((x) => x.active && x.id !== p.id && x.categoryId === p.categoryId)
     .slice(0, 8)
-    .map((x) => withCategory(effectiveProduct(x), categories));
-  res.json({ ...withCategory(effectiveProduct(p), categories), related });
+    .map((x) => withCategory(withRating(effectiveProduct(x), ratings), categories));
+  res.json({ ...withCategory(withRating(effectiveProduct(p), ratings), categories), related });
 });
 
 export default router;

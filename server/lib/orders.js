@@ -5,8 +5,7 @@ import { findVariant, syncTotals, variantLabel } from './variants.js';
 
 export { variantLabel };
 
-export const ORDER_STATUSES = ['pending', 'paid', 'processing', 'shipped', 'delivered', 'cancelled'];
-export const COURIERS = ['LBC', 'J&T Express', 'Ninja Van', 'Flash Express', 'Lalamove', 'Grab Express', 'Store pickup', 'Own delivery'];
+export const ORDER_STATUSES = ['pending', 'paid', 'processing', 'shipped', 'out_for_delivery', 'delivered', 'cancelled'];
 
 /** Fields safe to show to customers. */
 export function publicOrder(o) {
@@ -102,15 +101,24 @@ export async function setOrderStatus(orderId, status, note = '', by = 'admin', e
       stockChange = { items: o.items, dir: -1, reason: 'Order reopened', orderNumber: o.orderNumber };
       o.stockDeducted = true;
     }
-    if (status === 'shipped') {
-      if (extra.courier !== undefined) o.courier = extra.courier;
-      if (extra.trackingNumber !== undefined) o.trackingNumber = extra.trackingNumber;
-      o.shippedAt = o.shippedAt || new Date().toISOString();
-    }
-    if (status === 'delivered') o.deliveredAt = o.deliveredAt || new Date().toISOString();
+    // Shipping details can be given when the parcel leaves or goes out for delivery.
+    for (const k of ['courier', 'trackingNumber', 'trackingUrl', 'eta', 'etaWindow', 'inHouse', 'rider']) if (extra[k] !== undefined && extra[k] !== '') o[k] = extra[k];
+    if (status === 'delivered' && extra.receivedBy) o.receivedBy = extra.receivedBy;
+    const stamp = new Date().toISOString();
+    o.statusTimes = { ...(o.statusTimes || {}), [status]: stamp };
+    if (status === 'shipped') o.shippedAt = o.shippedAt || stamp;
+    if (status === 'out_for_delivery') o.outForDeliveryAt = stamp;
+    if (status === 'delivered') o.deliveredAt = o.deliveredAt || stamp;
     o.status = status;
     o.updatedAt = new Date().toISOString();
-    const shipNote = status === 'shipped' && o.courier ? `${o.courier}${o.trackingNumber ? ` · Tracking ${o.trackingNumber}` : ''}` : '';
+    const shipNote =
+      ['shipped', 'out_for_delivery'].includes(status) && o.courier
+        ? o.inHouse && o.rider
+          ? `Our rider ${o.rider.name}${o.etaWindow ? ` · ${o.etaWindow}` : ''}`
+          : `${o.courier}${o.trackingNumber ? ` · Tracking ${o.trackingNumber}` : ''}`
+        : status === 'delivered' && o.receivedBy
+          ? `Received by ${o.receivedBy}`
+          : '';
     o.history = [...(o.history || []), { status, at: o.updatedAt, note: [note, shipNote].filter(Boolean).join(' · ') || `Updated by ${by}` }];
     return o;
   });

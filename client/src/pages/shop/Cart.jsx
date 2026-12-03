@@ -8,9 +8,8 @@ import { EmptyState, Img, QtyStepper } from '../../components/ui';
 export default function Cart() {
   const { items, subtotal, setQty, remove } = useCart();
   const { customer } = useCustomer();
-  const { price, shippingFor, settings } = useSettings();
+  const { price, freeShipping, settings } = useSettings();
   useDocumentTitle('Cart', settings.storeName);
-  const shipping = shippingFor(subtotal);
 
   if (!items.length) {
     return (
@@ -60,11 +59,18 @@ export default function Cart() {
           </div>
           <div className="flex justify-between text-sm">
             <span className="text-ink-500">Shipping</span>
-            <span className="font-semibold">{shipping === 0 ? 'Free' : price(shipping)}</span>
+            <span className="text-ink-500">Calculated at checkout</span>
           </div>
+          {freeShipping.threshold > 0 && (
+            <p className="text-xs text-ink-500">
+              {subtotal >= freeShipping.threshold
+                ? `You get ${freeShipping.maxSubsidy ? `up to ${price(freeShipping.maxSubsidy)} off shipping` : 'free shipping'}.`
+                : `Spend ${price(freeShipping.threshold - subtotal)} more to get ${freeShipping.maxSubsidy ? `up to ${price(freeShipping.maxSubsidy)} off shipping` : 'free shipping'}.`}
+            </p>
+          )}
           <div className="flex justify-between border-t border-ink-100 pt-4 text-lg font-extrabold">
-            <span>Total</span>
-            <span>{price(subtotal + shipping)}</span>
+            <span>Subtotal</span>
+            <span>{price(subtotal)}</span>
           </div>
           <Link to={customer ? '/checkout' : '/login?next=%2Fcheckout'} className="btn-primary w-full py-3">
             {customer ? 'Proceed to checkout' : 'Log in to check out'}

@@ -287,9 +287,10 @@ function Navbar() {
 function CartDrawer() {
   const { items, subtotal, setQty, remove, drawerOpen, setDrawerOpen } = useCart();
   const { customer } = useCustomer();
-  const { price, shippingFor, settings } = useSettings();
+  const { price, freeShipping } = useSettings();
   const location = useLocation();
-  const free = Number(settings.shipping?.freeThreshold) || 0;
+  const free = Number(freeShipping.threshold) || 0;
+  const perk = freeShipping.maxSubsidy ? `up to ${price(freeShipping.maxSubsidy)} off shipping` : 'free shipping';
 
   useEffect(() => { setDrawerOpen(false); }, [location.pathname, setDrawerOpen]);
 
@@ -314,10 +315,10 @@ function CartDrawer() {
             {free > 0 && (
               <div className="border-b border-ink-200 px-6 py-3 text-sm">
                 {subtotal >= free ? (
-                  <span className="font-semibold text-emerald-700">You get free shipping!</span>
+                  <span className="font-semibold text-emerald-700">You get {perk}!</span>
                 ) : (
                   <span className="text-ink-600">
-                    Add <b>{price(free - subtotal)}</b> more for free shipping
+                    Add <b>{price(free - subtotal)}</b> more to get {perk}
                   </span>
                 )}
                 <div className="mt-2 h-1 overflow-hidden bg-ink-100">
@@ -354,7 +355,7 @@ function CartDrawer() {
               </div>
               <div className="flex justify-between text-sm">
                 <span className="text-ink-500">Shipping</span>
-                <span className="font-bold">{shippingFor(subtotal) === 0 ? 'Free' : price(shippingFor(subtotal))}</span>
+                <span className="text-ink-500">Calculated at checkout</span>
               </div>
               <Link to={customer ? '/checkout' : '/login?next=%2Fcheckout'} className="btn-primary w-full py-4">
                 {customer ? 'Checkout' : 'Log in to check out'}

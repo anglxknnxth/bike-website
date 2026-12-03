@@ -24,6 +24,7 @@ const EMPTY = {
   description: '',
   specs: [],
   images: [],
+  shippingClass: 'bulky',
   featured: false,
   active: true,
 };
@@ -339,6 +340,16 @@ export default function ProductForm() {
                 <p className="text-xs text-ink-500">Outside these dates the product sells at the compare-at price. Leave empty to keep the sale on.</p>
               </div>
             )}
+          </section>
+
+          <section className="card space-y-4 p-6">
+            <h2 className="font-bold">Shipping size</h2>
+            <select className="input" value={form.shippingClass || 'bulky'} onChange={(e) => set('shippingClass', e.target.value)} aria-label="Shipping size">
+              <option value="small">Small (helmet, lights, lock)</option>
+              <option value="medium">Medium (kids bike, frame, wheels)</option>
+              <option value="bulky">Bulky (full-size bike, e-bike)</option>
+            </select>
+            <p className="text-xs text-ink-500">Rates per size are set in <Link to="/admin/shipping" className="text-[#007bff]">Shipping rates</Link>.</p>
           </section>
 
           <section className="card space-y-4 p-6">

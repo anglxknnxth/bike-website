@@ -271,3 +271,14 @@
   .print-doc { padding: 0; max-width: none; }
   @page { margin: 14mm; }
 }
+
+/* Delivery run sheet: print only the .print-area of the Deliveries page */
+@media print {
+  body:has(.print-area) * { visibility: hidden; }
+  body:has(.print-area) .print-area,
+  body:has(.print-area) .print-area * { visibility: visible; }
+  .print-area { position: absolute; left: 0; top: 0; width: 100%; }
+  .print-only { display: block !important; }
+  th.print-only, td.print-only { display: table-cell !important; }
+  .print-area .card { box-shadow: none; border: 1px solid #999; }
+}

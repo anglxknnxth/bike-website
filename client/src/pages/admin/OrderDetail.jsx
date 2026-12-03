@@ -9,7 +9,10 @@ import { AdminIcon, PageHeader } from '../../components/admin/AdminLayout';
 import OrderSummary from '../../components/OrderSummary';
 import { ErrorBox, Field, Modal, Spinner, StatusBadge, statusLabel } from '../../components/ui';
 
-const STATUSES = ['pending', 'paid', 'processing', 'shipped', 'delivered', 'cancelled'];
+const STATUSES = ['pending', 'paid', 'processing', 'shipped', 'out_for_delivery', 'delivered', 'cancelled'];
+// The normal path an order moves along, used by the "Next step" button.
+const FLOW = ['paid', 'processing', 'shipped', 'out_for_delivery', 'delivered'];
+const SHIP_STEPS = ['shipped', 'out_for_delivery'];
 const PAYMENT_LABEL = { paid: 'Paid', unpaid: 'Not paid', refunded: 'Refunded', partially_refunded: 'Partly refunded' };
 
 function Box({ title, children, tools }) {
@@ -116,9 +119,11 @@ export default function OrderDetail() {
   const { price } = useSettings();
   const { data: order, error, reload, setData } = useFetch(`/api/orders/${id}`);
   const { data: couriers } = useFetch('/api/orders/couriers');
+  const { data: riders } = useFetch('/api/riders');
   const [status, setStatus] = useState('');
   const [note, setNote] = useState('');
-  const [ship, setShip] = useState({ courier: '', trackingNumber: '' });
+  const [ship, setShip] = useState({ courier: '', trackingNumber: '', trackingUrl: '', eta: '', etaWindow: '', riderId: '' });
+  const [receivedBy, setReceivedBy] = useState('');
   const [internal, setInternal] = useState('');
   const [busy, setBusy] = useState(false);
   const [refundOpen, setRefundOpen] = useState(false);
@@ -128,7 +133,8 @@ export default function OrderDetail() {
   useEffect(() => {
     if (order) {
       setStatus(order.status);
-      setShip({ courier: order.courier || '', trackingNumber: order.trackingNumber || '' });
+      setShip({ courier: order.courier || '', trackingNumber: order.trackingNumber || '', trackingUrl: typeof order.trackingUrl === 'string' ? order.trackingUrl : '', eta: order.eta || '', etaWindow: order.etaWindow || '', riderId: order.rider?.id || '' });
+      setReceivedBy(order.receivedBy || '');
     }
   }, [order]);
 
@@ -152,18 +158,55 @@ export default function OrderDetail() {
   const update = async (e) => {
     e.preventDefault();
     if (status === 'cancelled' && order.paymentStatus === 'paid' && !confirm('This order is paid. Cancelling puts the items back in stock but does NOT refund the customer. Use "Refund" for that. Continue?')) return;
-    if (status === 'shipped' && !ship.courier) return toast.error('Choose the courier for this shipment');
-    const ok = await run(() => api.patch(`/api/orders/${id}`, { status, note, ...(status === 'shipped' ? ship : {}) }), 'Order updated');
+    if (SHIP_STEPS.includes(status) && !ship.courier) return toast.error('Choose the courier for this shipment');
+    const ok = await run(() => api.patch(`/api/orders/${id}`, { status, note, receivedBy, ...(SHIP_STEPS.includes(status) ? ship : {}) }), `Order marked as ${statusLabel(status)}`);
     if (ok) setNote('');
   };
 
   const sync = () => run(() => api.post(`/api/orders/${id}/sync-payment`), 'Checked with Stripe');
-  const saveTracking = () => run(() => api.patch(`/api/orders/${id}/details`, ship), 'Tracking saved');
+  const saveTracking = () => run(() => api.patch(`/api/orders/${id}/details`, ship), 'Shipping details saved');
   const addNote = async (e) => {
     e.preventDefault();
     if (await run(() => api.post(`/api/orders/${id}/notes`, { text: internal }), 'Note added')) setInternal('');
   };
   const refunded = (order.refunds || []).reduce((s, r) => s + r.amount, 0);
+  const nextStep = order.paymentStatus === 'paid' ? FLOW[FLOW.indexOf(order.status) + 1] : null;
+  const shipChanged = ['courier', 'trackingNumber', 'trackingUrl', 'eta', 'etaWindow'].some((k) => (ship[k] || '') !== (typeof order[k] === 'string' ? order[k] : '')) || ship.riderId !== (order.rider?.id || '');
+  const inHouse = Boolean((couriers || []).find((c) => c.name === ship.courier)?.inHouse);
+  const shipFields = (
+    <>
+      <Field label="Courier">
+        <select className="input" value={ship.courier} onChange={(e) => setShip({ ...ship, courier: e.target.value })}>
+          <option value="">Choose courier</option>
+          {(couriers || []).map((c) => <option key={c.name} value={c.name}>{c.name}{c.inHouse ? ' (our riders)' : ''}</option>)}
+        </select>
+      </Field>
+      {inHouse ? (
+        <>
+          <Field label="Rider" hint={riders?.length ? undefined : 'Add riders in Deliveries > Riders first'}>
+            <select className="input" value={ship.riderId} onChange={(e) => setShip({ ...ship, riderId: e.target.value })}>
+              <option value="">Assign later</option>
+              {(riders || []).filter((r) => r.active || r.id === ship.riderId).map((r) => (
+                <option key={r.id} value={r.id}>{r.name}{r.plate ? ` · ${r.plate}` : ''}</option>
+              ))}
+            </select>
+          </Field>
+          <div className="grid grid-cols-2 gap-2">
+            <Field label="Delivery date"><input className="input" type="date" value={ship.eta} onChange={(e) => setShip({ ...ship, eta: e.target.value })} /></Field>
+            <Field label="Time window"><input className="input" placeholder="2PM to 5PM" value={ship.etaWindow} onChange={(e) => setShip({ ...ship, etaWindow: e.target.value })} /></Field>
+          </div>
+        </>
+      ) : (
+        <>
+          <Field label="Tracking number"><input className="input font-mono" value={ship.trackingNumber} onChange={(e) => setShip({ ...ship, trackingNumber: e.target.value })} /></Field>
+          <Field label="Tracking link (optional)" hint="Paste the Lalamove/Grab share link, or a direct courier link">
+            <input className="input" type="url" placeholder="https://" value={ship.trackingUrl} onChange={(e) => setShip({ ...ship, trackingUrl: e.target.value })} />
+          </Field>
+          <Field label="Estimated delivery"><input className="input" type="date" value={ship.eta} onChange={(e) => setShip({ ...ship, eta: e.target.value })} /></Field>
+        </>
+      )}
+    </>
+  );
 
   return (
     <>
@@ -222,21 +265,30 @@ export default function OrderDetail() {
               <StatusBadge status={order.status} />
             </div>
             <div className="space-y-3 p-5">
+              {nextStep && (
+                <button
+                  type="button"
+                  className="btn-primary w-full"
+                  disabled={busy}
+                  onClick={() => {
+                    setStatus(nextStep);
+                    if (nextStep !== 'delivered' && (!SHIP_STEPS.includes(nextStep) || ship.courier)) run(() => api.patch(`/api/orders/${id}`, { status: nextStep, ...(SHIP_STEPS.includes(nextStep) ? ship : {}) }), `Order marked as ${statusLabel(nextStep)}`);
+                    else toast(nextStep === 'delivered' ? 'Add who received it (optional), then click Update order' : 'Add the courier below, then click Update order', { icon: '🚚' });
+                  }}
+                >
+                  Next step: {statusLabel(nextStep)} →
+                </button>
+              )}
               <select className="input" value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Order status">
                 {STATUSES.map((s) => (
                   <option key={s} value={s}>{statusLabel(s)}</option>
                 ))}
               </select>
-              {status === 'shipped' && order.status !== 'shipped' && (
-                <div className="space-y-3 rounded bg-ink-50 p-3">
-                  <Field label="Courier">
-                    <select className="input" value={ship.courier} onChange={(e) => setShip({ ...ship, courier: e.target.value })}>
-                      <option value="">Choose courier</option>
-                      {(couriers || []).map((c) => <option key={c}>{c}</option>)}
-                    </select>
-                  </Field>
-                  <Field label="Tracking number"><input className="input font-mono" value={ship.trackingNumber} onChange={(e) => setShip({ ...ship, trackingNumber: e.target.value })} /></Field>
-                </div>
+              {SHIP_STEPS.includes(status) && status !== order.status && <div className="space-y-3 rounded bg-ink-50 p-3">{shipFields}</div>}
+              {status === 'delivered' && status !== order.status && (
+                <Field label="Received by (optional)" hint="Name of the person who received the parcel">
+                  <input className="input" value={receivedBy} onChange={(e) => setReceivedBy(e.target.value)} />
+                </Field>
               )}
               <Field label="Note for the customer (optional)" hint="Saved to the order history the customer sees">
                 <input className="input" value={note} onChange={(e) => setNote(e.target.value)} />
@@ -246,17 +298,11 @@ export default function OrderDetail() {
           </form>
 
           <Box title="Shipping">
-            <Field label="Courier">
-              <select className="input" value={ship.courier} onChange={(e) => setShip({ ...ship, courier: e.target.value })}>
-                <option value="">Not set</option>
-                {(couriers || []).map((c) => <option key={c}>{c}</option>)}
-              </select>
-            </Field>
-            <Field label="Tracking number"><input className="input font-mono" value={ship.trackingNumber} onChange={(e) => setShip({ ...ship, trackingNumber: e.target.value })} /></Field>
+            {shipFields}
             <button
               type="button"
               className="btn-outline btn-sm"
-              disabled={busy || (ship.courier === (order.courier || '') && ship.trackingNumber === (order.trackingNumber || ''))}
+              disabled={busy || !shipChanged}
               onClick={saveTracking}
             >
               Save tracking

@@ -1,23 +1,9 @@
 import { Link } from 'react-router-dom';
 import { formatDate, formatPrice } from '../api';
-import { Img, StatusBadge, statusLabel } from './ui';
+import { Img, StatusBadge } from './ui';
+import { StatusTimeline, TrackingCard } from './OrderTracking';
 
-const STEPS = ['paid', 'processing', 'shipped', 'delivered'];
-
-export function StatusTimeline({ status }) {
-  if (status === 'cancelled' || status === 'pending') return null;
-  const reached = STEPS.indexOf(status);
-  return (
-    <ol className="grid grid-cols-4 gap-2">
-      {STEPS.map((s, i) => (
-        <li key={s} className="text-center">
-          <div className={`h-1.5 rounded-full ${i <= reached ? 'bg-brand-500' : 'bg-ink-100'}`} />
-          <p className={`mt-2 text-xs font-medium ${i <= reached ? 'text-ink-900' : 'text-ink-400'}`}>{statusLabel(s)}</p>
-        </li>
-      ))}
-    </ol>
-  );
-}
+export { StatusTimeline };
 
 export function formatAddress(a = {}) {
   return [a.line1, a.barangay, a.city, a.province, a.zip].filter(Boolean).join(', ');
@@ -35,13 +21,8 @@ export default function OrderSummary({ order, className = '', linkItems = true }
         <StatusBadge status={order.status} />
       </div>
       <div className="space-y-6 p-6">
-        <StatusTimeline status={order.status} />
-        {order.trackingNumber || order.courier ? (
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 rounded-md bg-ink-50 px-4 py-3 text-sm">
-            <span><span className="text-ink-500">Courier:</span> <b>{order.courier || 'To be assigned'}</b></span>
-            {order.trackingNumber && <span><span className="text-ink-500">Tracking no.:</span> <b className="font-mono">{order.trackingNumber}</b></span>}
-          </div>
-        ) : null}
+        <StatusTimeline order={order} />
+        <TrackingCard order={order} />
         <ul className="divide-y divide-ink-100">
           {order.items.map((i, idx) => (
             <li key={idx} className="flex items-center gap-4 py-3">

@@ -6,7 +6,7 @@ import { useFetch } from '../../hooks';
 import { PageHeader } from '../../components/admin/AdminLayout';
 import { EmptyState, ErrorBox, Spinner, StatusBadge, statusLabel } from '../../components/ui';
 
-const TABS = ['', 'pending', 'paid', 'processing', 'shipped', 'delivered', 'cancelled'];
+const TABS = ['', 'pending', 'paid', 'processing', 'shipped', 'out_for_delivery', 'delivered', 'cancelled'];
 
 export default function Orders() {
   const [params, setParams] = useSearchParams();

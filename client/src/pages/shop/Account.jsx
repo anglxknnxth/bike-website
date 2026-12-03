@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import AddressFields from '../../components/AddressFields';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { api, formatDate } from '../../api';
@@ -85,18 +86,7 @@ function Profile() {
           <Field label="House no., street, building" className="sm:col-span-2">
             <input className="input" value={form.address.line1} onChange={setAddr('line1')} />
           </Field>
-          <Field label="Barangay">
-            <input className="input" value={form.address.barangay} onChange={setAddr('barangay')} />
-          </Field>
-          <Field label="City / Municipality">
-            <input className="input" value={form.address.city} onChange={setAddr('city')} />
-          </Field>
-          <Field label="Province">
-            <input className="input" value={form.address.province} onChange={setAddr('province')} />
-          </Field>
-          <Field label="ZIP code">
-            <input className="input" inputMode="numeric" value={form.address.zip} onChange={setAddr('zip')} />
-          </Field>
+          <AddressFields value={form.address} onChange={(address) => setForm((x) => ({ ...x, address }))} />
         </div>
       </div>
       <button className="btn-primary" disabled={busy}>{busy ? 'Saving...' : 'Save details'}</button>

@@ -41,6 +41,8 @@ import Activity from './pages/admin/Activity';
 import Backups from './pages/admin/Backups';
 import AdminPages from './pages/admin/Pages';
 import OrderPrint from './pages/admin/OrderPrint';
+import Deliveries from './pages/admin/Deliveries';
+import ShippingRates from './pages/admin/Shipping';
 
 function RequireAdmin({ children }) {
   const { user, checking } = useAuth();
@@ -112,6 +114,8 @@ export default function App() {
           <Route path="account" element={<AdminAccount />} />
           <Route path="customers" element={<Customers />} />
           <Route path="customers/:id" element={<CustomerDetail />} />
+          <Route path="deliveries" element={<Deliveries />} />
+          <Route path="shipping" element={<ShippingRates />} />
           <Route path="coupons" element={<Coupons />} />
           <Route path="reports" element={<Reports />} />
           <Route path="pages" element={<AdminPages />} />

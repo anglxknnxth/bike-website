@@ -163,5 +163,395 @@
     },
     "details": "",
     "ip": "::1"
+  },
+  {
+    "id": "n06cbzlyxrak",
+    "at": "2026-12-03T04:22:40.507Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "auth.login",
+    "target": {
+      "type": "user",
+      "id": "tzmj0mcer5at",
+      "label": "admin"
+    },
+    "details": "",
+    "ip": "::1"
+  },
+  {
+    "id": "3dxlw64yipfo",
+    "at": "2026-12-03T04:22:51.459Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "order.status",
+    "target": {
+      "type": "order",
+      "id": "lace9ijthqec",
+      "label": "PB-261203-SBXQS"
+    },
+    "details": "paid → processing",
+    "ip": "::1"
+  },
+  {
+    "id": "rdzhzkb4ek0q",
+    "at": "2026-12-03T04:22:51.465Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "order.status",
+    "target": {
+      "type": "order",
+      "id": "lace9ijthqec",
+      "label": "PB-261203-SBXQS"
+    },
+    "details": "processing → shipped",
+    "ip": "::1"
+  },
+  {
+    "id": "6cnkui4vcijs",
+    "at": "2026-12-03T04:22:51.470Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "order.status",
+    "target": {
+      "type": "order",
+      "id": "lace9ijthqec",
+      "label": "PB-261203-SBXQS"
+    },
+    "details": "shipped → out_for_delivery",
+    "ip": "::1"
+  },
+  {
+    "id": "uxibuuj7obm6",
+    "at": "2026-12-03T04:22:51.476Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "order.details",
+    "target": {
+      "type": "order",
+      "id": "lace9ijthqec",
+      "label": "PB-261203-SBXQS"
+    },
+    "details": "Updated tracking link",
+    "ip": "::1"
+  },
+  {
+    "id": "avfqgjuertwb",
+    "at": "2026-12-03T04:22:51.481Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "order.details",
+    "target": {
+      "type": "order",
+      "id": "lace9ijthqec",
+      "label": "PB-261203-SBXQS"
+    },
+    "details": "Updated tracking link",
+    "ip": "::1"
+  },
+  {
+    "id": "4uaqxj7q7ryt",
+    "at": "2026-12-03T04:22:56.467Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "auth.login",
+    "target": {
+      "type": "user",
+      "id": "tzmj0mcer5at",
+      "label": "admin"
+    },
+    "details": "",
+    "ip": "::1"
+  },
+  {
+    "id": "u9pb4iiaquhd",
+    "at": "2026-12-03T04:22:59.629Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "order.refund",
+    "target": {
+      "type": "order",
+      "id": "lace9ijthqec",
+      "label": "PB-261203-SBXQS"
+    },
+    "details": "₱18900, restocked",
+    "ip": "::1"
+  },
+  {
+    "id": "ibkuvwmn7qie",
+    "at": "2026-12-03T04:23:17.978Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "auth.login",
+    "target": {
+      "type": "user",
+      "id": "tzmj0mcer5at",
+      "label": "admin"
+    },
+    "details": "",
+    "ip": "::ffff:127.0.0.1"
+  },
+  {
+    "id": "3pl75duez972",
+    "at": "2026-12-03T04:23:18.125Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "order.details",
+    "target": {
+      "type": "order",
+      "id": "lace9ijthqec",
+      "label": "PB-261203-SBXQS"
+    },
+    "details": "Updated tracking link",
+    "ip": "::ffff:127.0.0.1"
+  },
+  {
+    "id": "nzsb3vg9pke7",
+    "at": "2026-12-03T04:23:18.183Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "order.details",
+    "target": {
+      "type": "order",
+      "id": "lace9ijthqec",
+      "label": "PB-261203-SBXQS"
+    },
+    "details": "Updated tracking link",
+    "ip": "::ffff:127.0.0.1"
+  },
+  {
+    "id": "paa02lce2sb8",
+    "at": "2026-12-03T04:28:16.330Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "auth.login",
+    "target": {
+      "type": "user",
+      "id": "tzmj0mcer5at",
+      "label": "admin"
+    },
+    "details": "",
+    "ip": "::1"
+  },
+  {
+    "id": "i5ktq2l1bc8e",
+    "at": "2026-12-03T04:28:26.808Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "rider.update",
+    "target": {
+      "type": "rider",
+      "id": "",
+      "label": "1 riders"
+    },
+    "details": "",
+    "ip": "::1"
+  },
+  {
+    "id": "j9jhty4bgixe",
+    "at": "2026-12-03T04:28:26.815Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "order.status",
+    "target": {
+      "type": "order",
+      "id": "uewwwrkaj235",
+      "label": "PB-261203-RJG9L"
+    },
+    "details": "paid → processing",
+    "ip": "::1"
+  },
+  {
+    "id": "b5h4m6okbqi8",
+    "at": "2026-12-03T04:28:26.822Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "order.status",
+    "target": {
+      "type": "order",
+      "id": "uewwwrkaj235",
+      "label": "PB-261203-RJG9L"
+    },
+    "details": "processing → shipped",
+    "ip": "::1"
+  },
+  {
+    "id": "0z9qwzhnm3i0",
+    "at": "2026-12-03T04:28:26.829Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "order.status",
+    "target": {
+      "type": "order",
+      "id": "uewwwrkaj235",
+      "label": "PB-261203-RJG9L"
+    },
+    "details": "shipped → out_for_delivery",
+    "ip": "::1"
+  },
+  {
+    "id": "c6r1l1b23tbs",
+    "at": "2026-12-03T04:28:31.646Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "auth.login",
+    "target": {
+      "type": "user",
+      "id": "tzmj0mcer5at",
+      "label": "admin"
+    },
+    "details": "",
+    "ip": "::1"
+  },
+  {
+    "id": "rr4vbfqcf253",
+    "at": "2026-12-03T04:28:34.967Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "order.status",
+    "target": {
+      "type": "order",
+      "id": "uewwwrkaj235",
+      "label": "PB-261203-RJG9L"
+    },
+    "details": "out_for_delivery → delivered",
+    "ip": "::1"
+  },
+  {
+    "id": "s68cxwhmbe8f",
+    "at": "2026-12-03T04:28:37.710Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "order.refund",
+    "target": {
+      "type": "order",
+      "id": "uewwwrkaj235",
+      "label": "PB-261203-RJG9L"
+    },
+    "details": "₱18900, restocked",
+    "ip": "::1"
+  },
+  {
+    "id": "havsfbvwzvg9",
+    "at": "2026-12-03T04:42:51.597Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "auth.login",
+    "target": {
+      "type": "user",
+      "id": "tzmj0mcer5at",
+      "label": "admin"
+    },
+    "details": "",
+    "ip": "::1"
+  },
+  {
+    "id": "p77ib8th59k4",
+    "at": "2026-12-03T04:43:51.899Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "auth.login",
+    "target": {
+      "type": "user",
+      "id": "tzmj0mcer5at",
+      "label": "admin"
+    },
+    "details": "",
+    "ip": "::1"
+  },
+  {
+    "id": "bif5w0wthqdm",
+    "at": "2026-12-03T04:44:05.977Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "page.create",
+    "target": {
+      "type": "page",
+      "id": "szak8c04lq5e",
+      "label": "/page/help"
+    },
+    "details": "",
+    "ip": "::1"
+  },
+  {
+    "id": "ixdvgsprsuc2",
+    "at": "2026-12-03T04:44:14.486Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "page.update",
+    "target": {
+      "type": "page",
+      "id": "szak8c04lq5e",
+      "label": "/help"
+    },
+    "details": "",
+    "ip": "::1"
+  },
+  {
+    "id": "jv2d2dezgvdf",
+    "at": "2026-12-03T04:44:19.931Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "page.update",
+    "target": {
+      "type": "page",
+      "id": "szak8c04lq5e",
+      "label": "/help"
+    },
+    "details": "",
+    "ip": "::1"
+  },
+  {
+    "id": "0tefj19kd43k",
+    "at": "2026-12-03T04:44:40.817Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "page.update",
+    "target": {
+      "type": "page",
+      "id": "szak8c04lq5e",
+      "label": "Help"
+    },
+    "details": "",
+    "ip": "::1"
+  },
+  {
+    "id": "eqdge0v4t8yk",
+    "at": "2026-12-03T04:48:10.071Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "page.update",
+    "target": {
+      "type": "page",
+      "id": "szak8c04lq5e",
+      "label": "Reviews"
+    },
+    "details": "",
+    "ip": "::1"
   }
 ]

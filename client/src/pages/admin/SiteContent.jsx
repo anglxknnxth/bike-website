@@ -320,13 +320,27 @@ export default function SiteContent() {
         )}
 
         {tab === 'shipping' && (
-          <Section title="Shipping and currency" description="Shipping is added at checkout.">
+          <>
+          <Section title="Currency" description="Shipping fees, zones, free shipping and store pickup are set in Sales > Shipping rates.">
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Shipping fee (₱)">{number('shipping.fee')}</Field>
-              <Field label="Free shipping when subtotal reaches (₱)" hint="0 means no free shipping">{number('shipping.freeThreshold')}</Field>
               <Field label="Currency code" hint="Used for prices and Stripe, e.g. PHP">{text('currency', { maxLength: 3 })}</Field>
             </div>
           </Section>
+          <Section title="Couriers" description="Shown when you ship an order. The tracking link appears on the customer order page. Put {tracking} in the link where the tracking number goes; without it, the link just opens the courier tracking page.">
+            <ListEditor
+              label="Courier"
+              max={20}
+              items={s.couriers || []}
+              onChange={(v) => set('couriers', v)}
+              newItem={{ name: '', trackingUrl: '' }}
+              fields={[
+                { key: 'name', label: 'Name' },
+                { key: 'trackingUrl', label: 'Tracking link', hint: 'e.g. https://example.com/track?no={tracking}' },
+                { key: 'inHouse', label: 'Type', type: 'select', options: [['', 'Third-party courier'], ['yes', 'Our own riders (see Deliveries)']] },
+              ]}
+            />
+          </Section>
+          </>
         )}
 
         {tab === 'seo' && (

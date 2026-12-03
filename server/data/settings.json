@@ -3,7 +3,7 @@
   "tagline": "Bicycles, gear and good vibes since 2015",
   "logo": "",
   "currency": "PHP",
-  "announcement": "Free shipping nationwide on orders over ₱10,000",
+  "announcement": "Up to ₱400 off shipping on orders over ₱10,000",
   "hero": {
     "eyebrow": "New season lineup",
     "title": "Ride further. Ride happier.",
@@ -16,8 +16,8 @@
   },
   "features": [
     {
-      "title": "Free shipping",
-      "text": "On orders over ₱10,000 anywhere in the Philippines."
+      "title": "Shipping from Marikina",
+      "text": "Same or next day nearby, nationwide delivery, free store pickup."
     },
     {
       "title": "Shop assembled",
@@ -135,7 +135,7 @@
     }
   },
   "announcements": [
-    "Free shipping nationwide on orders over ₱10,000",
+    "Up to ₱400 off shipping on orders over ₱10,000 · Free store pickup in Marikina",
     "Every bike is assembled and tuned by our mechanics",
     "Free first tune-up within 30 days of purchase"
   ]

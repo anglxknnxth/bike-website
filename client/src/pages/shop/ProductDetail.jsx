@@ -96,7 +96,9 @@ export default function ProductDetail() {
   const onSale = product.compareAtPrice > product.price;
   const images = product.images?.length ? product.images : [''];
   const specs = Object.entries(product.specs || {});
-  const ship = settings.shipping || {};
+  const ship = settings.shippingRates || {};
+  const free = ship.freeShipping || {};
+  const freeText = free.threshold ? (free.maxSubsidy ? `Up to ${price(free.maxSubsidy)} off shipping on orders over ${price(free.threshold)}` : `Free shipping on orders over ${price(free.threshold)}`) : 'Nationwide shipping';
   const contact = settings.contact || {};
 
   return (
@@ -223,7 +225,7 @@ export default function ProductDetail() {
 
           <ul className="mt-8 space-y-3 border-y border-ink-200 py-6 text-sm">
             <li className="flex gap-3"><span aria-hidden="true">🔧</span> Assembled, tuned and test ridden by our mechanics</li>
-            <li className="flex gap-3"><span aria-hidden="true">🚚</span> {ship.freeThreshold ? `Free shipping on orders over ${price(ship.freeThreshold)}` : 'Nationwide shipping'}</li>
+            <li className="flex gap-3"><span aria-hidden="true">🚚</span> {freeText}{ship.pickup?.enabled ? ' · free store pickup' : ''}</li>
             <li className="flex gap-3"><span aria-hidden="true">🔒</span> Secure card payment through Stripe</li>
           </ul>
 
@@ -245,7 +247,7 @@ export default function ProductDetail() {
             )}
             <Accordion title="Shipping & returns">
               <p>
-                Shipping fee is {price(ship.fee || 0)} per order{ship.freeThreshold ? `, free for orders over ${price(ship.freeThreshold)}` : ''}. Bikes ship
+                We ship from {ship.origin || 'our shop'}. The fee depends on your location and the size of the items, and is shown at checkout before you pay. {freeText}.{ship.pickup?.enabled ? ' Store pickup is free.' : ''} Bikes ship
                 mostly assembled with simple instructions for the final steps. Contact us within 7 days of delivery if something is wrong with your order.
               </p>
             </Accordion>

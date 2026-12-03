@@ -3,9 +3,10 @@ import { read, transact } from '../lib/jsonDb.js';
 import { allow, MANAGERS, requireAdmin } from '../lib/auth.js';
 import { logActivity } from '../lib/activity.js';
 import { httpError, money, newId, str } from '../lib/util.js';
-import { COURIERS, ORDER_STATUSES, findOrder, markOrderCancelled, markOrderPaid, publicOrder, refundOrder, setOrderStatus } from '../lib/orders.js';
+import { ORDER_STATUSES, findOrder, markOrderCancelled, markOrderPaid, publicOrder, refundOrder, setOrderStatus } from '../lib/orders.js';
 import { getStripe } from '../lib/stripe.js';
 import { parseAddress } from './account.js';
+import { withDefaults } from '../lib/siteDefaults.js';
 
 const router = Router();
 
@@ -13,6 +14,32 @@ const router = Router();
 export const isSale = (o) => ['paid', 'partially_refunded'].includes(o.paymentStatus) && o.status !== 'cancelled';
 export const netTotal = (o) => o.total - (o.refunds || []).reduce((s, r) => s + r.amount, 0);
 const saleDate = (o) => o.paidAt || o.createdAt;
+
+/**
+ * Courier details from an admin request. For the store's own delivery the rider
+ * is copied onto the order (so later rider edits do not change old orders) and
+ * the order number doubles as the tracking number.
+ */
+async function shippingFields(body, orderId) {
+  const courier = str(body.courier, 60);
+  const out = { courier, trackingNumber: str(body.trackingNumber, 80), trackingUrl: safeUrl(body.trackingUrl), eta: str(body.eta, 10), etaWindow: str(body.etaWindow, 40) };
+  const couriers = withDefaults(await read('settings')).couriers;
+  const inHouse = Boolean(couriers.find((c) => c.name === courier)?.inHouse);
+  out.inHouse = inHouse;
+  if (inHouse) {
+    const rider = (await read('riders')).find((r) => r.id === body.riderId);
+    if (body.riderId && !rider) throw httpError(400, 'Choose a rider from the list');
+    if (rider) out.rider = { id: rider.id, name: rider.name, phone: rider.phone, plate: rider.plate, vehicle: rider.vehicle };
+    if (!out.trackingNumber) out.trackingNumber = (await findOrder((o) => o.id === orderId))?.orderNumber || '';
+    out.trackingUrl = '';
+  }
+  return out;
+}
+/** Only http(s) links are stored, so a tracking link can never run script. */
+const safeUrl = (v) => {
+  const s = str(v, 500);
+  return /^https?:\/\//i.test(s) ? s : '';
+};
 
 // Public: customers look up their order with order number + email.
 router.get('/track', async (req, res) => {
@@ -26,7 +53,7 @@ router.get('/track', async (req, res) => {
 
 // ---------- Admin ----------
 
-router.get('/couriers', requireAdmin, (req, res) => res.json(COURIERS));
+router.get('/couriers', requireAdmin, async (req, res) => res.json(withDefaults(await read('settings')).couriers));
 
 router.get('/', requireAdmin, async (req, res) => {
   let orders = await read('orders');
@@ -104,10 +131,8 @@ router.patch('/:id', requireAdmin, async (req, res) => {
   const status = str(req.body.status);
   if (!ORDER_STATUSES.includes(status)) throw httpError(400, 'Invalid status');
   const extra = {};
-  if (status === 'shipped') {
-    extra.courier = str(req.body.courier, 60);
-    extra.trackingNumber = str(req.body.trackingNumber, 80);
-  }
+  if (['shipped', 'out_for_delivery'].includes(status)) Object.assign(extra, await shippingFields(req.body, req.params.id));
+  if (status === 'delivered') extra.receivedBy = str(req.body.receivedBy, 80);
   const before = await findOrder((o) => o.id === req.params.id);
   const order = await setOrderStatus(req.params.id, status, str(req.body.note, 300), req.user.username, extra);
   if (!order) throw httpError(404, 'Order not found');
@@ -118,11 +143,16 @@ router.patch('/:id', requireAdmin, async (req, res) => {
 // Courier / tracking and delivery details can be corrected at any time.
 router.patch('/:id/details', requireAdmin, async (req, res) => {
   const changes = [];
+  const ship = req.body.courier !== undefined ? await shippingFields(req.body, req.params.id) : null;
   const order = await transact('orders', (orders) => {
     const o = orders.find((x) => x.id === req.params.id);
     if (!o) throw httpError(404, 'Order not found');
-    if (req.body.courier !== undefined) { o.courier = str(req.body.courier, 60); changes.push('courier'); }
-    if (req.body.trackingNumber !== undefined) { o.trackingNumber = str(req.body.trackingNumber, 80); changes.push('tracking'); }
+    if (ship) {
+      Object.assign(o, ship);
+      if (!ship.inHouse) delete o.rider;
+      changes.push('shipping');
+    }
+    if (req.body.receivedBy !== undefined) { o.receivedBy = str(req.body.receivedBy, 80); changes.push('received by'); }
     if (req.body.customer) {
       const c = req.body.customer;
       if (c.name !== undefined) o.customer.name = str(c.name, 100) || o.customer.name;

@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import AddressFields from '../../components/AddressFields';
 import { Link } from 'react-router-dom';
 import { api } from '../../api';
 import { useCart } from '../../context/CartContext';
@@ -14,7 +15,8 @@ const fromAccount = (c) => ({ name: c.name || '', email: c.email, phone: c.phone
 
 export default function Checkout() {
   const { items, subtotal } = useCart();
-  const { price, shippingFor, settings } = useSettings();
+  const { price, settings } = useSettings();
+  const pickup = settings.shippingRates?.pickup;
   const { customer: account, refresh } = useCustomer();
   const [customer, setCustomer] = useState(() => fromAccount(account));
   const [notes, setNotes] = useState('');
@@ -29,7 +31,32 @@ export default function Checkout() {
 
   // The discount is recomputed from the coupon rule so it follows cart changes; the server re-checks on payment.
   const discount = !coupon ? 0 : coupon.type === 'percent' ? Math.round((subtotal * coupon.value) / 100) : coupon.type === 'fixed' ? Math.min(coupon.value, subtotal) : 0;
-  const shipping = coupon?.freeShipping ? 0 : shippingFor(subtotal - discount);
+  const [method, setMethod] = useState('delivery');
+  const [quote, setQuote] = useState(null);
+  const [quoting, setQuoting] = useState(false);
+  const addr = customer.address;
+  const needsAddress = method === 'delivery' && !addr.provinceCode && !addr.province;
+
+  // Recalculate shipping whenever the address, method, cart or code changes.
+  const quoteKey = JSON.stringify([method, addr.provinceCode, addr.cityCode, addr.islandGroup, items.map((i) => [i.productId, i.qty]), coupon?.code]);
+  useEffect(() => {
+    if (!items.length || needsAddress) {
+      setQuote(null);
+      return undefined;
+    }
+    setQuoting(true);
+    const t = setTimeout(() => {
+      api
+        .post('/api/shipping/quote', { method, address: addr, couponCode: coupon?.code || '', items: items.map((i) => ({ productId: i.productId, qty: i.qty })) })
+        .then(setQuote)
+        .catch(() => setQuote(null))
+        .finally(() => setQuoting(false));
+    }, 250);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [quoteKey]);
+
+  const shipping = quote?.fee ?? 0;
   const total = subtotal - discount + shipping;
 
   const applyCode = async () => {
@@ -64,7 +91,8 @@ export default function Checkout() {
       const res = await api.post('/api/checkout', {
         customer,
         notes,
-        saveDetails: remember,
+        saveDetails: remember && method === 'delivery',
+        shippingMethod: method,
         couponCode: coupon?.code || '',
         items: items.map((i) => ({ productId: i.productId, variantId: i.variantId, qty: i.qty, color: i.color })),
       });
@@ -100,24 +128,35 @@ export default function Checkout() {
             </div>
           </section>
 
+          {pickup?.enabled && (
+            <section className="card p-6">
+              <h2 className="text-lg font-bold">How do you want to get your order?</h2>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {[
+                  ['delivery', 'Deliver to my address', 'Fee depends on your location'],
+                  ['pickup', pickup.label || 'Store pickup', 'Free'],
+                ].map(([id, label, hint]) => (
+                  <label key={id} className={`flex cursor-pointer gap-3 rounded-md border p-4 ${method === id ? 'border-ink-950 ring-1 ring-ink-950' : 'border-ink-300'}`}>
+                    <input type="radio" name="method" value={id} checked={method === id} onChange={() => setMethod(id)} className="mt-1" />
+                    <span>
+                      <span className="block font-semibold">{label}</span>
+                      <span className="block text-sm text-ink-500">{hint}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+              {method === 'pickup' && pickup.instructions && <p className="mt-3 text-sm text-ink-600">{pickup.instructions}</p>}
+            </section>
+          )}
+
+          {method === 'delivery' && (
           <section className="card p-6">
             <h2 className="text-lg font-bold">Delivery address</h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <Field label="House no., street, building" className="sm:col-span-2">
                 <input className="input" required autoComplete="address-line1" value={customer.address.line1} onChange={setAddr('line1')} />
               </Field>
-              <Field label="Barangay">
-                <input className="input" value={customer.address.barangay} onChange={setAddr('barangay')} />
-              </Field>
-              <Field label="City / Municipality">
-                <input className="input" required autoComplete="address-level2" value={customer.address.city} onChange={setAddr('city')} />
-              </Field>
-              <Field label="Province">
-                <input className="input" required autoComplete="address-level1" value={customer.address.province} onChange={setAddr('province')} />
-              </Field>
-              <Field label="ZIP code">
-                <input className="input" inputMode="numeric" autoComplete="postal-code" value={customer.address.zip} onChange={setAddr('zip')} />
-              </Field>
+              <AddressFields value={customer.address} onChange={(address) => setCustomer((x) => ({ ...x, address }))} required />
               <Field label="Order notes (optional)" className="sm:col-span-2">
                 <textarea className="input min-h-24" placeholder="Landmarks, preferred delivery time, etc." value={notes} onChange={(e) => setNotes(e.target.value)} />
               </Field>
@@ -127,6 +166,7 @@ export default function Checkout() {
               Save as my default delivery details
             </label>
           </section>
+          )}
         </div>
 
         <aside className="card h-fit p-6 lg:sticky lg:top-28">
@@ -158,9 +198,18 @@ export default function Checkout() {
               </div>
             )}
             <div className="flex justify-between">
-              <span className="text-ink-500">Shipping</span>
-              <span className="font-semibold">{shipping === 0 ? 'Free' : price(shipping)}</span>
+              <span className="text-ink-500">
+                Shipping
+                {quote && <span className="block text-xs">{quote.zone.name}{quote.zone.days ? ` · ${quote.zone.days}` : ''}</span>}
+              </span>
+              <span className="text-right font-semibold">
+                {needsAddress ? <span className="font-normal text-ink-500">Choose your province</span> : quoting && !quote ? '...' : quote ? (quote.fee === 0 ? 'Free' : price(quote.fee)) : '-'}
+                {quote?.subsidy > 0 && quote.fee > 0 && <span className="block text-xs font-normal text-emerald-700 line-through decoration-ink-400">{price(quote.original)}</span>}
+              </span>
             </div>
+            {quote?.subsidy > 0 && (
+              <p className="text-xs text-emerald-700">We cover {price(quote.subsidy)} of your shipping.</p>
+            )}
             <div className="flex justify-between border-t border-ink-100 pt-3 text-lg font-extrabold">
               <span>Total</span>
               <span>{price(total)}</span>
@@ -194,7 +243,7 @@ export default function Checkout() {
             )}
             {couponError && <p className="mt-2 text-xs text-red-600">{couponError}</p>}
           </div>
-          <button className="btn-primary mt-6 w-full py-3.5 text-base" disabled={submitting}>
+          <button className="btn-primary mt-6 w-full py-3.5 text-base" disabled={submitting || !quote || quoting}>
             {submitting ? 'Redirecting to payment...' : `Pay ${price(total)}`}
           </button>
           <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-ink-400">🔒 Secure payment powered by Stripe</p>

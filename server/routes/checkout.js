@@ -6,6 +6,7 @@ import { httpError, int, isEmail, newId, orderNumber, str } from '../lib/util.js
 import { requireCustomer } from '../lib/auth.js';
 import { parseAddress } from './account.js';
 import { applyCoupon, effectiveProduct } from '../lib/pricing.js';
+import { computeShipping, shippingConfig } from '../lib/shipping.js';
 import { findVariant, variantsLabel } from '../lib/variants.js';
 
 const router = Router();
@@ -16,7 +17,7 @@ export function shippingFor(subtotal, settings) {
   return free > 0 && subtotal >= free ? 0 : fee;
 }
 
-function parseCustomer(c = {}) {
+function parseCustomer(c = {}, { pickup = false } = {}) {
   const a = c.address || {};
   const customer = {
     name: str(c.name, 100),
@@ -28,9 +29,11 @@ function parseCustomer(c = {}) {
   if (!customer.name) missing.push('full name');
   if (!isEmail(customer.email)) missing.push('a valid email');
   if (!customer.phone) missing.push('phone number');
-  if (!customer.address.line1) missing.push('street address');
-  if (!customer.address.city) missing.push('city');
-  if (!customer.address.province) missing.push('province');
+  if (!pickup) {
+    if (!customer.address.line1) missing.push('street address');
+    if (!customer.address.city) missing.push('city');
+    if (!customer.address.province) missing.push('province');
+  }
   if (missing.length) throw httpError(400, `Please enter your ${missing.join(', ')}`);
   return customer;
 }
@@ -45,7 +48,7 @@ router.post('/', requireCustomer, async (req, res) => {
   const account = (await read('customers')).find((c) => c.id === req.user.sub);
   if (!account) throw httpError(401, 'Account not found, please log in again');
   // The receipt always goes to the account email.
-  const customer = parseCustomer({ ...req.body.customer, email: account.email });
+  const customer = parseCustomer({ ...req.body.customer, email: account.email }, { pickup: req.body.shippingMethod === 'pickup' });
   if (req.body.saveDetails) {
     await transact('customers', (list) => {
       const c = list.find((x) => x.id === account.id);
@@ -81,7 +84,15 @@ router.post('/', requireCustomer, async (req, res) => {
   });
   const subtotal = items.reduce((s, i) => s + i.lineTotal, 0);
   const { coupon, discount, freeShipping } = await applyCoupon(req.body.couponCode, { subtotal, customerId: account.id });
-  const shippingFee = freeShipping ? 0 : shippingFor(subtotal - discount, settings);
+  // Shipping depends on the delivery zone (from the address dropdowns) and the size of the items.
+  const shipping = computeShipping(shippingConfig(settings), {
+    lines: [...lines.values()].map(({ p, qty }) => ({ shippingClass: p.shippingClass, qty })),
+    subtotal: subtotal - discount,
+    address: customer.address,
+    method: req.body.shippingMethod === 'pickup' ? 'pickup' : 'delivery',
+    freeShippingCoupon: freeShipping,
+  });
+  const shippingFee = shipping.fee;
   const now = new Date().toISOString();
   const currency = String(settings.currency || 'PHP').toLowerCase();
 
@@ -100,6 +111,11 @@ router.post('/', requireCustomer, async (req, res) => {
       discount,
       couponCode: coupon?.code || null,
       shippingFee,
+      shippingMethod: shipping.method,
+      shippingZone: shipping.zone.name,
+      shippingDays: shipping.zone.days,
+      shippingSubsidy: shipping.subsidy,
+      ...(shipping.method === 'pickup' ? { courier: 'Store pickup' } : {}),
       total: subtotal - discount + shippingFee,
       currency: currency.toUpperCase(),
       status: 'pending',
@@ -132,7 +148,7 @@ router.post('/', requireCustomer, async (req, res) => {
           price_data: { currency, unit_amount: Math.round(i.price * 100), product_data: { name: [i.color, i.size].filter(Boolean).length ? `${i.name} (${[i.color, i.size].filter(Boolean).join(' / ')})` : i.name, ...imageFor(i.image) } },
         })),
         ...(shippingFee > 0
-          ? [{ quantity: 1, price_data: { currency, unit_amount: Math.round(shippingFee * 100), product_data: { name: 'Shipping' } } }]
+          ? [{ quantity: 1, price_data: { currency, unit_amount: Math.round(shippingFee * 100), product_data: { name: `Shipping: ${shipping.zone.name}` } } }]
           : []),
       ],
       success_url: `${clientUrl}/order/success?session_id={CHECKOUT_SESSION_ID}`,

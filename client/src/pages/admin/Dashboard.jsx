@@ -8,7 +8,7 @@ import { AreaChart, BarChart, DataTable } from '../../components/admin/Charts';
 import { ErrorBox, Img, Spinner, statusLabel } from '../../components/ui';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const STATUS_BADGE = { pending: 'bg-warning', paid: 'bg-success', processing: 'bg-info', shipped: 'bg-primary', delivered: 'bg-secondary', cancelled: 'bg-danger' };
+const STATUS_BADGE = { pending: 'bg-warning', paid: 'bg-success', processing: 'bg-info', shipped: 'bg-primary', out_for_delivery: 'bg-primary', delivered: 'bg-secondary', cancelled: 'bg-danger' };
 
 /** AdminLTE "small box": colored tile with big number, faded icon and a More info footer. */
 function SmallBox({ color, value, label, icon, to }) {
@@ -109,7 +109,7 @@ export default function Dashboard() {
   });
   const toFulfill = (data.byStatus.paid || 0) + (data.byStatus.processing || 0);
   const delivered = data.byStatus.delivered || 0;
-  const shipped = (data.byStatus.shipped || 0) + delivered;
+  const shipped = (data.byStatus.shipped || 0) + (data.byStatus.out_for_delivery || 0) + delivered;
   const rows = view === 'monthly' ? months : days;
 
   return (

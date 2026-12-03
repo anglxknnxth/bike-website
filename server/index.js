@@ -23,6 +23,11 @@ import checkoutRouter from './routes/checkout.js';
 import webhookRouter from './routes/webhook.js';
 import usersRouter from './routes/users.js';
 import systemRouter from './routes/system.js';
+import ridersRouter from './routes/riders.js';
+import locationsRouter from './routes/locations.js';
+import shippingRouter from './routes/shipping.js';
+import reviewsRouter from './routes/reviews.js';
+import { ensureShippingClasses } from './lib/shipping.js';
 import couponsRouter from './routes/coupons.js';
 import reportsRouter from './routes/reports.js';
 import pagesRouter, { ensurePages } from './routes/pages.js';
@@ -55,10 +60,13 @@ app.use(
 
 // Slow down password guessing and sign-up spam.
 const limiter = (max, minutes, message) => rateLimit({ windowMs: minutes * 60 * 1000, limit: max, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: message } });
+const reviewLimit = limiter(20, 60, 'Too many reviews from this network. Please try again later.');
 const loginLimit = limiter(10, 15, 'Too many login attempts. Please wait 15 minutes and try again.');
 app.use('/api/auth/login', loginLimit);
 app.use('/api/account/login', loginLimit);
 app.use('/api/account/register', limiter(10, 60, 'Too many sign-ups from this network. Please try again later.'));
+app.use('/api/reviews', (req, res, next) => (req.method === 'POST' ? reviewLimit(req, res, next) : next()));
+app.use('/api/shipping/quote', limiter(120, 15, 'Too many requests. Please wait a moment.'));
 app.use('/api/coupons/check', limiter(30, 15, 'Too many code attempts. Please wait a few minutes.'));
 app.use('/api/newsletter', limiter(20, 60, 'Too many requests. Please try again later.'));
 app.use(cors({ origin: process.env.CLIENT_URL || true }));
@@ -82,6 +90,10 @@ app.use('/api/orders', ordersRouter);
 app.use('/api/checkout', checkoutRouter);
 app.use('/api/users', usersRouter);
 app.use('/api/system', systemRouter);
+app.use('/api/riders', ridersRouter);
+app.use('/api/locations', locationsRouter);
+app.use('/api/shipping', shippingRouter);
+app.use('/api/reviews', reviewsRouter);
 app.use('/api/coupons', couponsRouter);
 app.use('/api/reports', reportsRouter);
 app.use('/api/pages', pagesRouter);
@@ -145,6 +157,7 @@ async function start() {
     for (const u of users) if (!u.adminRole) u.adminRole = 'owner';
   });
   await migrateVariants();
+  await ensureShippingClasses();
   await ensurePages();
   scheduleDailyBackups();
   await ensureFolder(SITE_FOLDER);

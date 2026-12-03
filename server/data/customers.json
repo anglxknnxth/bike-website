@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "id": "mgffugh60p09",
+    "name": "Test User",
+    "email": "user@gmail.com",
+    "phone": "",
+    "address": {
+      "line1": "",
+      "barangay": "",
+      "city": "",
+      "province": "",
+      "zip": ""
+    },
+    "passwordHash": "$2b$10$5S8.BqUuKfI7iulHtdA5JuDzOSFtKBnnnlk3VVW.cxW9EoVU647y.",
+    "createdAt": "2026-12-03T04:32:07.023Z",
+    "updatedAt": "2026-12-03T04:37:28.847Z"
+  }
+]

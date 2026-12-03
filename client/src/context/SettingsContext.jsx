@@ -39,11 +39,8 @@ export function SettingsProvider({ children }) {
       error,
       reload,
       price: (n) => formatPrice(n, currency),
-      shippingFor: (subtotal) => {
-        const fee = Number(settings?.shipping?.fee) || 0;
-        const free = Number(settings?.shipping?.freeThreshold) || 0;
-        return free > 0 && subtotal >= free ? 0 : fee;
-      },
+      // Shipping depends on the address, so the cart only knows the free-shipping rule.
+      freeShipping: settings?.shippingRates?.freeShipping || { threshold: 0, maxSubsidy: 0 },
     };
   }, [settings, error]);
 

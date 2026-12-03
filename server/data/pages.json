@@ -14,12 +14,12 @@
     "id": "6drh5i653jvk",
     "slug": "shipping",
     "title": "Shipping",
-    "body": "We ship nationwide across the Philippines.\n\n## Delivery times\n\n- Metro Manila: 2 to 4 business days\n- Luzon: 3 to 7 business days\n- Visayas and Mindanao: 5 to 10 business days\n\nBulky items like bikes may take a little longer for remote areas. You will get your courier and tracking number once your order ships.\n\n## Shipping fees\n\nThe shipping fee is shown at checkout before you pay. Orders above the free shipping threshold ship for free.\n\n## Store pickup\n\nYou may also pick up your order at our shop. Choose pickup in the order notes and we will message you when it is ready.",
+    "body": "We ship nationwide across the Philippines.\n\n## Delivery times\n\n- Metro Manila: 2 to 4 business days\n- Luzon: 3 to 7 business days\n- Visayas and Mindanao: 5 to 10 business days\n\nBulky items like bikes may take a little longer for remote areas. You will get your courier and tracking number once your order ships.\n\n## Shipping fees\n\nWe ship from Marikina City. The fee depends on where you are and how big your items are (a bike costs more to ship than a helmet), and it is shown at checkout before you pay. Orders of ₱10,000 or more get up to ₱400 off shipping.\n\n## Store pickup\n\nYou may also pick up your order at our shop. Choose pickup in the order notes and we will message you when it is ready.",
     "showInFooter": true,
     "order": 2,
     "published": true,
     "createdAt": "2026-12-02T21:28:51.909Z",
-    "updatedAt": "2026-12-02T21:28:51.909Z"
+    "updatedAt": "2026-12-03T04:41:39.914Z"
   },
   {
     "id": "hbey1k26sjc7",
@@ -53,5 +53,16 @@
     "published": true,
     "createdAt": "2026-12-02T21:28:51.909Z",
     "updatedAt": "2026-12-02T21:28:51.909Z"
+  },
+  {
+    "id": "szak8c04lq5e",
+    "title": "Reviews",
+    "slug": "help",
+    "body": "",
+    "showInFooter": true,
+    "published": true,
+    "order": 10,
+    "createdAt": "2026-12-03T04:44:05.975Z",
+    "updatedAt": "2026-12-03T04:48:10.070Z"
   }
 ]

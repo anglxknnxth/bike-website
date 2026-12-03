@@ -48,7 +48,8 @@
       }
     ],
     "variantsReview": true,
-    "sizes": []
+    "sizes": [],
+    "shippingClass": "bulky"
   },
   {
     "id": "pscdd9599lzw",
@@ -91,7 +92,8 @@
       }
     ],
     "variantsReview": false,
-    "sizes": []
+    "sizes": [],
+    "shippingClass": "bulky"
   },
   {
     "id": "rkkk33wj6810",
@@ -142,7 +144,8 @@
       }
     ],
     "variantsReview": true,
-    "sizes": []
+    "sizes": [],
+    "shippingClass": "bulky"
   },
   {
     "id": "fvm203898uyk",
@@ -193,7 +196,8 @@
       }
     ],
     "variantsReview": true,
-    "sizes": []
+    "sizes": [],
+    "shippingClass": "bulky"
   },
   {
     "id": "avut4ws94vlk",
@@ -244,7 +248,8 @@
       }
     ],
     "variantsReview": true,
-    "sizes": []
+    "sizes": [],
+    "shippingClass": "bulky"
   },
   {
     "id": "4ielodkxcaom",
@@ -295,7 +300,8 @@
       }
     ],
     "variantsReview": true,
-    "sizes": []
+    "sizes": [],
+    "shippingClass": "bulky"
   },
   {
     "id": "dhrno2a2y26p",
@@ -338,7 +344,8 @@
       }
     ],
     "variantsReview": false,
-    "sizes": []
+    "sizes": [],
+    "shippingClass": "bulky"
   },
   {
     "id": "z5qwgc6wtyks",
@@ -392,7 +399,8 @@
       }
     ],
     "variantsReview": true,
-    "sizes": []
+    "sizes": [],
+    "shippingClass": "bulky"
   },
   {
     "id": "mz4hbysube2t",
@@ -438,7 +446,8 @@
       }
     ],
     "variantsReview": false,
-    "sizes": []
+    "sizes": [],
+    "shippingClass": "bulky"
   },
   {
     "id": "hzlcc2shb3p6",
@@ -497,7 +506,8 @@
       }
     ],
     "variantsReview": true,
-    "sizes": []
+    "sizes": [],
+    "shippingClass": "medium"
   },
   {
     "id": "z26bezavzo9a",
@@ -548,7 +558,8 @@
       }
     ],
     "variantsReview": true,
-    "sizes": []
+    "sizes": [],
+    "shippingClass": "medium"
   },
   {
     "id": "e9d5gzpxg1j0",
@@ -603,7 +614,8 @@
       }
     ],
     "variantsReview": true,
-    "sizes": []
+    "sizes": [],
+    "shippingClass": "small"
   },
   {
     "id": "0xzitj9r1j3s",
@@ -641,7 +653,8 @@
       }
     ],
     "variantsReview": false,
-    "sizes": []
+    "sizes": [],
+    "shippingClass": "small"
   },
   {
     "id": "1dk7u6ozdsfm",
@@ -678,7 +691,8 @@
       }
     ],
     "variantsReview": false,
-    "sizes": []
+    "sizes": [],
+    "shippingClass": "small"
   },
   {
     "id": "y75ln70xjzt0",
@@ -732,6 +746,7 @@
       }
     ],
     "variantsReview": true,
-    "sizes": []
+    "sizes": [],
+    "shippingClass": "small"
   }
 ]

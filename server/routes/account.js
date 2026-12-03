@@ -22,6 +22,11 @@ export function parseAddress(a = {}) {
     city: str(a.city, 100),
     province: str(a.province, 100),
     zip: str(a.zip, 10),
+    // PSGC codes from the address dropdowns (used later for shipping zones).
+    provinceCode: /^\d{9}$/.test(String(a.provinceCode || '')) ? String(a.provinceCode) : '',
+    cityCode: /^\d{9}$/.test(String(a.cityCode || '')) ? String(a.cityCode) : '',
+    barangayCode: /^\d{9}$/.test(String(a.barangayCode || '')) ? String(a.barangayCode) : '',
+    islandGroup: ['luzon', 'visayas', 'mindanao'].includes(a.islandGroup) ? a.islandGroup : '',
   };
 }
 

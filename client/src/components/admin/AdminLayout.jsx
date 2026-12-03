@@ -32,6 +32,8 @@ const P = {
   arrow: 'M5 12h14M13 6l6 6-6 6',
   clock: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',
   tag: 'M3 12V4h8l10 10-8 8L3 12zM7.5 8.5h.01',
+  map: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14',
+  truck: 'M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zm10 0a2 2 0 100-4 2 2 0 000 4z',
   chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
   page: 'M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h6',
   shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z',
@@ -54,7 +56,9 @@ export const NAV = [
   { to: '/admin', label: 'Dashboard', icon: 'dashboard', end: true, roles: ALL },
   { header: 'Sales', roles: ALL },
   { to: '/admin/orders', label: 'Orders', icon: 'orders', badge: 'fulfill', roles: ALL },
+  { to: '/admin/deliveries', label: 'Deliveries', icon: 'truck', badge: 'deliver', roles: ALL },
   { to: '/admin/customers', label: 'Customers', icon: 'customers', roles: ALL },
+  { to: '/admin/shipping', label: 'Shipping rates', icon: 'map', roles: MGR },
   { to: '/admin/coupons', label: 'Coupons', icon: 'tag', roles: MGR },
   { to: '/admin/reports', label: 'Reports', icon: 'chart', roles: MGR },
   { header: 'Catalog', roles: MGR },
@@ -103,6 +107,7 @@ function Sidebar({ collapsed, mobileOpen, stats }) {
   const badges = {
     fulfill: (stats?.byStatus?.paid || 0) + (stats?.byStatus?.processing || 0),
     stock: stats?.lowStock?.length || 0,
+    deliver: stats?.byStatus?.out_for_delivery || 0,
   };
   const term = filter.trim().toLowerCase();
   const visible = NAV.filter((n) => canSee(user, n.roles));

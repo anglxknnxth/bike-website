@@ -54,12 +54,34 @@ export function defaultHome(img = {}) {
   };
 }
 
+// Couriers shown in the admin. trackingUrl may contain {tracking}, which is replaced
+// by the order's tracking number. Without it, the link opens the courier's tracking page.
+export const DEFAULT_COURIERS = [
+  { name: 'LBC', trackingUrl: 'https://www.lbcexpress.com' },
+  { name: 'J&T Express', trackingUrl: 'https://www.jtexpress.ph' },
+  { name: 'Ninja Van', trackingUrl: 'https://www.ninjavan.co/en-ph' },
+  { name: 'Flash Express', trackingUrl: 'https://www.flashexpress.ph' },
+  { name: 'Lalamove', trackingUrl: '' },
+  { name: 'Grab Express', trackingUrl: '' },
+  { name: 'Own delivery', trackingUrl: '', inHouse: 'yes' },
+  { name: 'Store pickup', trackingUrl: '' },
+];
+
 /** Fills keys missing from saved settings without overwriting anything. */
+import { DEFAULT_SHIPPING } from './shipping.js';
+
 export function withDefaults(settings = {}) {
   const d = defaultHome();
   const home = settings.home || {};
   return {
     ...settings,
+    // Older saved lists get the in-house courier added so own delivery is always available.
+    shippingRates: settings.shippingRates || DEFAULT_SHIPPING,
+    couriers: settings.couriers?.length
+      ? settings.couriers.some((c) => c.inHouse)
+        ? settings.couriers
+        : settings.couriers.map((c) => (c.name === 'Own delivery' ? { ...c, inHouse: 'yes' } : c))
+      : DEFAULT_COURIERS,
     announcements: settings.announcements?.length ? settings.announcements : settings.announcement ? [settings.announcement] : d.announcements,
     home: {
       slides: home.slides?.length ? home.slides : settings.hero ? [{ ...settings.hero }] : [],
@@ -69,3 +91,4 @@ export function withDefaults(settings = {}) {
     },
   };
 }
+
