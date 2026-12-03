@@ -6,6 +6,7 @@ import { useCustomer } from '../context/customerContext';
 import { useFetch } from '../hooks';
 import { BikeIcon, Img, QtyStepper, Spinner } from './ui';
 import NewsletterForm from './newsletter';
+import { inPreviewFrame, usePreviewHighlight } from './previewBridge';
 
 // ---------- small icons ----------
 const Icon = ({ d, className = 'h-5 w-5' }) => (
@@ -28,13 +29,13 @@ function Logo({ light = false }) {
   return (
     <Link to="/" className="flex shrink-0 items-center gap-2">
       {settings.logo ? (
-        <img src={settings.logo} alt={settings.storeName} className="h-9 w-auto" />
+        <img src={settings.logo} alt={settings.storeName} className="h-9 w-auto" data-edit="logo" />
       ) : (
         <>
           <span className="flex h-9 w-9 items-center justify-center rounded-[3px] bg-brand-500 text-white">
             <BikeIcon className="h-6 w-6" />
           </span>
-          <span className={`heading text-2xl ${light ? 'text-white' : ''}`}>{settings.storeName || 'Bike Shop'}</span>
+          <span className={`heading text-2xl ${light ? 'text-white' : ''}`} data-edit="storeName">{settings.storeName || 'Bike Shop'}</span>
         </>
       )}
     </Link>
@@ -52,10 +53,10 @@ function PromoBar() {
     const t = setInterval(() => setI((n) => (n + 1) % messages.length), 4500);
     return () => clearInterval(t);
   }, [messages.length]);
-  if (hidden || !messages.length) return null;
+  if ((hidden && !inPreviewFrame()) || !messages.length) return null;
   return (
     <div className="relative bg-ink-950 px-10 py-2.5 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-white">
-      <p key={i} className="animate-[fadeIn_.5s_ease]">{messages[i % messages.length]}</p>
+      <p key={i} className="animate-[fadeIn_.5s_ease]" data-edit="announcements">{messages[i % messages.length]}</p>
       <button
         className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-ink-400 hover:text-white"
         aria-label="Hide announcement"
@@ -385,8 +386,8 @@ function Footer() {
       <div className="border-b border-ink-800">
         <div className="container-x flex flex-col items-start justify-between gap-6 py-12 lg:flex-row lg:items-center">
           <div>
-            <p className="heading text-3xl text-white sm:text-4xl">{nl.title || 'Join the crew'}</p>
-            {nl.text && <p className="mt-2 max-w-lg text-sm">{nl.text}</p>}
+            <p className="heading text-3xl text-white sm:text-4xl" data-edit="home.newsletter.title">{nl.title || 'Join the crew'}</p>
+            {nl.text && <p className="mt-2 max-w-lg text-sm" data-edit="home.newsletter.text">{nl.text}</p>}
           </div>
           <NewsletterForm dark />
         </div>
@@ -394,11 +395,11 @@ function Footer() {
       <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           <Logo light />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed">{settings.footerText}</p>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed" data-edit="footerText">{settings.footerText}</p>
           {social.length > 0 && (
             <div className="mt-6 flex gap-2">
               {social.map(([name, url]) => (
-                <a key={name} href={url} target="_blank" rel="noreferrer" className="rounded-[3px] border border-ink-700 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider hover:border-white hover:text-white">
+                <a key={name} href={url} target="_blank" rel="noreferrer" data-edit={`social.${name}`} className="rounded-[3px] border border-ink-700 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider hover:border-white hover:text-white">
                   {name}
                 </a>
               ))}
@@ -430,10 +431,10 @@ function Footer() {
         <div>
           <p className={head}>Visit the shop</p>
           <ul className="mt-5 space-y-2.5 text-sm">
-            {c.address && <li>{c.address}</li>}
-            {c.hours && <li>{c.hours}</li>}
-            {c.phone && <li><a href={`tel:${c.phone}`} className="hover:text-white">{c.phone}</a></li>}
-            {c.email && <li><a href={`mailto:${c.email}`} className="hover:text-white">{c.email}</a></li>}
+            {c.address && <li data-edit="contact.address">{c.address}</li>}
+            {c.hours && <li data-edit="contact.hours">{c.hours}</li>}
+            {c.phone && <li data-edit="contact.phone"><a href={`tel:${c.phone}`} className="hover:text-white">{c.phone}</a></li>}
+            {c.email && <li data-edit="contact.email"><a href={`mailto:${c.email}`} className="hover:text-white">{c.email}</a></li>}
           </ul>
         </div>
       </div>
@@ -454,6 +455,7 @@ function Footer() {
 
 export default function ShopLayout() {
   const { loaded, error, reload } = useSettings();
+  usePreviewHighlight();
   if (!loaded) {
     return error ? (
       <div className="flex h-screen flex-col items-center justify-center gap-3 p-6 text-center">

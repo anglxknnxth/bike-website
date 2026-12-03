@@ -49,7 +49,11 @@
     ],
     "variantsReview": true,
     "sizes": [],
-    "shippingClass": "bulky"
+    "shippingClass": "bulky",
+    "colorImages": {
+      "Forest Green": "/uploads/mountain-bikes/sample-bundok-trail-29-1.jpg",
+      "Matte Black": "/uploads/mountain-bikes/sample-bundok-trail-29-2.jpg"
+    }
   },
   {
     "id": "pscdd9599lzw",
@@ -145,7 +149,11 @@
     ],
     "variantsReview": true,
     "sizes": [],
-    "shippingClass": "bulky"
+    "shippingClass": "bulky",
+    "colorImages": {
+      "Ocean Blue": "/uploads/mountain-bikes/sample-talampas-xc-29er-1.jpg",
+      "White": "/uploads/mountain-bikes/sample-talampas-xc-29er-2.jpg"
+    }
   },
   {
     "id": "fvm203898uyk",
@@ -197,7 +205,11 @@
     ],
     "variantsReview": true,
     "sizes": [],
-    "shippingClass": "bulky"
+    "shippingClass": "bulky",
+    "colorImages": {
+      "Racing Red": "/uploads/road-bikes/sample-habagat-aero-700c-1.jpg",
+      "Stealth Black": "/uploads/road-bikes/sample-habagat-aero-700c-2.jpg"
+    }
   },
   {
     "id": "avut4ws94vlk",
@@ -249,7 +261,11 @@
     ],
     "variantsReview": true,
     "sizes": [],
-    "shippingClass": "bulky"
+    "shippingClass": "bulky",
+    "colorImages": {
+      "Teal": "/uploads/road-bikes/sample-kalsada-sport-700c-1.jpg",
+      "Silver": "/uploads/road-bikes/sample-kalsada-sport-700c-2.jpg"
+    }
   },
   {
     "id": "4ielodkxcaom",
@@ -301,7 +317,11 @@
     ],
     "variantsReview": true,
     "sizes": [],
-    "shippingClass": "bulky"
+    "shippingClass": "bulky",
+    "colorImages": {
+      "Earth Brown": "/uploads/gravel-bikes/sample-lakbay-gravel-grx-1.jpg",
+      "Sand": "/uploads/gravel-bikes/sample-lakbay-gravel-grx-2.jpg"
+    }
   },
   {
     "id": "dhrno2a2y26p",
@@ -400,7 +420,11 @@
     ],
     "variantsReview": true,
     "sizes": [],
-    "shippingClass": "bulky"
+    "shippingClass": "bulky",
+    "colorImages": {
+      "Violet": "/uploads/e-bikes/sample-agos-e-city-250w-1.jpg",
+      "Pearl White": "/uploads/e-bikes/sample-agos-e-city-250w-2.jpg"
+    }
   },
   {
     "id": "mz4hbysube2t",
@@ -559,7 +583,11 @@
     ],
     "variantsReview": true,
     "sizes": [],
-    "shippingClass": "medium"
+    "shippingClass": "medium",
+    "colorImages": {
+      "Magenta": "/uploads/kids-bikes/sample-batang-padyak-20in-1.jpg",
+      "Lime": "/uploads/kids-bikes/sample-batang-padyak-20in-2.jpg"
+    }
   },
   {
     "id": "e9d5gzpxg1j0",
@@ -748,5 +776,1734 @@
     "variantsReview": true,
     "sizes": [],
     "shippingClass": "small"
+  },
+  {
+    "id": "emwk632j6q3l",
+    "slug": "talampas-trail-27-5",
+    "name": "Talampas Trail 27.5",
+    "brand": "Talampas",
+    "categoryId": "wfiowoa66c56",
+    "price": 15900,
+    "compareAtPrice": 17500,
+    "sku": "PB-TT275",
+    "shortDescription": "A nimble 27.5 inch hardtail for beginners and smaller riders.",
+    "description": "Quick handling, a lockout fork and reliable hydraulic brakes. The Talampas Trail 27.5 is a great first mountain bike that is easy to ride on tight trails and city streets.",
+    "specs": {
+      "Frame": "6061 Aluminum",
+      "Fork": "100mm coil, lockout",
+      "Wheel Size": "27.5 inch",
+      "Drivetrain": "1x9 speed",
+      "Brakes": "Hydraulic disc",
+      "Weight": "14.2 kg"
+    },
+    "images": [
+      "/uploads/mountain-bikes/sample-talampas-trail-27-5-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "asu2m3qmg7db",
+        "color": "Matte Black",
+        "size": "S",
+        "sku": "PB-TT275-BK-S",
+        "stock": 4
+      },
+      {
+        "id": "o79p48ju0ejm",
+        "color": "Matte Black",
+        "size": "M",
+        "sku": "PB-TT275-BK-M",
+        "stock": 5
+      },
+      {
+        "id": "8wucxdg6gv6h",
+        "color": "Matte Black",
+        "size": "L",
+        "sku": "PB-TT275-BK-L",
+        "stock": 3
+      }
+    ],
+    "featured": true,
+    "active": true,
+    "shippingClass": "bulky",
+    "createdAt": "2026-12-02T01:35:56.932Z",
+    "stock": 12,
+    "colors": [
+      "Matte Black"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": "w2nnlr8varyw",
+    "slug": "habagat-endurance-105",
+    "name": "Habagat Endurance 105",
+    "brand": "Habagat",
+    "categoryId": "36f9aw9yds7h",
+    "price": 58900,
+    "compareAtPrice": null,
+    "sku": "PB-HE105",
+    "shortDescription": "Carbon endurance road bike with 2x12 shifting for long, comfortable rides.",
+    "description": "A relaxed position, room for 32mm tires and a smooth carbon frame make the Endurance 105 ideal for long weekend rides and sportive events.",
+    "specs": {
+      "Frame": "Carbon, endurance geometry",
+      "Fork": "Full carbon",
+      "Wheel Size": "700c",
+      "Drivetrain": "2x12 speed",
+      "Brakes": "Hydraulic disc",
+      "Weight": "8.6 kg"
+    },
+    "images": [
+      "/uploads/road-bikes/sample-habagat-endurance-105-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "1tt4pr0bxi99",
+        "color": "Ocean Green",
+        "size": "50",
+        "sku": "PB-HE105-50",
+        "stock": 2
+      },
+      {
+        "id": "cqe26f1zrbb8",
+        "color": "Ocean Green",
+        "size": "52",
+        "sku": "PB-HE105-52",
+        "stock": 3
+      },
+      {
+        "id": "pm3rl8v02xsv",
+        "color": "Ocean Green",
+        "size": "54",
+        "sku": "PB-HE105-54",
+        "stock": 3
+      },
+      {
+        "id": "13wnsb0h2ii2",
+        "color": "Ocean Green",
+        "size": "56",
+        "sku": "PB-HE105-56",
+        "stock": 2
+      }
+    ],
+    "featured": true,
+    "active": true,
+    "shippingClass": "bulky",
+    "createdAt": "2026-12-02T02:35:56.932Z",
+    "stock": 10,
+    "colors": [
+      "Ocean Green"
+    ],
+    "sizes": [
+      "50",
+      "52",
+      "54",
+      "56"
+    ]
+  },
+  {
+    "id": "89x3tn3e3omi",
+    "slug": "agos-fold-e-20",
+    "name": "Agos Fold-E 20",
+    "brand": "Agos",
+    "categoryId": "feusjfitl7zp",
+    "price": 42500,
+    "compareAtPrice": null,
+    "sku": "PB-AFE20",
+    "shortDescription": "Folding e-bike that fits in a car trunk or a condo elevator.",
+    "description": "Fold it in seconds, carry it into the office and ride up to 50 km on one charge. Perfect for mixed commutes with the MRT or a car.",
+    "specs": {
+      "Frame": "Aluminum, folding",
+      "Wheel Size": "20 inch",
+      "Drivetrain": "1x7 speed",
+      "Brakes": "Mechanical disc",
+      "Weight": "19.5 kg",
+      "Motor": "250W rear hub",
+      "Battery": "36V 10Ah, removable",
+      "Range": "Up to 50 km"
+    },
+    "images": [
+      "/uploads/e-bikes/sample-agos-fold-e-20-1.jpg",
+      "/uploads/e-bikes/sample-agos-fold-e-20-2.jpg"
+    ],
+    "colorImages": {
+      "Graphite": "/uploads/e-bikes/sample-agos-fold-e-20-1.jpg",
+      "Black": "/uploads/e-bikes/sample-agos-fold-e-20-2.jpg"
+    },
+    "variants": [
+      {
+        "id": "49cxmex885d4",
+        "color": "Graphite",
+        "size": "",
+        "sku": "PB-AFE20-GR",
+        "stock": 3
+      },
+      {
+        "id": "4pj1s7r5yd40",
+        "color": "Black",
+        "size": "",
+        "sku": "PB-AFE20-BK",
+        "stock": 2
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "bulky",
+    "createdAt": "2026-12-02T03:35:56.932Z",
+    "stock": 5,
+    "colors": [
+      "Graphite",
+      "Black"
+    ],
+    "sizes": []
+  },
+  {
+    "id": "ydmp4kd260hy",
+    "slug": "lakbay-city-7",
+    "name": "Lakbay City 7",
+    "brand": "Lakbay",
+    "categoryId": "op9jzqlpjgtx",
+    "price": 12900,
+    "compareAtPrice": null,
+    "sku": "PB-LC7",
+    "shortDescription": "Upright city bike with a basket mount, fenders and 7 speeds.",
+    "description": "Sit up, look around and ride in your office clothes. Fenders and a chain guard keep you clean, and the 7-speed hub handles flyovers with ease.",
+    "specs": {
+      "Frame": "Step-through aluminum",
+      "Wheel Size": "700c",
+      "Drivetrain": "7 speed",
+      "Brakes": "V-brake",
+      "Weight": "15.8 kg",
+      "Extras": "Fenders, chain guard, kickstand, rear rack"
+    },
+    "images": [
+      "/uploads/city-bikes/sample-lakbay-city-7-1.jpg",
+      "/uploads/city-bikes/sample-lakbay-city-7-2.jpg"
+    ],
+    "colorImages": {
+      "Burgundy": "/uploads/city-bikes/sample-lakbay-city-7-1.jpg",
+      "Sage": "/uploads/city-bikes/sample-lakbay-city-7-2.jpg"
+    },
+    "variants": [
+      {
+        "id": "q0illvn49s7j",
+        "color": "Burgundy",
+        "size": "",
+        "sku": "PB-LC7-BG",
+        "stock": 5
+      },
+      {
+        "id": "70ohr2slnm6k",
+        "color": "Sage",
+        "size": "",
+        "sku": "PB-LC7-SG",
+        "stock": 4
+      }
+    ],
+    "featured": true,
+    "active": true,
+    "shippingClass": "bulky",
+    "createdAt": "2026-12-02T04:35:56.932Z",
+    "stock": 9,
+    "colors": [
+      "Burgundy",
+      "Sage"
+    ],
+    "sizes": []
+  },
+  {
+    "id": "cymrctbjev5x",
+    "slug": "batang-bmx-20",
+    "name": "Batang BMX 20\"",
+    "brand": "Padyak",
+    "categoryId": "ewj1dew2ixj5",
+    "price": 9800,
+    "compareAtPrice": null,
+    "sku": "PB-BMX20",
+    "shortDescription": "Tough 20 inch BMX for teens learning tricks at the skatepark.",
+    "description": "A hi-ten steel frame, 360 degree rotor and pegs included. Built to take drops and keep going.",
+    "specs": {
+      "Frame": "Hi-ten steel",
+      "Wheel Size": "20 inch",
+      "Drivetrain": "Single speed, 25/9",
+      "Brakes": "U-brake with rotor",
+      "Weight": "11.4 kg",
+      "Extras": "4 pegs"
+    },
+    "images": [
+      "/uploads/kids-bikes/sample-batang-bmx-20-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "jmo01dght8gr",
+        "color": "Chrome",
+        "size": "",
+        "sku": "PB-BMX20-CH",
+        "stock": 6
+      },
+      {
+        "id": "chm5cjjscjuj",
+        "color": "Black",
+        "size": "",
+        "sku": "PB-BMX20-BK",
+        "stock": 4
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "medium",
+    "createdAt": "2026-12-02T05:35:56.932Z",
+    "stock": 10,
+    "colors": [
+      "Chrome",
+      "Black"
+    ],
+    "sizes": []
+  },
+  {
+    "id": "m7tiubrolrai",
+    "slug": "batang-balance-12",
+    "name": "Batang Balance 12\"",
+    "brand": "Padyak",
+    "categoryId": "ewj1dew2ixj5",
+    "price": 2950,
+    "compareAtPrice": null,
+    "sku": "PB-BAL12",
+    "shortDescription": "Pedal-free balance bike that teaches toddlers to ride.",
+    "description": "For ages 2 to 4. Kids learn balance first, so moving to a pedal bike later is quick and without training wheels.",
+    "specs": {
+      "Frame": "Aluminum",
+      "Wheel Size": "12 inch, foam tires",
+      "Weight": "3.1 kg",
+      "Rider height": "85 to 105 cm"
+    },
+    "images": [
+      "/uploads/kids-bikes/sample-batang-balance-12-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "7ss5tb39p78y",
+        "color": "Orange",
+        "size": "",
+        "sku": "PB-BAL12-OR",
+        "stock": 10
+      },
+      {
+        "id": "qsa06w7ebhrn",
+        "color": "Blue",
+        "size": "",
+        "sku": "PB-BAL12-BL",
+        "stock": 8
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "medium",
+    "createdAt": "2026-12-02T06:35:56.932Z",
+    "stock": 18,
+    "colors": [
+      "Orange",
+      "Blue"
+    ],
+    "sizes": []
+  },
+  {
+    "id": "kn7i8tumdt0v",
+    "slug": "preno-hydraulic-disc-set",
+    "name": "Preno Hydraulic Disc Brake Set",
+    "brand": "Preno",
+    "categoryId": "pawtutkulogp",
+    "price": 4850,
+    "compareAtPrice": 5400,
+    "sku": "PR-HD2",
+    "shortDescription": "Front and rear 2-piston hydraulic brakes, pre-bled and ready to install.",
+    "description": "Strong, quiet stopping with one-finger levers. Comes pre-bled with hoses cut long enough for most mountain and gravel bikes. Rotors sold separately.",
+    "specs": {
+      "Type": "Hydraulic disc, 2-piston",
+      "Mount": "Post mount",
+      "Fluid": "Mineral oil",
+      "Includes": "Front and rear lever and caliper, resin pads",
+      "Weight": "520 g per pair"
+    },
+    "images": [
+      "/uploads/brakes/sample-preno-hydraulic-disc-set-1.jpg",
+      "/uploads/brakes/sample-preno-hydraulic-disc-set-2.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "j03hm9eow3s6",
+        "color": "Black",
+        "size": "",
+        "sku": "PR-HD2-BK",
+        "stock": 12
+      }
+    ],
+    "featured": true,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-02T07:35:56.932Z",
+    "stock": 12,
+    "colors": [
+      "Black"
+    ],
+    "sizes": []
+  },
+  {
+    "id": "4ykfseb0skc6",
+    "slug": "preno-mechanical-disc-caliper",
+    "name": "Preno Mechanical Disc Caliper",
+    "brand": "Preno",
+    "categoryId": "pawtutkulogp",
+    "price": 950,
+    "compareAtPrice": null,
+    "sku": "PR-MD",
+    "shortDescription": "Cable-pull disc caliper, an easy upgrade from rim brakes.",
+    "description": "Works with standard road or MTB levers depending on the version. Tool-free pad adjustment knob.",
+    "specs": {
+      "Type": "Mechanical disc",
+      "Mount": "Post mount, IS adapter included",
+      "Pads": "Resin"
+    },
+    "images": [
+      "/uploads/brakes/sample-preno-mechanical-disc-caliper-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "n5x3h3dy6l2q",
+        "color": "",
+        "size": "MTB pull",
+        "sku": "PR-MD-MTB",
+        "stock": 15
+      },
+      {
+        "id": "39y0ca5lmkww",
+        "color": "",
+        "size": "Road pull",
+        "sku": "PR-MD-RD",
+        "stock": 10
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-02T08:35:56.932Z",
+    "stock": 25,
+    "colors": [],
+    "sizes": [
+      "MTB pull",
+      "Road pull"
+    ]
+  },
+  {
+    "id": "pafd7by94pnr",
+    "slug": "preno-v-brake-set",
+    "name": "Preno V-Brake Set",
+    "brand": "Preno",
+    "categoryId": "pawtutkulogp",
+    "price": 680,
+    "compareAtPrice": null,
+    "sku": "PR-VB",
+    "shortDescription": "Front and rear V-brake arms with pads, for city and kids bikes.",
+    "description": "Simple, light and easy to service. Includes cartridge pads that fit most rims.",
+    "specs": {
+      "Type": "Linear pull rim brake",
+      "Includes": "Front and rear arms, pads, noodles",
+      "Material": "Aluminum arms"
+    },
+    "images": [
+      "/uploads/brakes/sample-preno-v-brake-set-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "f4me2r2450i2",
+        "color": "Silver",
+        "size": "",
+        "sku": "PR-VB-SL",
+        "stock": 20
+      },
+      {
+        "id": "t4sqlde0c4k9",
+        "color": "Black",
+        "size": "",
+        "sku": "PR-VB-BK",
+        "stock": 18
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-02T09:35:56.932Z",
+    "stock": 38,
+    "colors": [
+      "Silver",
+      "Black"
+    ],
+    "sizes": []
+  },
+  {
+    "id": "ydci8duj6yq1",
+    "slug": "preno-resin-disc-pads",
+    "name": "Preno Resin Disc Pads",
+    "brand": "Preno",
+    "categoryId": "pawtutkulogp",
+    "price": 320,
+    "compareAtPrice": null,
+    "sku": "PR-PAD",
+    "shortDescription": "Quiet resin pads with strong bite in wet and dry conditions.",
+    "description": "One pair per pack. Check your caliper model before ordering.",
+    "specs": {
+      "Compound": "Resin (organic)",
+      "Pack": "1 pair",
+      "Best for": "Trail, commuting, gravel"
+    },
+    "images": [
+      "/uploads/brakes/sample-preno-resin-disc-pads-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "zunbmhb1yrh7",
+        "color": "",
+        "size": "Shimano 2-piston fit",
+        "sku": "PR-PAD-S2",
+        "stock": 40
+      },
+      {
+        "id": "1pgc728u8j2u",
+        "color": "",
+        "size": "SRAM Level fit",
+        "sku": "PR-PAD-SL",
+        "stock": 25
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-02T10:35:56.932Z",
+    "stock": 65,
+    "colors": [],
+    "sizes": [
+      "Shimano 2-piston fit",
+      "SRAM Level fit"
+    ]
+  },
+  {
+    "id": "o8iskmbw10ct",
+    "slug": "preno-disc-rotor",
+    "name": "Preno Disc Rotor",
+    "brand": "Preno",
+    "categoryId": "pawtutkulogp",
+    "price": 690,
+    "compareAtPrice": null,
+    "sku": "PR-ROT",
+    "shortDescription": "Stainless 6-bolt rotor that runs cool and true.",
+    "description": "Bigger rotors give more power and less fade on long descents. Bolts included.",
+    "specs": {
+      "Mount": "6-bolt",
+      "Material": "Stainless steel",
+      "Includes": "Rotor bolts"
+    },
+    "images": [
+      "/uploads/brakes/sample-preno-disc-rotor-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "3cb6pdrxkdkb",
+        "color": "",
+        "size": "160mm",
+        "sku": "PR-ROT-160",
+        "stock": 25
+      },
+      {
+        "id": "nn2xz47c49dn",
+        "color": "",
+        "size": "180mm",
+        "sku": "PR-ROT-180",
+        "stock": 20
+      },
+      {
+        "id": "sdvw46poy04g",
+        "color": "",
+        "size": "203mm",
+        "sku": "PR-ROT-203",
+        "stock": 10
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-02T11:35:56.932Z",
+    "stock": 55,
+    "colors": [],
+    "sizes": [
+      "160mm",
+      "180mm",
+      "203mm"
+    ]
+  },
+  {
+    "id": "q83h31i9e95m",
+    "slug": "gulong-trail-29-wheelset",
+    "name": "Gulong Trail 29 Wheelset",
+    "brand": "Gulong",
+    "categoryId": "dzqlu68650t6",
+    "price": 9500,
+    "compareAtPrice": null,
+    "sku": "GL-T29",
+    "shortDescription": "Tubeless-ready 29 inch wheelset with sealed bearing hubs.",
+    "description": "A big upgrade over stock wheels: lighter, stiffer and tubeless-ready. Hand-built and tensioned in our shop.",
+    "specs": {
+      "Size": "29 inch",
+      "Rim width": "30mm internal",
+      "Hubs": "Sealed bearing, 6-bolt",
+      "Axles": "Boost 110/148 thru-axle",
+      "Freehub": "HG or Micro Spline",
+      "Weight": "1,850 g"
+    },
+    "images": [
+      "/uploads/wheels-rims/sample-gulong-trail-29-wheelset-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "lpfe6wimtkg7",
+        "color": "",
+        "size": "HG freehub",
+        "sku": "GL-T29-HG",
+        "stock": 5
+      },
+      {
+        "id": "7qjxwe86s8dm",
+        "color": "",
+        "size": "Micro Spline",
+        "sku": "GL-T29-MS",
+        "stock": 3
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "medium",
+    "createdAt": "2026-12-02T12:35:56.932Z",
+    "stock": 8,
+    "colors": [],
+    "sizes": [
+      "HG freehub",
+      "Micro Spline"
+    ]
+  },
+  {
+    "id": "cf5ooegndk5r",
+    "slug": "gulong-aero-carbon-700c-wheelset",
+    "name": "Gulong Aero Carbon 700c Wheelset",
+    "brand": "Gulong",
+    "categoryId": "dzqlu68650t6",
+    "price": 38500,
+    "compareAtPrice": 42000,
+    "sku": "GL-AC45",
+    "shortDescription": "45mm deep carbon wheels for speed on the flats.",
+    "description": "Aero rims, straight-pull spokes and disc brake hubs. Tubeless-ready and tested to 110 kg rider weight.",
+    "specs": {
+      "Size": "700c",
+      "Depth": "45mm",
+      "Brake": "Center Lock disc",
+      "Axles": "12mm thru-axle",
+      "Weight": "1,480 g"
+    },
+    "images": [
+      "/uploads/wheels-rims/sample-gulong-aero-carbon-700c-wheelset-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "5utu56nh2qcx",
+        "color": "Black",
+        "size": "",
+        "sku": "GL-AC45-BK",
+        "stock": 3
+      }
+    ],
+    "featured": true,
+    "active": true,
+    "shippingClass": "medium",
+    "createdAt": "2026-12-02T13:35:56.932Z",
+    "stock": 3,
+    "colors": [
+      "Black"
+    ],
+    "sizes": []
+  },
+  {
+    "id": "8l0udv6dbtnf",
+    "slug": "gulong-double-wall-rim-27-5",
+    "name": "Gulong Double Wall Rim 27.5",
+    "brand": "Gulong",
+    "categoryId": "dzqlu68650t6",
+    "price": 1450,
+    "compareAtPrice": null,
+    "sku": "GL-R275",
+    "shortDescription": "Double-wall aluminum rim for building or repairing trail wheels.",
+    "description": "Strong, eyeletted and tubeless-ready. Ask our mechanics to build it into a wheel for you.",
+    "specs": {
+      "Size": "27.5 inch",
+      "Internal width": "25mm",
+      "Holes": "32",
+      "Material": "6061 aluminum"
+    },
+    "images": [
+      "/uploads/wheels-rims/sample-gulong-double-wall-rim-27-5-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "xnj7jgq1rrqi",
+        "color": "Black",
+        "size": "32H",
+        "sku": "GL-R275-32",
+        "stock": 10
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "medium",
+    "createdAt": "2026-12-02T14:35:56.932Z",
+    "stock": 10,
+    "colors": [
+      "Black"
+    ],
+    "sizes": [
+      "32H"
+    ]
+  },
+  {
+    "id": "xfvxsns2wbcj",
+    "slug": "gulong-classic-rim-26",
+    "name": "Gulong Classic Rim 26",
+    "brand": "Gulong",
+    "categoryId": "dzqlu68650t6",
+    "price": 850,
+    "compareAtPrice": null,
+    "sku": "GL-R26",
+    "shortDescription": "Durable 26 inch rim for older mountain bikes and city bikes.",
+    "description": "Machined braking surface for V-brakes. A budget-friendly fix for bent rims.",
+    "specs": {
+      "Size": "26 inch",
+      "Holes": "36",
+      "Brake": "Rim brake",
+      "Material": "Aluminum"
+    },
+    "images": [
+      "/uploads/wheels-rims/sample-gulong-classic-rim-26-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "6ixgipsqz55y",
+        "color": "Silver",
+        "size": "36H",
+        "sku": "GL-R26-36",
+        "stock": 12
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "medium",
+    "createdAt": "2026-12-02T15:35:56.932Z",
+    "stock": 12,
+    "colors": [
+      "Silver"
+    ],
+    "sizes": [
+      "36H"
+    ]
+  },
+  {
+    "id": "lswajha4h2ca",
+    "slug": "kapit-trail-tire-29",
+    "name": "Kapit Trail Tire 29\"",
+    "brand": "Kapit",
+    "categoryId": "ehtzng0p3h05",
+    "price": 1650,
+    "compareAtPrice": null,
+    "sku": "KP-TT29",
+    "shortDescription": "Aggressive trail tread that grips on loose Rizal dirt and roots.",
+    "description": "Tubeless-ready folding bead and a dual compound: soft on the shoulders for cornering, harder in the middle for rolling speed.",
+    "specs": {
+      "Size": "29 x 2.35",
+      "Bead": "Folding, tubeless-ready",
+      "Compound": "Dual",
+      "TPI": "60"
+    },
+    "images": [
+      "/uploads/tires-tubes/sample-kapit-trail-tire-29-1.jpg",
+      "/uploads/tires-tubes/sample-kapit-trail-tire-29-2.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "v1j2p7y6e5zs",
+        "color": "",
+        "size": "29 x 2.25",
+        "sku": "KP-TT29-225",
+        "stock": 14
+      },
+      {
+        "id": "hpuxyw2iuasb",
+        "color": "",
+        "size": "29 x 2.35",
+        "sku": "KP-TT29-235",
+        "stock": 18
+      },
+      {
+        "id": "wt26wyd40478",
+        "color": "",
+        "size": "27.5 x 2.35",
+        "sku": "KP-TT275-235",
+        "stock": 10
+      }
+    ],
+    "featured": true,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-02T16:35:56.932Z",
+    "stock": 42,
+    "colors": [],
+    "sizes": [
+      "29 x 2.25",
+      "29 x 2.35",
+      "27.5 x 2.35"
+    ]
+  },
+  {
+    "id": "adyveox4elmm",
+    "slug": "kapit-road-tire-700c",
+    "name": "Kapit Road Tire 700c",
+    "brand": "Kapit",
+    "categoryId": "ehtzng0p3h05",
+    "price": 1350,
+    "compareAtPrice": null,
+    "sku": "KP-RD",
+    "shortDescription": "Fast, puncture-resistant road tire for training and racing.",
+    "description": "A supple casing with a protection belt under the tread. Rolls fast and lasts long on Philippine roads.",
+    "specs": {
+      "Bead": "Folding",
+      "TPI": "120",
+      "Protection": "Puncture belt"
+    },
+    "images": [
+      "/uploads/tires-tubes/sample-kapit-road-tire-700c-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "awzw82ui6rr4",
+        "color": "",
+        "size": "700 x 25",
+        "sku": "KP-RD-25",
+        "stock": 20
+      },
+      {
+        "id": "ga523ofzvqzy",
+        "color": "",
+        "size": "700 x 28",
+        "sku": "KP-RD-28",
+        "stock": 16
+      },
+      {
+        "id": "0ls8i1n5jbys",
+        "color": "",
+        "size": "700 x 32",
+        "sku": "KP-RD-32",
+        "stock": 10
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-02T17:35:56.932Z",
+    "stock": 46,
+    "colors": [],
+    "sizes": [
+      "700 x 25",
+      "700 x 28",
+      "700 x 32"
+    ]
+  },
+  {
+    "id": "wuwqurk79mg4",
+    "slug": "kapit-gravel-tire-700c",
+    "name": "Kapit Gravel Tire 700c",
+    "brand": "Kapit",
+    "categoryId": "ehtzng0p3h05",
+    "price": 1550,
+    "compareAtPrice": null,
+    "sku": "KP-GR",
+    "shortDescription": "Fast center, grippy edges. One tire for pavement and dirt roads.",
+    "description": "Tubeless-ready gravel tire with a smooth center line for paved sections and side knobs for loose corners.",
+    "specs": {
+      "Bead": "Folding, tubeless-ready",
+      "TPI": "60",
+      "Tread": "File center, knobbed shoulders"
+    },
+    "images": [
+      "/uploads/tires-tubes/sample-kapit-gravel-tire-700c-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "n3o71ri55wyb",
+        "color": "Black",
+        "size": "700 x 40",
+        "sku": "KP-GR-40",
+        "stock": 12
+      },
+      {
+        "id": "svylw2kelz9l",
+        "color": "Black",
+        "size": "700 x 45",
+        "sku": "KP-GR-45",
+        "stock": 10
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-02T18:35:56.932Z",
+    "stock": 22,
+    "colors": [
+      "Black"
+    ],
+    "sizes": [
+      "700 x 40",
+      "700 x 45"
+    ]
+  },
+  {
+    "id": "y0fyq9iudlja",
+    "slug": "kapit-inner-tube",
+    "name": "Kapit Inner Tube",
+    "brand": "Kapit",
+    "categoryId": "ehtzng0p3h05",
+    "price": 220,
+    "compareAtPrice": null,
+    "sku": "KP-TB",
+    "shortDescription": "Butyl inner tube. Always carry a spare.",
+    "description": "Choose your wheel size and valve type. Presta for most road and newer bikes, Schrader (car valve) for city and kids bikes.",
+    "specs": {
+      "Material": "Butyl rubber"
+    },
+    "images": [
+      "/uploads/tires-tubes/sample-kapit-inner-tube-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "ow5qu3bwtile",
+        "color": "",
+        "size": "700c Presta",
+        "sku": "KP-TB-700P",
+        "stock": 60
+      },
+      {
+        "id": "bpzk91j0yx3y",
+        "color": "",
+        "size": "29\" Presta",
+        "sku": "KP-TB-29P",
+        "stock": 40
+      },
+      {
+        "id": "zk2mk0ssf8oj",
+        "color": "",
+        "size": "27.5\" Schrader",
+        "sku": "KP-TB-275S",
+        "stock": 35
+      },
+      {
+        "id": "larx1u1arx5n",
+        "color": "",
+        "size": "20\" Schrader",
+        "sku": "KP-TB-20S",
+        "stock": 30
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-02T19:35:56.932Z",
+    "stock": 165,
+    "colors": [],
+    "sizes": [
+      "700c Presta",
+      "29\" Presta",
+      "27.5\" Schrader",
+      "20\" Schrader"
+    ]
+  },
+  {
+    "id": "ixui8x88zhl1",
+    "slug": "kadena-12-speed-chain",
+    "name": "Kadena 12-Speed Chain",
+    "brand": "Kadena",
+    "categoryId": "ns24s6j75f60",
+    "price": 1250,
+    "compareAtPrice": null,
+    "sku": "KD-CH12",
+    "shortDescription": "Durable 126-link chain with a quick link.",
+    "description": "Hollow pins and nickel plating for long life. Fits most 12-speed MTB and road drivetrains.",
+    "specs": {
+      "Links": "126",
+      "Includes": "Quick link",
+      "Compatibility": "12-speed"
+    },
+    "images": [
+      "/uploads/drivetrain/sample-kadena-12-speed-chain-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "myzw0lxd404q",
+        "color": "",
+        "size": "12-speed",
+        "sku": "KD-CH12",
+        "stock": 30
+      },
+      {
+        "id": "dovygsrs05eo",
+        "color": "",
+        "size": "11-speed",
+        "sku": "KD-CH11",
+        "stock": 25
+      },
+      {
+        "id": "ifoq3iwwiror",
+        "color": "",
+        "size": "9-speed",
+        "sku": "KD-CH9",
+        "stock": 25
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-02T20:35:56.932Z",
+    "stock": 80,
+    "colors": [],
+    "sizes": [
+      "12-speed",
+      "11-speed",
+      "9-speed"
+    ]
+  },
+  {
+    "id": "0vum7hbeuxa0",
+    "slug": "kadena-11-50t-cassette",
+    "name": "Kadena 11-50T Cassette",
+    "brand": "Kadena",
+    "categoryId": "ns24s6j75f60",
+    "price": 3950,
+    "compareAtPrice": null,
+    "sku": "KD-CS1150",
+    "shortDescription": "Wide-range 12-speed cassette for steep climbs.",
+    "description": "A 50 tooth climbing gear makes long Antipolo and Tanay climbs easier. Fits HG freehub bodies.",
+    "specs": {
+      "Range": "11-50T",
+      "Speeds": "12",
+      "Freehub": "HG",
+      "Weight": "540 g"
+    },
+    "images": [
+      "/uploads/drivetrain/sample-kadena-11-50t-cassette-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "4na6gda8f2ld",
+        "color": "Silver",
+        "size": "11-50T",
+        "sku": "KD-CS1150",
+        "stock": 8
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-02T21:35:56.932Z",
+    "stock": 8,
+    "colors": [
+      "Silver"
+    ],
+    "sizes": [
+      "11-50T"
+    ]
+  },
+  {
+    "id": "beep54nhnv51",
+    "slug": "kadena-12-speed-rear-derailleur",
+    "name": "Kadena 12-Speed Rear Derailleur",
+    "brand": "Kadena",
+    "categoryId": "ns24s6j75f60",
+    "price": 3450,
+    "compareAtPrice": null,
+    "sku": "KD-RD12",
+    "shortDescription": "Clutch rear derailleur that keeps the chain quiet on rough trails.",
+    "description": "Long cage for up to 51T cassettes and a clutch to stop chain slap. Crisp, precise shifting.",
+    "specs": {
+      "Speeds": "12",
+      "Max cog": "51T",
+      "Clutch": "Yes",
+      "Weight": "320 g"
+    },
+    "images": [
+      "/uploads/drivetrain/sample-kadena-12-speed-rear-derailleur-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "0jnl0fvxda9v",
+        "color": "Black",
+        "size": "",
+        "sku": "KD-RD12",
+        "stock": 9
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-02T22:35:56.932Z",
+    "stock": 9,
+    "colors": [
+      "Black"
+    ],
+    "sizes": []
+  },
+  {
+    "id": "6he22r22d4qu",
+    "slug": "kadena-trail-crankset",
+    "name": "Kadena Trail Crankset",
+    "brand": "Kadena",
+    "categoryId": "ns24s6j75f60",
+    "price": 4650,
+    "compareAtPrice": null,
+    "sku": "KD-CR",
+    "shortDescription": "1x crankset with a narrow-wide chainring for drop-free riding.",
+    "description": "Hollow forged arms and a 32T narrow-wide chainring. Bottom bracket sold separately.",
+    "specs": {
+      "Chainring": "32T narrow-wide",
+      "Spindle": "24mm",
+      "Material": "Forged aluminum"
+    },
+    "images": [
+      "/uploads/drivetrain/sample-kadena-trail-crankset-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "ip6566n86hi1",
+        "color": "",
+        "size": "170mm",
+        "sku": "KD-CR-170",
+        "stock": 6
+      },
+      {
+        "id": "anbafqkpq7kg",
+        "color": "",
+        "size": "175mm",
+        "sku": "KD-CR-175",
+        "stock": 5
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-02T23:35:56.932Z",
+    "stock": 11,
+    "colors": [],
+    "sizes": [
+      "170mm",
+      "175mm"
+    ]
+  },
+  {
+    "id": "tszmc5y56qtr",
+    "slug": "padyak-flat-pedals",
+    "name": "Padyak Flat Pedals",
+    "brand": "Padyak",
+    "categoryId": "ns24s6j75f60",
+    "price": 1290,
+    "compareAtPrice": null,
+    "sku": "PD-FP",
+    "shortDescription": "Wide platform pedals with replaceable pins for solid grip.",
+    "description": "Sealed bearings and a thin, concave body. Great for trail riding and everyday shoes.",
+    "specs": {
+      "Body": "Aluminum, concave",
+      "Pins": "10 per side, replaceable",
+      "Bearings": "Sealed",
+      "Weight": "360 g per pair"
+    },
+    "images": [
+      "/uploads/drivetrain/sample-padyak-flat-pedals-1.jpg",
+      "/uploads/drivetrain/sample-padyak-flat-pedals-2.jpg"
+    ],
+    "colorImages": {
+      "Red": "/uploads/drivetrain/sample-padyak-flat-pedals-1.jpg",
+      "Silver": "/uploads/drivetrain/sample-padyak-flat-pedals-2.jpg"
+    },
+    "variants": [
+      {
+        "id": "0g7ataylnp0s",
+        "color": "Red",
+        "size": "",
+        "sku": "PD-FP-RD",
+        "stock": 15
+      },
+      {
+        "id": "g3vhtk298nlq",
+        "color": "Silver",
+        "size": "",
+        "sku": "PD-FP-SL",
+        "stock": 12
+      }
+    ],
+    "featured": true,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-03T00:35:56.932Z",
+    "stock": 27,
+    "colors": [
+      "Red",
+      "Silver"
+    ],
+    "sizes": []
+  },
+  {
+    "id": "ig9i3ajspvr3",
+    "slug": "manibela-riser-bar-780",
+    "name": "Manibela Riser Bar 780mm",
+    "brand": "Manibela",
+    "categoryId": "5xbgur3u7seu",
+    "price": 1350,
+    "compareAtPrice": null,
+    "sku": "MN-RB780",
+    "shortDescription": "Wide riser handlebar for control on descents. Cut to your preferred width.",
+    "description": "A 20mm rise and 780mm width give a confident, upright riding position.",
+    "specs": {
+      "Width": "780mm",
+      "Rise": "20mm",
+      "Clamp": "31.8mm",
+      "Material": "7050 aluminum"
+    },
+    "images": [
+      "/uploads/cockpit-saddles/sample-manibela-riser-bar-780-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "qok8ds764bi4",
+        "color": "Black",
+        "size": "",
+        "sku": "MN-RB780",
+        "stock": 14
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-03T01:35:56.932Z",
+    "stock": 14,
+    "colors": [
+      "Black"
+    ],
+    "sizes": []
+  },
+  {
+    "id": "fa4192nvwmpp",
+    "slug": "manibela-trail-stem",
+    "name": "Manibela Trail Stem",
+    "brand": "Manibela",
+    "categoryId": "5xbgur3u7seu",
+    "price": 990,
+    "compareAtPrice": null,
+    "sku": "MN-ST40",
+    "shortDescription": "Short, stiff stem for quick steering on the trail.",
+    "description": "CNC machined with a 4-bolt faceplate. Pick a shorter stem for quicker steering or a longer one for stability.",
+    "specs": {
+      "Clamp": "31.8mm",
+      "Steerer": "1 1/8 inch",
+      "Rise": "0 degrees"
+    },
+    "images": [
+      "/uploads/cockpit-saddles/sample-manibela-trail-stem-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "ih3oprphe3tc",
+        "color": "",
+        "size": "40mm",
+        "sku": "MN-ST40",
+        "stock": 10
+      },
+      {
+        "id": "rzh6o5mttbo4",
+        "color": "",
+        "size": "50mm",
+        "sku": "MN-ST50",
+        "stock": 12
+      },
+      {
+        "id": "tsaw0jf5zswq",
+        "color": "",
+        "size": "70mm",
+        "sku": "MN-ST70",
+        "stock": 8
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-03T02:35:56.932Z",
+    "stock": 30,
+    "colors": [],
+    "sizes": [
+      "40mm",
+      "50mm",
+      "70mm"
+    ]
+  },
+  {
+    "id": "o4l289moe85n",
+    "slug": "upuan-comfort-saddle",
+    "name": "Upuan Comfort Saddle",
+    "brand": "Upuan",
+    "categoryId": "5xbgur3u7seu",
+    "price": 1450,
+    "compareAtPrice": null,
+    "sku": "UP-CS",
+    "shortDescription": "Padded saddle with a center channel for long rides.",
+    "description": "Medium width, memory foam padding and a pressure relief channel. A favorite upgrade for riders who feel sore after an hour.",
+    "specs": {
+      "Width": "145mm",
+      "Rails": "Cr-Mo",
+      "Padding": "Memory foam"
+    },
+    "images": [
+      "/uploads/cockpit-saddles/sample-upuan-comfort-saddle-1.jpg",
+      "/uploads/cockpit-saddles/sample-upuan-comfort-saddle-2.jpg"
+    ],
+    "colorImages": {
+      "Black": "/uploads/cockpit-saddles/sample-upuan-comfort-saddle-1.jpg",
+      "White and Red": "/uploads/cockpit-saddles/sample-upuan-comfort-saddle-2.jpg"
+    },
+    "variants": [
+      {
+        "id": "y8vtj8d704bi",
+        "color": "Black",
+        "size": "",
+        "sku": "UP-CS-BK",
+        "stock": 16
+      },
+      {
+        "id": "115b27xhetxt",
+        "color": "White and Red",
+        "size": "",
+        "sku": "UP-CS-WR",
+        "stock": 8
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-03T03:35:56.932Z",
+    "stock": 24,
+    "colors": [
+      "Black",
+      "White and Red"
+    ],
+    "sizes": []
+  },
+  {
+    "id": "lpan7xzttkvn",
+    "slug": "manibela-lock-on-grips",
+    "name": "Manibela Lock-On Grips",
+    "brand": "Manibela",
+    "categoryId": "5xbgur3u7seu",
+    "price": 590,
+    "compareAtPrice": null,
+    "sku": "MN-GR",
+    "shortDescription": "Lock-on grips that never twist, even in the rain.",
+    "description": "Soft rubber with a waffle pattern and an aluminum lock ring on the inside.",
+    "specs": {
+      "Length": "135mm",
+      "Diameter": "31mm",
+      "Clamp": "Single lock-on"
+    },
+    "images": [
+      "/uploads/cockpit-saddles/sample-manibela-lock-on-grips-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "ibd4jccreiqg",
+        "color": "Black",
+        "size": "",
+        "sku": "MN-GR-BK",
+        "stock": 25
+      },
+      {
+        "id": "crpbjbartpw0",
+        "color": "Blue",
+        "size": "",
+        "sku": "MN-GR-BL",
+        "stock": 15
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-03T04:35:56.932Z",
+    "stock": 40,
+    "colors": [
+      "Black",
+      "Blue"
+    ],
+    "sizes": []
+  },
+  {
+    "id": "3o2frlvwtq8k",
+    "slug": "upuan-dropper-post",
+    "name": "Upuan Dropper Post",
+    "brand": "Upuan",
+    "categoryId": "5xbgur3u7seu",
+    "price": 6900,
+    "compareAtPrice": 7500,
+    "sku": "UP-DP",
+    "shortDescription": "Lower your saddle on the fly for steep descents.",
+    "description": "Internal routing, an ergonomic remote lever and infinite travel adjustment. Measure your frame before choosing travel.",
+    "specs": {
+      "Routing": "Internal",
+      "Remote": "Included",
+      "Diameter": "30.9mm / 31.6mm"
+    },
+    "images": [
+      "/uploads/cockpit-saddles/sample-upuan-dropper-post-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "5tu27am3q3us",
+        "color": "",
+        "size": "30.9mm, 125mm travel",
+        "sku": "UP-DP-309-125",
+        "stock": 4
+      },
+      {
+        "id": "ksylgcvdyc6a",
+        "color": "",
+        "size": "31.6mm, 150mm travel",
+        "sku": "UP-DP-316-150",
+        "stock": 4
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-03T05:35:56.932Z",
+    "stock": 8,
+    "colors": [],
+    "sizes": [
+      "30.9mm, 125mm travel",
+      "31.6mm, 150mm travel"
+    ]
+  },
+  {
+    "id": "lvvyp8xhtdvt",
+    "slug": "hangin-floor-pump",
+    "name": "Hangin Floor Pump",
+    "brand": "Hangin",
+    "categoryId": "cljuru2g8hve",
+    "price": 1490,
+    "compareAtPrice": null,
+    "sku": "HG-FP",
+    "shortDescription": "Steel floor pump with a gauge, up to 160 psi.",
+    "description": "A big gauge at eye level and a dual head for Presta and Schrader valves. Every home with a bike needs one.",
+    "specs": {
+      "Max pressure": "160 psi",
+      "Head": "Presta and Schrader",
+      "Gauge": "Analog, top mounted"
+    },
+    "images": [
+      "/uploads/accessories/sample-hangin-floor-pump-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "972nsf2ox7zr",
+        "color": "Orange",
+        "size": "",
+        "sku": "HG-FP-OR",
+        "stock": 12
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "medium",
+    "createdAt": "2026-12-03T06:35:56.932Z",
+    "stock": 12,
+    "colors": [
+      "Orange"
+    ],
+    "sizes": []
+  },
+  {
+    "id": "meixp7i8fwdm",
+    "slug": "baon-saddle-bag",
+    "name": "Baon Saddle Bag",
+    "brand": "Baon",
+    "categoryId": "cljuru2g8hve",
+    "price": 690,
+    "compareAtPrice": null,
+    "sku": "BN-SB",
+    "shortDescription": "Small water-resistant bag for a tube, tools and your phone.",
+    "description": "Velcro straps fit any saddle. Reflective details for night rides.",
+    "specs": {
+      "Capacity": "0.8 L",
+      "Material": "Water-resistant nylon",
+      "Mount": "Velcro straps"
+    },
+    "images": [
+      "/uploads/accessories/sample-baon-saddle-bag-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "4dhvioq0gzbv",
+        "color": "Black",
+        "size": "",
+        "sku": "BN-SB-BK",
+        "stock": 20
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-03T07:35:56.932Z",
+    "stock": 20,
+    "colors": [
+      "Black"
+    ],
+    "sizes": []
+  },
+  {
+    "id": "yz77iwqtflpf",
+    "slug": "ayos-16-in-1-multi-tool",
+    "name": "Ayos 16-in-1 Multi-Tool",
+    "brand": "Ayos",
+    "categoryId": "cljuru2g8hve",
+    "price": 850,
+    "compareAtPrice": null,
+    "sku": "AY-MT16",
+    "shortDescription": "Hex keys, Torx, screwdrivers and a chain breaker in your pocket.",
+    "description": "Everything you need for trailside fixes in one compact, forged tool.",
+    "specs": {
+      "Functions": "16",
+      "Includes": "Hex 2 to 8mm, T25, chain breaker, spoke wrenches",
+      "Weight": "180 g"
+    },
+    "images": [
+      "/uploads/accessories/sample-ayos-16-in-1-multi-tool-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "qc6y1o4ucdu0",
+        "color": "Silver",
+        "size": "",
+        "sku": "AY-MT16",
+        "stock": 30
+      }
+    ],
+    "featured": true,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-03T08:35:56.932Z",
+    "stock": 30,
+    "colors": [
+      "Silver"
+    ],
+    "sizes": []
+  },
+  {
+    "id": "ioxoj30rrmva",
+    "slug": "kamay-trail-gloves",
+    "name": "Kamay Trail Gloves",
+    "brand": "Kamay",
+    "categoryId": "cljuru2g8hve",
+    "price": 790,
+    "compareAtPrice": null,
+    "sku": "KM-TG",
+    "shortDescription": "Full-finger gloves with touchscreen tips and a light palm.",
+    "description": "Breathable back, a thin padded palm for feel and silicone grip on the fingers.",
+    "specs": {
+      "Fingers": "Full finger",
+      "Touchscreen": "Yes",
+      "Palm": "Light padding"
+    },
+    "images": [
+      "/uploads/accessories/sample-kamay-trail-gloves-1.jpg",
+      "/uploads/accessories/sample-kamay-trail-gloves-2.jpg"
+    ],
+    "colorImages": {
+      "Black": "/uploads/accessories/sample-kamay-trail-gloves-1.jpg",
+      "White": "/uploads/accessories/sample-kamay-trail-gloves-2.jpg"
+    },
+    "variants": [
+      {
+        "id": "8tfodojnk652",
+        "color": "Black",
+        "size": "S",
+        "sku": "KM-TG-BK-S",
+        "stock": 8
+      },
+      {
+        "id": "c428ed40waj9",
+        "color": "Black",
+        "size": "M",
+        "sku": "KM-TG-BK-M",
+        "stock": 12
+      },
+      {
+        "id": "mm3kn1s5kc08",
+        "color": "Black",
+        "size": "L",
+        "sku": "KM-TG-BK-L",
+        "stock": 10
+      },
+      {
+        "id": "r0i3sys3xdul",
+        "color": "White",
+        "size": "M",
+        "sku": "KM-TG-WH-M",
+        "stock": 6
+      },
+      {
+        "id": "7p0799ukeex0",
+        "color": "White",
+        "size": "L",
+        "sku": "KM-TG-WH-L",
+        "stock": 5
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-03T09:35:56.932Z",
+    "stock": 41,
+    "colors": [
+      "Black",
+      "White"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": "02b2hn3yqghd",
+    "slug": "kring-bike-bell",
+    "name": "Kring Bike Bell",
+    "brand": "Kring",
+    "categoryId": "cljuru2g8hve",
+    "price": 250,
+    "compareAtPrice": null,
+    "sku": "KR-BL",
+    "shortDescription": "Loud, clear bell that fits any handlebar.",
+    "description": "Be heard by pedestrians and jeepneys alike. Tool-free mount.",
+    "specs": {
+      "Mount": "Fits 22 to 31.8mm bars",
+      "Material": "Aluminum and brass"
+    },
+    "images": [
+      "/uploads/accessories/sample-kring-bike-bell-1.jpg",
+      "/uploads/accessories/sample-kring-bike-bell-2.jpg"
+    ],
+    "colorImages": {
+      "Yellow": "/uploads/accessories/sample-kring-bike-bell-1.jpg",
+      "Brass": "/uploads/accessories/sample-kring-bike-bell-2.jpg"
+    },
+    "variants": [
+      {
+        "id": "3jqpt8bvjj68",
+        "color": "Yellow",
+        "size": "",
+        "sku": "KR-BL-YL",
+        "stock": 40
+      },
+      {
+        "id": "arvd113fme80",
+        "color": "Brass",
+        "size": "",
+        "sku": "KR-BL-BR",
+        "stock": 20
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-03T10:35:56.932Z",
+    "stock": 60,
+    "colors": [
+      "Yellow",
+      "Brass"
+    ],
+    "sizes": []
+  },
+  {
+    "id": "l1ghrrhykgxl",
+    "slug": "tayo-kickstand",
+    "name": "Tayo Kickstand",
+    "brand": "Tayo",
+    "categoryId": "cljuru2g8hve",
+    "price": 450,
+    "compareAtPrice": null,
+    "sku": "TY-KS",
+    "shortDescription": "Adjustable alloy kickstand for city and trekking bikes.",
+    "description": "Mounts to the chainstay and adjusts to fit 24 to 29 inch wheels.",
+    "specs": {
+      "Fits": "24 to 29 inch",
+      "Material": "Aluminum",
+      "Mount": "Chainstay"
+    },
+    "images": [
+      "/uploads/accessories/sample-tayo-kickstand-1.jpg"
+    ],
+    "colorImages": {},
+    "variants": [
+      {
+        "id": "hhjsdttfmx57",
+        "color": "Silver",
+        "size": "",
+        "sku": "TY-KS-SL",
+        "stock": 25
+      }
+    ],
+    "featured": false,
+    "active": true,
+    "shippingClass": "small",
+    "createdAt": "2026-12-03T11:35:56.932Z",
+    "stock": 25,
+    "colors": [
+      "Silver"
+    ],
+    "sizes": []
   }
 ]

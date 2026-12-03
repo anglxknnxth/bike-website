@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/cartContext';
 import { useSettings } from '../context/settingsContext';
@@ -37,12 +37,15 @@ export default function ProductCard({ product }) {
   const colors = product.colors || [];
   const needsColor = (product.variants || []).length > 1 || colors.length > 1;
   const [first, second] = product.images || [];
+  const [hoverColor, setHoverColor] = useState('');
+  const colorImage = hoverColor ? product.colorImages?.[hoverColor] : '';
 
   return (
     <div className="group flex flex-col">
       <Link to={`/product/${product.slug}`} className="relative block overflow-hidden rounded-md bg-ink-100">
         <Img src={first} alt={product.name} className={`aspect-square w-full object-cover transition duration-700 ${second ? 'group-hover:opacity-0' : 'group-hover:scale-105'}`} />
         {second && <Img src={second} alt="" className="absolute inset-0 aspect-square w-full object-cover opacity-0 transition duration-700 group-hover:opacity-100" />}
+        {colorImage && <Img src={colorImage} alt={`${product.name} in ${hoverColor}`} className="absolute inset-0 aspect-square w-full object-cover" />}
         <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
           {productBadges(product).map((b) => (
             <span key={b.label} className={`badge shadow-sm ${b.cls}`}>{b.label}</span>
@@ -53,7 +56,18 @@ export default function ProductCard({ product }) {
         {colors.length > 0 && (
           <div className="mb-2 flex gap-1.5">
             {colors.slice(0, 5).map((c) => (
-              <span key={c} title={c} className="h-3.5 w-3.5 rounded-full border border-ink-300" style={{ background: swatchFor(c) }} />
+              <Link
+                key={c}
+                to={`/product/${product.slug}?color=${encodeURIComponent(c)}`}
+                title={c}
+                aria-label={`${product.name} in ${c}`}
+                onMouseEnter={() => setHoverColor(c)}
+                onMouseLeave={() => setHoverColor('')}
+                onFocus={() => setHoverColor(c)}
+                onBlur={() => setHoverColor('')}
+                className={`h-4 w-4 rounded-full border ${hoverColor === c ? 'border-ink-950 ring-2 ring-ink-950 ring-offset-1' : 'border-ink-300'}`}
+                style={{ background: swatchFor(c) }}
+              />
             ))}
           </div>
         )}

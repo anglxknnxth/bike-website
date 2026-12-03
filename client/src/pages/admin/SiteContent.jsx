@@ -7,6 +7,9 @@ import SitePreview from '../../components/admin/sitePreview';
 
 // Which storefront page best shows each tab.
 const PREVIEW_FOR_TAB = { general: '/', home: '/', about: '/about', contact: '/contact', shipping: '/shop', seo: '/' };
+// Fields that only appear on one page switch the preview to it; header/footer fields show everywhere.
+const pageForField = (f) =>
+  !f ? null : /^about\./.test(f) ? '/about' : /^contact\.(mapEmbed|email|phone|address|hours)/.test(f) ? null : /^(home\.(slides|rows|services)|features|banners)/.test(f) ? '/' : null;
 const PREVIEW_PATHS = [['/', 'Home'], ['/shop', 'Shop'], ['/about', 'About'], ['/contact', 'Contact'], ['/reviews', 'Reviews'], ['/page/faq', 'FAQ page']];
 import ImageUploader from '../../components/admin/imageUploader';
 import { Field, Spinner } from '../../components/ui';
@@ -49,7 +52,7 @@ function Section({ title, description, children }) {
 }
 
 /** Editable list of objects (features, banners). */
-function ListEditor({ items = [], onChange, fields, newItem, label, max = 8 }) {
+function ListEditor({ items = [], onChange, fields, newItem, label, max = 8, path = '' }) {
   const update = (i, k, v) => onChange(items.map((it, j) => (j === i ? { ...it, [k]: v } : it)));
   const move = (i, d) => {
     const next = [...items];
@@ -61,7 +64,7 @@ function ListEditor({ items = [], onChange, fields, newItem, label, max = 8 }) {
   return (
     <div className="space-y-4">
       {items.map((item, i) => (
-        <div key={i} className="rounded-2xl border border-ink-100 bg-ink-50/50 p-4">
+        <div key={i} className="rounded-2xl border border-ink-100 bg-ink-50/50 p-4" data-field={`${path}.${i}`}>
           <div className="mb-3 flex items-center justify-between">
             <span className="text-sm font-semibold">{label} {i + 1}</span>
             <div className="flex gap-1">
@@ -73,22 +76,22 @@ function ListEditor({ items = [], onChange, fields, newItem, label, max = 8 }) {
           <div className="grid gap-3 sm:grid-cols-2">
             {fields.map((f) =>
               f.type === 'image' ? (
-                <div key={f.key} className="sm:col-span-2">
+                <div key={f.key} className="sm:col-span-2" data-field={`${path}.${i}.${f.key}`}>
                   <span className="label">{f.label}</span>
                   <ImageUploader multiple={false} folder={SITE} value={item[f.key] || ''} onChange={(v) => update(i, f.key, v)} />
                 </div>
               ) : (
                 <Field key={f.key} label={f.label} hint={f.hint} className={f.wide ? 'sm:col-span-2' : ''}>
                   {f.type === 'select' ? (
-                    <select className="input" value={item[f.key] || ''} onChange={(e) => update(i, f.key, e.target.value)}>
+                    <select className="input" data-field={`${path}.${i}.${f.key}`} value={item[f.key] || ''} onChange={(e) => update(i, f.key, e.target.value)}>
                       {f.options.map(([value, text]) => (
                         <option key={value} value={value}>{text}</option>
                       ))}
                     </select>
                   ) : f.type === 'textarea' ? (
-                    <textarea className="input min-h-20" value={item[f.key] || ''} onChange={(e) => update(i, f.key, e.target.value)} />
+                    <textarea className="input min-h-20" data-field={`${path}.${i}.${f.key}`} value={item[f.key] || ''} onChange={(e) => update(i, f.key, e.target.value)} />
                   ) : (
-                    <input className="input" value={item[f.key] || ''} onChange={(e) => update(i, f.key, e.target.value)} />
+                    <input className="input" data-field={`${path}.${i}.${f.key}`} value={item[f.key] || ''} onChange={(e) => update(i, f.key, e.target.value)} />
                   )}
                 </Field>
               ),
@@ -111,6 +114,13 @@ export default function SiteContent() {
   const [tab, setTab] = useState('general');
   const [showPreview, setShowPreview] = useState(() => localStorage.getItem('admin_show_preview') !== '0');
   const [previewPath, setPreviewPath] = useState('/');
+  const [focusField, setFocusField] = useState(null);
+  const onFocusField = (e) => {
+    const field = e.target.closest?.('[data-field]')?.dataset.field || null;
+    setFocusField(field);
+    const page = pageForField(field);
+    if (page && page !== previewPath) setPreviewPath(page);
+  };
   useEffect(() => {
     setPreviewPath(PREVIEW_FOR_TAB[tab] || '/');
   }, [tab]);
@@ -137,10 +147,14 @@ export default function SiteContent() {
     setS((prev) => setPath(prev, path, value));
     setDirty(true);
   };
-  const text = (path, props = {}) => <input className="input" value={getPath(s, path) ?? ''} onChange={(e) => set(path, e.target.value)} {...props} />;
-  const area = (path, rows = 4) => <textarea className="input" rows={rows} value={getPath(s, path) ?? ''} onChange={(e) => set(path, e.target.value)} />;
-  const number = (path) => <input className="input" type="number" min="0" value={getPath(s, path) ?? ''} onChange={(e) => set(path, e.target.value === '' ? '' : Number(e.target.value))} />;
-  const image = (path) => <ImageUploader multiple={false} folder={SITE} value={getPath(s, path) || ''} onChange={(v) => set(path, v)} />;
+  const text = (path, props = {}) => <input className="input" data-field={path} value={getPath(s, path) ?? ''} onChange={(e) => set(path, e.target.value)} {...props} />;
+  const area = (path, rows = 4) => <textarea className="input" data-field={path} rows={rows} value={getPath(s, path) ?? ''} onChange={(e) => set(path, e.target.value)} />;
+  const number = (path) => <input className="input" data-field={path} type="number" min="0" value={getPath(s, path) ?? ''} onChange={(e) => set(path, e.target.value === '' ? '' : Number(e.target.value))} />;
+  const image = (path) => (
+    <div data-field={path}>
+      <ImageUploader multiple={false} folder={SITE} value={getPath(s, path) || ''} onChange={(v) => set(path, v)} />
+    </div>
+  );
 
   const save = async () => {
     setSaving(true);
@@ -187,7 +201,7 @@ export default function SiteContent() {
       </div>
 
       <div className={showPreview ? 'grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]' : ''}>
-      <div className="space-y-6">
+      <div className="space-y-6" onFocusCapture={onFocusField} onClickCapture={onFocusField}>
         {tab === 'general' && (
           <>
             <Section title="Store identity">
@@ -198,6 +212,7 @@ export default function SiteContent() {
               <Field label="Announcement bar" hint="Black bar at the top of every page. One message per line; they rotate. Leave empty to hide.">
                 <textarea
                   className="input"
+                  data-field="announcements"
                   rows={3}
                   value={(s.announcements || []).join('\n')}
                   onChange={(e) => set('announcements', e.target.value.split('\n'))}
@@ -228,6 +243,7 @@ export default function SiteContent() {
                 label="Slide"
                 max={6}
                 items={s.home?.slides || []}
+                path="home.slides"
                 onChange={(v) => set('home.slides', v)}
                 newItem={{ eyebrow: '', title: '', subtitle: '', ctaText: 'Shop now', ctaLink: '/shop', image: '' }}
                 fields={[
@@ -245,6 +261,7 @@ export default function SiteContent() {
                 label="Row"
                 max={6}
                 items={s.home?.rows || []}
+                path="home.rows"
                 onChange={(v) => set('home.rows', v)}
                 newItem={{ title: '', subtitle: '', source: 'featured', ctaText: 'Explore range' }}
                 fields={[
@@ -260,6 +277,7 @@ export default function SiteContent() {
                 label="Point"
                 max={6}
                 items={s.features || []}
+                path="features"
                 onChange={(v) => set('features', v)}
                 newItem={{ title: '', text: '' }}
                 fields={[
@@ -273,6 +291,7 @@ export default function SiteContent() {
                 label="Banner"
                 max={4}
                 items={s.banners || []}
+                path="banners"
                 onChange={(v) => set('banners', v)}
                 newItem={{ title: '', text: '', ctaText: 'Shop now', link: '/shop', image: '' }}
                 fields={[
@@ -348,6 +367,7 @@ export default function SiteContent() {
               label="Courier"
               max={20}
               items={s.couriers || []}
+              path="couriers"
               onChange={(v) => set('couriers', v)}
               newItem={{ name: '', trackingUrl: '' }}
               fields={[
@@ -369,7 +389,7 @@ export default function SiteContent() {
       </div>
       {showPreview && (
         <div className="xl:sticky xl:top-20">
-          <SitePreview kind="settings" draft={s} path={previewPath} paths={PREVIEW_PATHS} onPathChange={setPreviewPath} height={760} />
+          <SitePreview kind="settings" draft={s} path={previewPath} paths={PREVIEW_PATHS} onPathChange={setPreviewPath} height={760} highlight={focusField} />
         </div>
       )}
       </div>

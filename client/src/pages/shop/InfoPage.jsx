@@ -44,9 +44,9 @@ export default function InfoPage() {
         </ul>
       </aside>
       <article className="max-w-3xl">
-        <h1 className="heading text-5xl sm:text-6xl">{page.title}</h1>
+        <h1 className="heading text-5xl sm:text-6xl" data-edit="page.title">{page.title}</h1>
         <p className="mt-3 text-sm text-ink-500">Last updated {formatDate(page.updatedAt, false)}</p>
-        <RichText text={page.body} className="mt-8 text-ink-700" />
+        <div data-edit="page.body"><RichText text={page.body} className="mt-8 text-ink-700" /></div>
       </article>
     </div>
   );

@@ -6,7 +6,8 @@
     "dev": "node --watch-path=./routes --watch-path=./lib --watch-path=../.env --watch index.js",
     "start": "node index.js",
     "seed": "node seed.js",
-    "photos": "node photos.js"
+    "photos": "node photos.js",
+    "catalog": "node catalogExtra.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

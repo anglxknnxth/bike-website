@@ -12,14 +12,14 @@ export default function About() {
       <div className="grid items-center gap-12 lg:grid-cols-2">
         <div>
           <p className="text-sm font-semibold uppercase tracking-widest text-brand-600">{settings.storeName}</p>
-          <h1 className="heading mt-2 text-5xl sm:text-6xl">{about.title || 'About us'}</h1>
-          <Paragraphs text={about.body} className="mt-6 text-lg leading-relaxed text-ink-600" />
+          <h1 className="heading mt-2 text-5xl sm:text-6xl" data-edit="about.title">{about.title || 'About us'}</h1>
+          <div data-edit="about.body"><Paragraphs text={about.body} className="mt-6 text-lg leading-relaxed text-ink-600" /></div>
           <div className="mt-8 flex gap-3">
             <Link to="/shop" className="btn-primary">Shop bikes</Link>
             <Link to="/contact" className="btn-outline">Visit the shop</Link>
           </div>
         </div>
-        {about.image && <img src={about.image} alt="" className="aspect-[4/3] w-full rounded-3xl object-cover" />}
+        {about.image && <img src={about.image} alt="" data-edit="about.image" className="aspect-[4/3] w-full rounded-3xl object-cover" />}
       </div>
     </div>
   );

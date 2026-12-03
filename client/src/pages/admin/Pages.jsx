@@ -11,6 +11,7 @@ const EMPTY = { title: '', slug: '', body: '', showInFooter: true, published: tr
 function PageForm({ initial, onClose, onSaved }) {
   const [f, setF] = useState({ ...EMPTY, ...initial });
   const [tab, setTab] = useState('write');
+  const [focus, setFocus] = useState(null);
   const [busy, setBusy] = useState(false);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
   const submit = async (e) => {
@@ -31,7 +32,7 @@ function PageForm({ initial, onClose, onSaved }) {
   return (
     <form onSubmit={submit} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-[1fr_220px_100px]">
-        <Field label="Title"><input className="input" required value={f.title} onChange={set('title')} /></Field>
+        <Field label="Title"><input className="input" required value={f.title} onChange={set('title')} onFocus={() => setFocus('page.title')} onBlur={() => setFocus(null)} /></Field>
         <Field label="URL" hint={`/page/${f.slug || 'auto-from-title'}`}><input className="input" value={f.slug} onChange={set('slug')} placeholder="auto" /></Field>
         <Field label="Order"><input className="input" type="number" value={f.order} onChange={set('order')} /></Field>
       </div>
@@ -47,7 +48,7 @@ function PageForm({ initial, onClose, onSaved }) {
         {tab === 'write' ? (
           <textarea className="input min-h-[360px] font-mono text-sm" value={f.body} onChange={set('body')} />
         ) : (
-          <SitePreview kind="page" path={`/page/${initial?.id && initial.slug ? initial.slug : '__preview'}`} draft={{ ...f, updatedAt: new Date().toISOString() }} height={520} />
+          <SitePreview kind="page" path={`/page/${initial?.id && initial.slug ? initial.slug : '__preview'}`} draft={{ ...f, updatedAt: new Date().toISOString() }} height={520} highlight={focus} />
         )}
         <p className="mt-1 text-xs text-ink-500">Leave an empty line between paragraphs. Start a line with "## " for a heading and "- " for a bullet point.</p>
       </div>

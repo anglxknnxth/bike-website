@@ -225,6 +225,20 @@ router.get('/admin/:id', requireAdmin, async (req, res) => {
   res.json(withCategory(p, categories));
 });
 
+/**
+ * Photos can move to another folder when the category changes, so color photos are
+ * matched by position in the photo list and only kept for colors that still exist.
+ */
+function remapColorImages(fields, originalImages) {
+  const colors = new Set((fields.variants || []).map((v) => v.color).filter(Boolean));
+  const out = {};
+  for (const [color, url] of Object.entries(fields.colorImages || {})) {
+    const i = originalImages.indexOf(url);
+    if (colors.has(color) && i >= 0) out[color] = fields.images[i];
+  }
+  return out;
+}
+
 /** Normalizes the admin form body into product fields. */
 function parseBody(body, categories) {
   const name = str(body.name, 120);
@@ -259,6 +273,8 @@ function parseBody(body, categories) {
     specs,
     images,
     variants: parseVariants(body.variants, sku),
+    // { "Forest Green": "/uploads/...jpg" }: the photo shown when a customer picks that color.
+    colorImages: body.colorImages && typeof body.colorImages === 'object' ? Object.fromEntries(Object.entries(body.colorImages).filter(([c, u]) => typeof u === 'string' && images.includes(u) && str(c, 30))) : {},
     variantsReview: false,
     featured: bool(body.featured),
     active: body.active === undefined ? true : bool(body.active),
@@ -285,7 +301,9 @@ router.post('/', requireAdmin, allow(...MANAGERS), async (req, res) => {
   const categories = await read('categories');
   const { category, fields } = parseBody(req.body, categories);
   // Keep every image inside the category subfolder (copied if another product still uses it).
+  const original = fields.images;
   fields.images = await Promise.all(fields.images.map((u) => placeImage(u, category.slug)));
+  fields.colorImages = remapColorImages(fields, original);
   const product = await transact('products', (products) => {
     const p = {
       id: newId(),
@@ -304,7 +322,9 @@ router.post('/', requireAdmin, allow(...MANAGERS), async (req, res) => {
 router.put('/:id', requireAdmin, allow(...MANAGERS), async (req, res) => {
   const categories = await read('categories');
   const { category, fields } = parseBody(req.body, categories);
+  const original = fields.images;
   fields.images = await Promise.all(fields.images.map((u) => placeImage(u, category.slug, { ignoreProductId: req.params.id })));
+  fields.colorImages = remapColorImages(fields, original);
   let removedImages = [];
   let beforeVariants = [];
   let priceNote = '';

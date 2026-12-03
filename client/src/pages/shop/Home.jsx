@@ -7,14 +7,14 @@ import { ProductCarousel } from '../../components/productCard';
 import { Img, Spinner } from '../../components/ui';
 import { Stars } from '../../components/stars';
 
-export function SmartLink({ to, className, children }) {
+export function SmartLink({ to, className, children, edit }) {
   if (!to) return null;
   return /^https?:\/\//.test(to) ? (
-    <a href={to} className={className} target="_blank" rel="noreferrer">
+    <a href={to} className={className} target="_blank" rel="noreferrer" data-edit={edit}>
       {children}
     </a>
   ) : (
-    <Link to={to} className={className}>
+    <Link to={to} className={className} data-edit={edit}>
       {children}
     </Link>
   );
@@ -36,6 +36,19 @@ function HeroSlider({ slides }) {
   const count = slides.length;
   const go = useCallback((n) => setIndex((n + count) % count), [count]);
 
+  // Admin preview: focusing a slide's field shows that slide and pauses the slideshow.
+  useEffect(() => {
+    const onFocus = (e) => {
+      const m = /^home\.slides\.(\d+)/.exec(e.detail || '');
+      if (m && Number(m[1]) < count) {
+        setIndex(Number(m[1]));
+        setPaused(true);
+      }
+    };
+    window.addEventListener('preview:focus', onFocus);
+    return () => window.removeEventListener('preview:focus', onFocus);
+  }, [count]);
+
   useEffect(() => {
     if (paused || count < 2) return undefined;
     const t = setTimeout(() => go(index + 1), 6000);
@@ -46,15 +59,15 @@ function HeroSlider({ slides }) {
   return (
     <section className="relative h-[78vh] min-h-[520px] max-h-[820px] overflow-hidden bg-ink-950 text-white" aria-roledescription="carousel">
       {slides.map((s, i) => (
-        <div key={i} className={`absolute inset-0 transition-opacity duration-1000 ${i === index ? 'opacity-100' : 'pointer-events-none opacity-0'}`} aria-hidden={i !== index}>
-          {s.image && <img src={s.image} alt="" className={`h-full w-full object-cover transition-transform duration-[7000ms] ease-out ${i === index ? 'scale-105' : 'scale-100'}`} />}
+        <div key={i} data-edit={`home.slides.${i}`} className={`absolute inset-0 transition-opacity duration-1000 ${i === index ? 'opacity-100' : 'pointer-events-none opacity-0'}`} aria-hidden={i !== index}>
+          {s.image && <img src={s.image} alt="" data-edit={`home.slides.${i}.image`} className={`h-full w-full object-cover transition-transform duration-[7000ms] ease-out ${i === index ? 'scale-105' : 'scale-100'}`} />}
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10" />
           <div className="container-x absolute inset-x-0 bottom-0 pb-20 sm:pb-24">
-            {s.eyebrow && <p className="eyebrow text-brand-400">{s.eyebrow}</p>}
-            <h2 className="heading mt-3 max-w-4xl text-5xl sm:text-7xl lg:text-8xl">{s.title}</h2>
-            {s.subtitle && <p className="mt-5 max-w-xl text-base text-white/85 sm:text-lg">{s.subtitle}</p>}
+            {s.eyebrow && <p className="eyebrow text-brand-400" data-edit={`home.slides.${i}.eyebrow`}>{s.eyebrow}</p>}
+            <h2 className="heading mt-3 max-w-4xl text-5xl sm:text-7xl lg:text-8xl" data-edit={`home.slides.${i}.title`}>{s.title}</h2>
+            {s.subtitle && <p className="mt-5 max-w-xl text-base text-white/85 sm:text-lg" data-edit={`home.slides.${i}.subtitle`}>{s.subtitle}</p>}
             {s.ctaLink && (
-              <SmartLink to={s.ctaLink} className="btn-light mt-8">
+              <SmartLink to={s.ctaLink} className="btn-light mt-8" edit={`home.slides.${i}.ctaText`}>
                 {s.ctaText || 'Shop now'}
               </SmartLink>
             )}
@@ -83,15 +96,15 @@ function HeroSlider({ slides }) {
   );
 }
 
-function SectionHead({ eyebrow, title, link, linkText }) {
+function SectionHead({ eyebrow, title, link, linkText, edit }) {
   return (
     <div className="mb-8 flex items-end justify-between gap-4">
       <div>
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h2 className="heading mt-2 text-4xl sm:text-5xl">{title}</h2>
+        {eyebrow && <p className="eyebrow" data-edit={edit && `${edit}.subtitle`}>{eyebrow}</p>}
+        <h2 className="heading mt-2 text-4xl sm:text-5xl" data-edit={edit && `${edit}.title`}>{title}</h2>
       </div>
       {link && (
-        <Link to={link} className="shrink-0 text-xs font-bold uppercase tracking-[0.15em] underline underline-offset-[6px] hover:text-brand-600">
+        <Link to={link} data-edit={edit && `${edit}.ctaText`} className="shrink-0 text-xs font-bold uppercase tracking-[0.15em] underline underline-offset-[6px] hover:text-brand-600">
           {linkText || 'View all'}
         </Link>
       )}
@@ -107,13 +120,13 @@ function rowQuery(source) {
   return { api: { category: source }, link: `/shop?category=${source}` };
 }
 
-function ProductRow({ row }) {
+function ProductRow({ row, edit }) {
   const { api, link } = rowQuery(row.source || 'featured');
   const { data, loading } = useFetch(`/api/products${qs({ ...api, limit: 12 })}`);
   if (!loading && !data?.length) return null;
   return (
-    <section className="container-x py-14">
-      <SectionHead eyebrow={row.subtitle} title={row.title} link={link} linkText={row.ctaText || 'Explore range'} />
+    <section className="container-x py-14" data-edit={edit}>
+      <SectionHead eyebrow={row.subtitle} title={row.title} link={link} linkText={row.ctaText || 'Explore range'} edit={edit} />
       {loading ? <Spinner /> : <ProductCarousel products={data} />}
     </section>
   );
@@ -137,13 +150,13 @@ export default function Home() {
         <section className="border-b border-ink-200">
           <div className="container-x grid grid-cols-2 divide-ink-200 lg:grid-cols-4 lg:divide-x">
             {settings.features.map((f, i) => (
-              <div key={i} className="flex items-center gap-4 px-2 py-6 lg:justify-center lg:px-6">
+              <div key={i} data-edit={`features.${i}`} className="flex items-center gap-4 px-2 py-6 lg:justify-center lg:px-6">
                 <svg className="h-8 w-8 shrink-0 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d={USP_ICONS[i % USP_ICONS.length]} />
                 </svg>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.12em]">{f.title}</p>
-                  <p className="mt-0.5 hidden text-xs text-ink-500 sm:block">{f.text}</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.12em]" data-edit={`features.${i}.title`}>{f.title}</p>
+                  <p className="mt-0.5 hidden text-xs text-ink-500 sm:block" data-edit={`features.${i}.text`}>{f.text}</p>
                 </div>
               </div>
             ))}
@@ -174,18 +187,18 @@ export default function Home() {
       )}
 
       {/* First product row, then banners, then the remaining rows (Wolfi's-style rhythm) */}
-      {rows.slice(0, 1).map((r, i) => <ProductRow key={`r${i}`} row={r} />)}
+      {rows.slice(0, 1).map((r, i) => <ProductRow key={`r${i}`} row={r} edit={`home.rows.${i}`} />)}
 
       {(settings.banners || []).map((b, i) => (
-        <section key={i} className="relative my-6 overflow-hidden bg-ink-950 text-white">
+        <section key={i} data-edit={`banners.${i}`} className="relative my-6 overflow-hidden bg-ink-950 text-white">
           {b.image && <img src={b.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-75" />}
           <div className={`absolute inset-0 ${i % 2 ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-black/80 via-black/40 to-transparent`} />
           <div className={`container-x relative flex min-h-[420px] items-center py-16 sm:min-h-[480px] ${i % 2 ? 'justify-end text-right' : ''}`}>
             <div className="max-w-lg">
-              <h2 className="heading text-5xl sm:text-6xl">{b.title}</h2>
-              {b.text && <p className="mt-4 text-white/85 sm:text-lg">{b.text}</p>}
+              <h2 className="heading text-5xl sm:text-6xl" data-edit={`banners.${i}.title`}>{b.title}</h2>
+              {b.text && <p className="mt-4 text-white/85 sm:text-lg" data-edit={`banners.${i}.text`}>{b.text}</p>}
               {b.link && (
-                <SmartLink to={b.link} className="btn-light mt-7">
+                <SmartLink to={b.link} className="btn-light mt-7" edit={`banners.${i}.ctaText`}>
                   {b.ctaText || 'Shop now'}
                 </SmartLink>
               )}
@@ -194,7 +207,7 @@ export default function Home() {
         </section>
       ))}
 
-      {rows.slice(1).map((r, i) => <ProductRow key={`r${i + 1}`} row={r} />)}
+      {rows.slice(1).map((r, i) => <ProductRow key={`r${i + 1}`} row={r} edit={`home.rows.${i + 1}`} />)}
 
       <FeaturedReviews />
 
@@ -202,13 +215,13 @@ export default function Home() {
       {services?.title && (
         <section className="container-x py-14">
           <div className="grid overflow-hidden rounded-md bg-ink-950 text-white lg:grid-cols-2">
-            <Img src={services.image} alt="" className="aspect-[4/3] h-full w-full object-cover lg:aspect-auto" />
+            <Img src={services.image} alt="" data-edit="home.services.image" className="aspect-[4/3] h-full w-full object-cover lg:aspect-auto" />
             <div className="flex flex-col justify-center p-8 sm:p-14">
-              {services.eyebrow && <p className="eyebrow text-brand-400">{services.eyebrow}</p>}
-              <h2 className="heading mt-3 text-4xl sm:text-6xl">{services.title}</h2>
-              {services.text && <p className="mt-5 max-w-md text-white/75">{services.text}</p>}
+              {services.eyebrow && <p className="eyebrow text-brand-400" data-edit="home.services.eyebrow">{services.eyebrow}</p>}
+              <h2 className="heading mt-3 text-4xl sm:text-6xl" data-edit="home.services.title">{services.title}</h2>
+              {services.text && <p className="mt-5 max-w-md text-white/75" data-edit="home.services.text">{services.text}</p>}
               {services.ctaLink && (
-                <SmartLink to={services.ctaLink} className="btn-accent mt-8 w-fit">
+                <SmartLink to={services.ctaLink} className="btn-accent mt-8 w-fit" edit="home.services.ctaText">
                   {services.ctaText || 'Learn more'}
                 </SmartLink>
               )}

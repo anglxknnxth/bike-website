@@ -7,6 +7,7 @@ import { UPLOADS_DIR } from './lib/paths.js';
 import { replace } from './lib/jsonDb.js';
 import { ensureAdmin } from './lib/auth.js';
 import { applyPhotos } from './photos.js';
+import { addExtraCatalog } from './catalogExtra.js';
 import { newId } from './lib/util.js';
 
 // ---------------------------------------------------------------------------
@@ -325,6 +326,8 @@ async function main() {
   await ensureAdmin();
   // Swap the generated art for the real sample photos in client/src/assets/images.
   await applyPhotos();
+  // Parts, extra accessories and bikes with photos.
+  await addExtraCatalog();
 
   console.log(`Seeded ${outCategories.length} categories, ${outProducts.length} products. Images in server/uploads/<category>/`);
 }

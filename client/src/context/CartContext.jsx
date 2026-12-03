@@ -63,7 +63,7 @@ export function CartProvider({ children }) {
             slug: product.slug,
             name: product.name,
             price: product.price,
-            image: product.images?.[0] || '',
+            image: (v?.color && product.colorImages?.[v.color]) || product.images?.[0] || '',
             color: v?.color || '',
             size: v?.size || '',
             qty: allowed,

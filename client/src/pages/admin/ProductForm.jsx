@@ -5,7 +5,7 @@ import { api, formatDate } from '../../api';
 import { useFetch } from '../../hooks';
 import { PageHeader } from '../../components/admin/adminLayout';
 import ImageUploader from '../../components/admin/imageUploader';
-import { ErrorBox, Field, Spinner } from '../../components/ui';
+import { ErrorBox, Field, Spinner, Img } from '../../components/ui';
 
 const BIKE_SPEC_KEYS = ['Frame', 'Fork', 'Wheel Size', 'Drivetrain', 'Brakes', 'Weight', 'Sizes'];
 
@@ -24,6 +24,7 @@ const EMPTY = {
   description: '',
   specs: [],
   images: [],
+  colorImages: {},
   shippingClass: 'bulky',
   featured: false,
   active: true,
@@ -38,6 +39,7 @@ const toForm = (p) => ({
   saleEndsAt: toLocal(p.saleEndsAt),
   specs: Object.entries(p.specs || {}).map(([key, value]) => ({ key, value })),
   variants: p.variants?.length ? p.variants.map((v) => ({ ...v })) : EMPTY.variants,
+  colorImages: { ...(p.colorImages || {}) },
 });
 const vLabel = (v) => [v.color, v.size].filter(Boolean).join(' / ') || 'Default';
 
@@ -103,6 +105,56 @@ function VariantEditor({ variants, onChange, baseSku }) {
         <span>Total stock: <b>{total}</b></span>
       </div>
     </div>
+  );
+}
+
+/** Pick which uploaded photo shows for each color. */
+function ColorPhotos({ colors, images, value, onChange }) {
+  if (!colors.length) return null;
+  return (
+    <section className="card p-6">
+      <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="font-bold">Photo for each color</h2>
+        <span className="text-xs text-ink-500">Shown when a customer picks the color</span>
+      </div>
+      {!images.length ? (
+        <p className="text-sm text-ink-500">Upload photos above first, then choose one for each color.</p>
+      ) : (
+        <div className="mt-4 space-y-4">
+          {colors.map((c) => (
+            <div key={c}>
+              <p className="mb-2 text-sm font-semibold">
+                {c}
+                {!value[c] && <span className="ml-2 font-normal text-ink-500">(uses the main photo)</span>}
+              </p>
+              <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={`Photo for ${c}`}>
+                {images.map((url) => {
+                  const on = value[c] === url;
+                  return (
+                    <button
+                      key={url}
+                      type="button"
+                      role="radio"
+                      aria-checked={on}
+                      onClick={() => {
+                        const next = { ...value };
+                        if (on) delete next[c];
+                        else next[c] = url;
+                        onChange(next);
+                      }}
+                      className={`relative overflow-hidden rounded border-2 ${on ? 'border-[#007bff]' : 'border-transparent opacity-70 hover:opacity-100'}`}
+                    >
+                      <Img src={url} alt="" className="h-16 w-20 object-cover" />
+                      {on && <span className="absolute right-1 top-1 rounded-full bg-[#007bff] px-1.5 text-xs text-white">✓</span>}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -245,6 +297,8 @@ export default function ProductForm() {
             <ImageUploader folder={category?.slug} value={form.images} onChange={(v) => set('images', v)} disabledText="Choose a category first. Photos are saved in that category's folder." />
             <p className="mt-2 text-xs text-ink-400">The first photo is the main image. Hover a photo to reorder or remove it.</p>
           </section>
+
+          <ColorPhotos colors={[...new Set(form.variants.map((v) => v.color.trim()).filter(Boolean))]} images={form.images} value={form.colorImages || {}} onChange={(v) => set('colorImages', v)} />
 
           <section className="card p-6">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">

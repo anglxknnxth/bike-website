@@ -52,5 +52,59 @@
     "order": 6,
     "image": "/uploads/accessories/sample-category-accessories.jpg",
     "createdAt": "2026-11-30T16:53:17.714Z"
+  },
+  {
+    "id": "op9jzqlpjgtx",
+    "slug": "city-bikes",
+    "name": "City Bikes",
+    "description": "Comfortable, upright bikes for errands, school and the daily commute.",
+    "image": "/uploads/city-bikes/sample-lakbay-city-7-1.jpg",
+    "order": 7,
+    "createdAt": "2026-12-03T12:35:56.929Z"
+  },
+  {
+    "id": "pawtutkulogp",
+    "slug": "brakes",
+    "name": "Brakes",
+    "description": "Disc and rim brakes, pads and rotors to stop with confidence.",
+    "image": "/uploads/brakes/sample-preno-hydraulic-disc-set-1.jpg",
+    "order": 8,
+    "createdAt": "2026-12-03T12:35:56.930Z"
+  },
+  {
+    "id": "dzqlu68650t6",
+    "slug": "wheels-rims",
+    "name": "Wheels & Rims",
+    "description": "Complete wheelsets and rims for trail, road and everyday riding.",
+    "image": "/uploads/wheels-rims/sample-gulong-trail-29-wheelset-1.jpg",
+    "order": 9,
+    "createdAt": "2026-12-03T12:35:56.930Z"
+  },
+  {
+    "id": "ehtzng0p3h05",
+    "slug": "tires-tubes",
+    "name": "Tires & Tubes",
+    "description": "Grip for every surface, plus tubes to keep you rolling.",
+    "image": "/uploads/tires-tubes/sample-kapit-trail-tire-29-1.jpg",
+    "order": 10,
+    "createdAt": "2026-12-03T12:35:56.930Z"
+  },
+  {
+    "id": "ns24s6j75f60",
+    "slug": "drivetrain",
+    "name": "Drivetrain",
+    "description": "Chains, cassettes, derailleurs, cranks and pedals.",
+    "image": "/uploads/drivetrain/sample-kadena-12-speed-chain-1.jpg",
+    "order": 11,
+    "createdAt": "2026-12-03T12:35:56.930Z"
+  },
+  {
+    "id": "5xbgur3u7seu",
+    "slug": "cockpit-saddles",
+    "name": "Cockpit & Saddles",
+    "description": "Handlebars, stems, grips, saddles and seatposts for a better fit.",
+    "image": "/uploads/cockpit-saddles/sample-manibela-riser-bar-780-1.jpg",
+    "order": 12,
+    "createdAt": "2026-12-03T12:35:56.930Z"
   }
 ]

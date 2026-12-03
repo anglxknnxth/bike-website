@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useCart } from '../../context/cartContext';
 import { useSettings } from '../../context/settingsContext';
 import { useDocumentTitle, useFetch, useMeta } from '../../hooks';
@@ -24,6 +24,7 @@ function Accordion({ title, children, defaultOpen = false }) {
 
 export default function ProductDetail() {
   const { slug } = useParams();
+  const [params] = useSearchParams();
   const navigate = useNavigate();
   const { data: product, loading, error } = useFetch(`/api/products/${slug}`);
   const { add, qtyInCart } = useCart();
@@ -61,12 +62,16 @@ export default function ProductDetail() {
   );
 
   useEffect(() => {
-    setActive(0);
     setQty(1);
-    // Start on the first variant that is in stock.
-    const first = product?.variants?.find((v) => v.stock > 0) || product?.variants?.[0];
+    // Start on the color from the link (?color=) or the first variant that is in stock.
+    const wanted = params.get('color');
+    const vs = product?.variants || [];
+    const first = (wanted && (vs.find((v) => v.color === wanted && v.stock > 0) || vs.find((v) => v.color === wanted))) || vs.find((v) => v.stock > 0) || vs[0];
     setColor(first?.color || '');
     setSize(first?.size || '');
+    const img = first?.color && product?.colorImages?.[first.color];
+    setActive(Math.max(0, img ? (product.images || []).indexOf(img) : 0));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [product]);
 
   if (loading) return <Spinner />;
@@ -79,6 +84,7 @@ export default function ProductDetail() {
   }
 
   const variants = product.variants || [];
+  const images = product.images?.length ? product.images : [''];
   const colors = [...new Set(variants.map((v) => v.color).filter(Boolean))];
   const sizes = [...new Set(variants.map((v) => v.size).filter(Boolean))];
   const variant = variants.find((v) => (v.color || '') === color && (v.size || '') === size) || (variants.length === 1 ? variants[0] : null);
@@ -86,6 +92,9 @@ export default function ProductDetail() {
   const available = variant ? Math.max(0, variant.stock - qtyInCart(`${product.id}|${variant.id}`)) : 0;
   const pickColor = (c) => {
     setColor(c);
+    // Show the photo of the chosen color.
+    const img = product.colorImages?.[c];
+    if (img && images.includes(img)) setActive(images.indexOf(img));
     // Keep the size if that combination exists, otherwise jump to an available size for this color.
     if (!variants.some((v) => v.color === c && (v.size || '') === size)) {
       const next = variants.find((v) => v.color === c && v.stock > 0) || variants.find((v) => v.color === c);
@@ -97,7 +106,6 @@ export default function ProductDetail() {
     return !v ? 'missing' : v.stock > 0 ? 'ok' : 'out';
   };
   const onSale = product.compareAtPrice > product.price;
-  const images = product.images?.length ? product.images : [''];
   const specs = Object.entries(product.specs || {});
   const ship = settings.shippingRates || {};
   const free = ship.freeShipping || {};

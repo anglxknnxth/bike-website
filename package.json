@@ -9,7 +9,8 @@
     "seed": "npm --prefix server run seed",
     "build": "npm --prefix client run build",
     "start": "npm --prefix server start",
-    "photos": "npm --prefix server run photos"
+    "photos": "npm --prefix server run photos",
+    "catalog": "npm --prefix server run catalog"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

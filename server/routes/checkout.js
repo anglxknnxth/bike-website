@@ -80,7 +80,7 @@ router.post('/', requireCustomer, async (req, res) => {
   }
   const items = [...lines.values()].map(({ p: raw, v, qty }) => {
     const p = effectiveProduct(raw);
-    return { productId: p.id, variantId: v.id, sku: v.sku || p.sku || '', name: p.name, slug: p.slug, color: v.color, size: v.size, price: p.price, qty, image: p.images?.[0] || '', lineTotal: p.price * qty };
+    return { productId: p.id, variantId: v.id, sku: v.sku || p.sku || '', name: p.name, slug: p.slug, color: v.color, size: v.size, price: p.price, qty, image: p.colorImages?.[v.color] || p.images?.[0] || '', lineTotal: p.price * qty };
   });
   const subtotal = items.reduce((s, i) => s + i.lineTotal, 0);
   const { coupon, discount, freeShipping } = await applyCoupon(req.body.couponCode, { subtotal, customerId: account.id });

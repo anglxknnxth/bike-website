@@ -14,7 +14,7 @@ const DEVICES = [
  * draft:  the unsaved content to show
  * paths:  optional [[path, label]] for the page picker
  */
-export default function SitePreview({ path, kind, draft, paths, onPathChange, height = 720 }) {
+export default function SitePreview({ path, kind, draft, paths, onPathChange, height = 720, highlight = null }) {
   const frame = useRef(null);
   const box = useRef(null);
   const [device, setDevice] = useState(() => localStorage.getItem('admin_preview_device') || 'desktop');
@@ -35,7 +35,16 @@ export default function SitePreview({ path, kind, draft, paths, onPathChange, he
   }, []);
 
   // Send the draft whenever it changes, and again when the storefront (re)loads and asks for it.
-  const send = () => frame.current?.contentWindow?.postMessage({ type: `preview:${kind}`, data: draft }, window.location.origin);
+  const post = (msg) => frame.current?.contentWindow?.postMessage(msg, window.location.origin);
+  const send = () => {
+    post({ type: `preview:${kind}`, data: draft });
+    post({ type: 'preview:highlight', path: highlight });
+  };
+  // Outline the part of the page that belongs to the field being edited.
+  useEffect(() => {
+    post({ type: 'preview:highlight', path: highlight });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [highlight]);
   useEffect(() => {
     const t = setTimeout(send, 120);
     return () => clearTimeout(t);

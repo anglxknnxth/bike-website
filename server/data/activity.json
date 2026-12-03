@@ -598,5 +598,65 @@
     },
     "details": "",
     "ip": "::1"
+  },
+  {
+    "id": "zvk8e0yo86ie",
+    "at": "2026-12-03T12:15:57.218Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "auth.login",
+    "target": {
+      "type": "user",
+      "id": "tzmj0mcer5at",
+      "label": "admin"
+    },
+    "details": "",
+    "ip": "::1"
+  },
+  {
+    "id": "itqt78zh07yw",
+    "at": "2026-12-03T12:16:45.060Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "auth.login",
+    "target": {
+      "type": "user",
+      "id": "tzmj0mcer5at",
+      "label": "admin"
+    },
+    "details": "",
+    "ip": "::1"
+  },
+  {
+    "id": "9kje3n32754v",
+    "at": "2026-12-03T12:16:56.675Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "auth.login",
+    "target": {
+      "type": "user",
+      "id": "tzmj0mcer5at",
+      "label": "admin"
+    },
+    "details": "",
+    "ip": "::1"
+  },
+  {
+    "id": "iukwbhkgiamk",
+    "at": "2026-12-03T12:17:08.454Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "auth.login",
+    "target": {
+      "type": "user",
+      "id": "tzmj0mcer5at",
+      "label": "admin"
+    },
+    "details": "",
+    "ip": "::1"
   }
 ]
