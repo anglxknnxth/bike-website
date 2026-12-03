@@ -1,7 +1,8 @@
 // Newsletter sign-ups from the storefront footer and homepage.
 import { Router } from 'express';
 import { read, transact } from '../lib/jsonDb.js';
-import { requireAdmin } from '../lib/auth.js';
+import { allow, MANAGERS, requireAdmin } from '../lib/auth.js';
+import { logActivity } from '../lib/activity.js';
 import { httpError, isEmail, newId, str } from '../lib/util.js';
 
 const router = Router();
@@ -17,11 +18,12 @@ router.post('/', async (req, res) => {
   res.json({ ok: true, alreadySubscribed: !added });
 });
 
-router.get('/', requireAdmin, async (req, res) => {
+router.get('/', requireAdmin, allow(...MANAGERS), async (req, res) => {
   res.json((await read('subscribers')).sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
 });
 
-router.delete('/:id', requireAdmin, async (req, res) => {
+router.delete('/:id', requireAdmin, allow(...MANAGERS), async (req, res) => {
+  await logActivity(req, 'subscriber.delete', { type: 'subscriber', id: req.params.id });
   await transact('subscribers', (list) => {
     const i = list.findIndex((s) => s.id === req.params.id);
     if (i >= 0) list.splice(i, 1);

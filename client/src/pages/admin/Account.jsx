@@ -6,7 +6,7 @@ import { PageHeader } from '../../components/admin/AdminLayout';
 import { Field } from '../../components/ui';
 
 export default function Account() {
-  const { user } = useAuth();
+  const { user, refresh } = useAuth();
   const [form, setForm] = useState({ current: '', next: '', confirm: '' });
   const [busy, setBusy] = useState(false);
 
@@ -17,6 +17,7 @@ export default function Account() {
     try {
       await api.put('/api/auth/password', { current: form.current, next: form.next });
       toast.success('Password changed');
+      await refresh().catch(() => {});
       setForm({ current: '', next: '', confirm: '' });
     } catch (err) {
       toast.error(err.message);

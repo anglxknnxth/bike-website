@@ -35,6 +35,7 @@ export function AuthProvider({ children }) {
         setUser(res.user);
         return res.user;
       },
+      refresh: async () => setUser(await api.get('/api/auth/me')),
       logout: () => {
         setToken(null);
         setUser(null);

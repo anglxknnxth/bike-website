@@ -31,6 +31,14 @@ const P = {
   circle: 'M12 17a5 5 0 100-10 5 5 0 000 10z',
   arrow: 'M5 12h14M13 6l6 6-6 6',
   clock: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',
+  tag: 'M3 12V4h8l10 10-8 8L3 12zM7.5 8.5h.01',
+  chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  page: 'M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h6',
+  shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z',
+  database: 'M12 8c4.4 0 8-1.3 8-3s-3.6-3-8-3-8 1.3-8 3 3.6 3 8 3zM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
+  print: 'M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z',
+  download: 'M12 3v12M7 10l5 5 5-5M4 21h16',
+  upload: 'M12 21V9M7 14l5-5 5 5M4 3h16',
 };
 export const AdminIcon = ({ name, className = 'h-5 w-5', strokeWidth = 1.8 }) => (
   <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -38,19 +46,32 @@ export const AdminIcon = ({ name, className = 'h-5 w-5', strokeWidth = 1.8 }) =>
   </svg>
 );
 
-const NAV = [
-  { to: '/admin', label: 'Dashboard', icon: 'dashboard', end: true },
-  { header: 'Sales' },
-  { to: '/admin/orders', label: 'Orders', icon: 'orders', badge: 'fulfill' },
-  { to: '/admin/customers', label: 'Customers', icon: 'customers' },
-  { header: 'Catalog' },
-  { to: '/admin/products', label: 'Products', icon: 'products', badge: 'stock' },
-  { to: '/admin/categories', label: 'Categories', icon: 'categories' },
-  { header: 'Website' },
-  { to: '/admin/content', label: 'Site content', icon: 'content' },
-  { to: '/admin/media', label: 'Media library', icon: 'media' },
-  { to: '/admin/account', label: 'Account', icon: 'account' },
+// roles: who sees the link (the server enforces the same rules).
+const ALL = ['owner', 'manager', 'staff'];
+const MGR = ['owner', 'manager'];
+const OWN = ['owner'];
+export const NAV = [
+  { to: '/admin', label: 'Dashboard', icon: 'dashboard', end: true, roles: ALL },
+  { header: 'Sales', roles: ALL },
+  { to: '/admin/orders', label: 'Orders', icon: 'orders', badge: 'fulfill', roles: ALL },
+  { to: '/admin/customers', label: 'Customers', icon: 'customers', roles: ALL },
+  { to: '/admin/coupons', label: 'Coupons', icon: 'tag', roles: MGR },
+  { to: '/admin/reports', label: 'Reports', icon: 'chart', roles: MGR },
+  { header: 'Catalog', roles: MGR },
+  { to: '/admin/products', label: 'Products', icon: 'products', badge: 'stock', roles: MGR },
+  { to: '/admin/categories', label: 'Categories', icon: 'categories', roles: MGR },
+  { header: 'Website', roles: MGR },
+  { to: '/admin/content', label: 'Site content', icon: 'content', roles: MGR },
+  { to: '/admin/pages', label: 'Pages', icon: 'page', roles: MGR },
+  { to: '/admin/media', label: 'Media library', icon: 'media', roles: MGR },
+  { header: 'System', roles: ALL },
+  { to: '/admin/users', label: 'Staff accounts', icon: 'shield', roles: OWN },
+  { to: '/admin/activity', label: 'Activity log', icon: 'clock', roles: OWN },
+  { to: '/admin/backups', label: 'Backups', icon: 'database', roles: OWN },
+  { to: '/admin/account', label: 'My account', icon: 'account', roles: ALL },
 ];
+
+export const canSee = (user, roles = ALL) => roles.includes(user?.adminRole || 'owner');
 
 export function useAdminTheme() {
   const [dark, setDark] = useState(() => localStorage.getItem('admin_theme') === 'dark');
@@ -84,7 +105,8 @@ function Sidebar({ collapsed, mobileOpen, stats }) {
     stock: stats?.lowStock?.length || 0,
   };
   const term = filter.trim().toLowerCase();
-  const items = term ? NAV.filter((n) => n.label?.toLowerCase().includes(term)) : NAV;
+  const visible = NAV.filter((n) => canSee(user, n.roles));
+  const items = term ? visible.filter((n) => n.label?.toLowerCase().includes(term)) : visible;
 
   return (
     <aside
@@ -110,7 +132,10 @@ function Sidebar({ collapsed, mobileOpen, stats }) {
         {/* user panel */}
         <Link to="/admin/account" className="lte-divider mt-4 flex items-center gap-3 whitespace-nowrap border-b pb-4 pl-2">
           <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full bg-[#6c757d] text-sm font-semibold text-white shadow">{initialsOf(user?.name)}</span>
-          <span className={`text-[#c2c7d0] transition-opacity hover:text-white ${wide ? 'opacity-100' : 'opacity-0'}`}>{user?.name || 'Admin'}</span>
+          <span className={`leading-tight text-[#c2c7d0] transition-opacity hover:text-white ${wide ? 'opacity-100' : 'opacity-0'}`}>
+            {user?.name || 'Admin'}
+            <small className="block text-[0.75rem] capitalize text-[#adb5bd]">{user?.adminRole || 'owner'}</small>
+          </span>
         </Link>
 
         {/* sidebar search */}
@@ -268,6 +293,17 @@ function UserDropdown() {
   );
 }
 
+function DefaultPasswordBanner() {
+  const { user } = useAuth();
+  if (!user?.defaultPassword) return null;
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ffeeba] bg-[#fff3cd] px-4 py-2.5 text-[#856404]">
+      <span><b>Security warning:</b> this account still uses the default password. Anyone who knows it can open your admin.</span>
+      <Link to="/admin/account" className="btn-outline btn-sm">Change password</Link>
+    </div>
+  );
+}
+
 // ---------- layout ----------
 export default function AdminLayout() {
   const { settings } = useSettings();
@@ -350,6 +386,7 @@ export default function AdminLayout() {
           </ul>
         </nav>
 
+        <DefaultPasswordBanner />
         <main className="flex-1 px-2 pb-4 sm:px-4">
           <Outlet />
         </main>

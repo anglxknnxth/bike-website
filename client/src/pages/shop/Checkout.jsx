@@ -21,9 +21,30 @@ export default function Checkout() {
   const [remember, setRemember] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
+  const [code, setCode] = useState('');
+  const [coupon, setCoupon] = useState(null);
+  const [couponError, setCouponError] = useState('');
+  const [checking, setChecking] = useState(false);
   useDocumentTitle('Checkout', settings.storeName);
 
-  const shipping = shippingFor(subtotal);
+  // The discount is recomputed from the coupon rule so it follows cart changes; the server re-checks on payment.
+  const discount = !coupon ? 0 : coupon.type === 'percent' ? Math.round((subtotal * coupon.value) / 100) : coupon.type === 'fixed' ? Math.min(coupon.value, subtotal) : 0;
+  const shipping = coupon?.freeShipping ? 0 : shippingFor(subtotal - discount);
+  const total = subtotal - discount + shipping;
+
+  const applyCode = async () => {
+    if (!code.trim()) return;
+    setChecking(true);
+    setCouponError('');
+    try {
+      setCoupon(await api.post('/api/coupons/check', { code, subtotal }));
+    } catch (err) {
+      setCoupon(null);
+      setCouponError(err.message);
+    } finally {
+      setChecking(false);
+    }
+  };
   const set = (k) => (e) => setCustomer((c) => ({ ...c, [k]: e.target.value }));
   const setAddr = (k) => (e) => setCustomer((c) => ({ ...c, address: { ...c.address, [k]: e.target.value } }));
 
@@ -44,7 +65,8 @@ export default function Checkout() {
         customer,
         notes,
         saveDetails: remember,
-        items: items.map((i) => ({ productId: i.productId, qty: i.qty, color: i.color })),
+        couponCode: coupon?.code || '',
+        items: items.map((i) => ({ productId: i.productId, variantId: i.variantId, qty: i.qty, color: i.color })),
       });
       if (remember) await refresh().catch(() => {});
       window.location.href = res.url; // Stripe hosted checkout
@@ -118,7 +140,7 @@ export default function Checkout() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold">{i.name}</p>
-                  {i.color && <p className="text-xs text-ink-500">{i.color}</p>}
+                  {(i.color || i.size) && <p className="text-xs text-ink-500">{[i.color, i.size].filter(Boolean).join(' / ')}</p>}
                 </div>
                 <span className="text-sm font-semibold">{price(i.price * i.qty)}</span>
               </li>
@@ -129,17 +151,51 @@ export default function Checkout() {
               <span className="text-ink-500">Subtotal</span>
               <span className="font-semibold">{price(subtotal)}</span>
             </div>
+            {discount > 0 && (
+              <div className="flex justify-between text-emerald-700">
+                <span>Discount ({coupon.code})</span>
+                <span className="font-semibold">-{price(discount)}</span>
+              </div>
+            )}
             <div className="flex justify-between">
               <span className="text-ink-500">Shipping</span>
               <span className="font-semibold">{shipping === 0 ? 'Free' : price(shipping)}</span>
             </div>
             <div className="flex justify-between border-t border-ink-100 pt-3 text-lg font-extrabold">
               <span>Total</span>
-              <span>{price(subtotal + shipping)}</span>
+              <span>{price(total)}</span>
             </div>
           </div>
+          <div className="mt-5 border-t border-ink-100 pt-4">
+            {coupon ? (
+              <div className="flex items-center justify-between rounded-[3px] bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+                <span><b>{coupon.code}</b> · {coupon.description}</span>
+                <button type="button" className="text-xs font-semibold underline" onClick={() => { setCoupon(null); setCode(''); }}>Remove</button>
+              </div>
+            ) : (
+              <div className="flex gap-2">
+                <input
+                  className="input uppercase"
+                  placeholder="Discount code"
+                  aria-label="Discount code"
+                  value={code}
+                  onChange={(e) => setCode(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      applyCode();
+                    }
+                  }}
+                />
+                <button type="button" className="btn-outline shrink-0" onClick={applyCode} disabled={checking || !code.trim()}>
+                  {checking ? '...' : 'Apply'}
+                </button>
+              </div>
+            )}
+            {couponError && <p className="mt-2 text-xs text-red-600">{couponError}</p>}
+          </div>
           <button className="btn-primary mt-6 w-full py-3.5 text-base" disabled={submitting}>
-            {submitting ? 'Redirecting to payment...' : `Pay ${price(subtotal + shipping)}`}
+            {submitting ? 'Redirecting to payment...' : `Pay ${price(total)}`}
           </button>
           <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-ink-400">🔒 Secure payment powered by Stripe</p>
         </aside>

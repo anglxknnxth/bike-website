@@ -20,6 +20,7 @@ import NotFound from './pages/shop/NotFound';
 import CustomerLogin from './pages/shop/CustomerLogin';
 import Account from './pages/shop/Account';
 import AccountOrder from './pages/shop/AccountOrder';
+import InfoPage from './pages/shop/InfoPage';
 
 import Login from './pages/admin/Login';
 import Dashboard from './pages/admin/Dashboard';
@@ -32,6 +33,14 @@ import SiteContent from './pages/admin/SiteContent';
 import Media from './pages/admin/Media';
 import AdminAccount from './pages/admin/Account';
 import Customers from './pages/admin/Customers';
+import CustomerDetail from './pages/admin/CustomerDetail';
+import Coupons from './pages/admin/Coupons';
+import Reports from './pages/admin/Reports';
+import Users from './pages/admin/Users';
+import Activity from './pages/admin/Activity';
+import Backups from './pages/admin/Backups';
+import AdminPages from './pages/admin/Pages';
+import OrderPrint from './pages/admin/OrderPrint';
 
 function RequireAdmin({ children }) {
   const { user, checking } = useAuth();
@@ -77,10 +86,12 @@ export default function App() {
           <Route path="track" element={<TrackOrder />} />
           <Route path="about" element={<About />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="page/:slug" element={<InfoPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
 
         <Route path="admin/login" element={<Login />} />
+        <Route path="admin/orders/:id/print" element={<RequireAdmin><OrderPrint /></RequireAdmin>} />
         <Route
           path="admin"
           element={
@@ -100,6 +111,13 @@ export default function App() {
           <Route path="media" element={<Media />} />
           <Route path="account" element={<AdminAccount />} />
           <Route path="customers" element={<Customers />} />
+          <Route path="customers/:id" element={<CustomerDetail />} />
+          <Route path="coupons" element={<Coupons />} />
+          <Route path="reports" element={<Reports />} />
+          <Route path="pages" element={<AdminPages />} />
+          <Route path="users" element={<Users />} />
+          <Route path="activity" element={<Activity />} />
+          <Route path="backups" element={<Backups />} />
           <Route path="*" element={<Navigate to="/admin" replace />} />
         </Route>
       </Routes>

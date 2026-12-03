@@ -1,0 +1,167 @@
+[
+  {
+    "id": "uiwjjgnmptd4",
+    "at": "2026-12-02T21:29:39.385Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "auth.login",
+    "target": {
+      "type": "user",
+      "id": "tzmj0mcer5at",
+      "label": "admin"
+    },
+    "details": "",
+    "ip": "::ffff:127.0.0.1"
+  },
+  {
+    "id": "ryxtlix8p8hi",
+    "at": "2026-12-02T21:29:39.567Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "user.create",
+    "target": {
+      "type": "user",
+      "id": "8obic1gznabv",
+      "label": "staff1"
+    },
+    "details": "Role: staff",
+    "ip": "::ffff:127.0.0.1"
+  },
+  {
+    "id": "2zm64xizv31k",
+    "at": "2026-12-02T21:29:39.667Z",
+    "userId": "8obic1gznabv",
+    "user": "staff1",
+    "role": "staff",
+    "action": "auth.login",
+    "target": {
+      "type": "user",
+      "id": "8obic1gznabv",
+      "label": "staff1"
+    },
+    "details": "",
+    "ip": "::ffff:127.0.0.1"
+  },
+  {
+    "id": "k7luhnww6652",
+    "at": "2026-12-02T21:29:39.851Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "coupon.create",
+    "target": {
+      "type": "coupon",
+      "id": "nv3a00l2651q",
+      "label": "TESTSAVE10"
+    },
+    "details": "10% off",
+    "ip": "::ffff:127.0.0.1"
+  },
+  {
+    "id": "r62fpc3gzr6e",
+    "at": "2026-12-02T21:29:40.053Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "order.note",
+    "target": {
+      "type": "order",
+      "id": "cm9hvieubwtk",
+      "label": "PB-261203-8V3L5"
+    },
+    "details": "",
+    "ip": "::ffff:127.0.0.1"
+  },
+  {
+    "id": "wne8seweh7hu",
+    "at": "2026-12-02T21:37:56.799Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "auth.login",
+    "target": {
+      "type": "user",
+      "id": "tzmj0mcer5at",
+      "label": "admin"
+    },
+    "details": "",
+    "ip": "::1"
+  },
+  {
+    "id": "tq5eg3ljwarb",
+    "at": "2026-12-02T21:38:35.466Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "auth.login",
+    "target": {
+      "type": "user",
+      "id": "tzmj0mcer5at",
+      "label": "admin"
+    },
+    "details": "",
+    "ip": "::1"
+  },
+  {
+    "id": "i90y13jlfpns",
+    "at": "2026-12-02T21:39:55.514Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "auth.login",
+    "target": {
+      "type": "user",
+      "id": "tzmj0mcer5at",
+      "label": "admin"
+    },
+    "details": "",
+    "ip": "::1"
+  },
+  {
+    "id": "k52cem4ys5pk",
+    "at": "2026-12-02T21:40:35.353Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "auth.login",
+    "target": {
+      "type": "user",
+      "id": "tzmj0mcer5at",
+      "label": "admin"
+    },
+    "details": "",
+    "ip": "::1"
+  },
+  {
+    "id": "ky7w3l37p8xd",
+    "at": "2026-12-02T21:40:47.512Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "order.refund",
+    "target": {
+      "type": "order",
+      "id": "syhkseco1t6v",
+      "label": "PB-261203-D4DN7"
+    },
+    "details": "₱17010, restocked",
+    "ip": "::1"
+  },
+  {
+    "id": "ouwbwrqzvm8u",
+    "at": "2026-12-02T21:41:13.308Z",
+    "userId": "tzmj0mcer5at",
+    "user": "admin",
+    "role": "owner",
+    "action": "auth.login",
+    "target": {
+      "type": "user",
+      "id": "tzmj0mcer5at",
+      "label": "admin"
+    },
+    "details": "",
+    "ip": "::1"
+  }
+]

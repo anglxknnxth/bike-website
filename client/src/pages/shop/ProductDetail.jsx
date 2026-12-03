@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { useSettings } from '../../context/SettingsContext';
-import { useDocumentTitle, useFetch } from '../../hooks';
+import { useDocumentTitle, useFetch, useMeta } from '../../hooks';
 import { ProductCarousel, productBadges } from '../../components/ProductCard';
 import { EmptyState, Img, Paragraphs, QtyStepper, Spinner } from '../../components/ui';
 
@@ -23,17 +23,47 @@ export default function ProductDetail() {
   const { slug } = useParams();
   const navigate = useNavigate();
   const { data: product, loading, error } = useFetch(`/api/products/${slug}`);
-  const { add, items } = useCart();
+  const { add, qtyInCart } = useCart();
   const { price, settings } = useSettings();
   const [active, setActive] = useState(0);
   const [qty, setQty] = useState(1);
   const [color, setColor] = useState('');
+  const [size, setSize] = useState('');
   useDocumentTitle(product?.name, settings.storeName);
+  useMeta(
+    product
+      ? {
+          title: product.name,
+          description: product.shortDescription || product.description?.slice(0, 155),
+          image: product.images?.[0],
+          type: 'product',
+          jsonLd: {
+            '@context': 'https://schema.org',
+            '@type': 'Product',
+            name: product.name,
+            brand: product.brand ? { '@type': 'Brand', name: product.brand } : undefined,
+            sku: product.sku || undefined,
+            image: (product.images || []).map((u) => window.location.origin + u),
+            description: product.shortDescription || product.description,
+            offers: {
+              '@type': 'Offer',
+              priceCurrency: settings.currency || 'PHP',
+              price: product.price,
+              availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+              url: window.location.href,
+            },
+          },
+        }
+      : {},
+  );
 
   useEffect(() => {
     setActive(0);
     setQty(1);
-    setColor(product?.colors?.[0] || '');
+    // Start on the first variant that is in stock.
+    const first = product?.variants?.find((v) => v.stock > 0) || product?.variants?.[0];
+    setColor(first?.color || '');
+    setSize(first?.size || '');
   }, [product]);
 
   if (loading) return <Spinner />;
@@ -45,8 +75,24 @@ export default function ProductDetail() {
     );
   }
 
-  const inCart = items.filter((i) => i.productId === product.id).reduce((s, i) => s + i.qty, 0);
-  const available = Math.max(0, product.stock - inCart);
+  const variants = product.variants || [];
+  const colors = [...new Set(variants.map((v) => v.color).filter(Boolean))];
+  const sizes = [...new Set(variants.map((v) => v.size).filter(Boolean))];
+  const variant = variants.find((v) => (v.color || '') === color && (v.size || '') === size) || (variants.length === 1 ? variants[0] : null);
+  const stock = variant ? variant.stock : product.stock;
+  const available = variant ? Math.max(0, variant.stock - qtyInCart(`${product.id}|${variant.id}`)) : 0;
+  const pickColor = (c) => {
+    setColor(c);
+    // Keep the size if that combination exists, otherwise jump to an available size for this color.
+    if (!variants.some((v) => v.color === c && (v.size || '') === size)) {
+      const next = variants.find((v) => v.color === c && v.stock > 0) || variants.find((v) => v.color === c);
+      setSize(next?.size || '');
+    }
+  };
+  const sizeState = (sz) => {
+    const v = variants.find((x) => (x.color || '') === color && x.size === sz);
+    return !v ? 'missing' : v.stock > 0 ? 'ok' : 'out';
+  };
   const onSale = product.compareAtPrice > product.price;
   const images = product.images?.length ? product.images : [''];
   const specs = Object.entries(product.specs || {});
@@ -110,37 +156,65 @@ export default function ProductDetail() {
               </>
             )}
           </div>
-          <p className={`mt-3 flex items-center gap-2 text-sm font-semibold ${product.stock > 0 ? (product.stock <= 3 ? 'text-amber-600' : 'text-emerald-700') : 'text-red-600'}`}>
+          <p className={`mt-3 flex items-center gap-2 text-sm font-semibold ${stock > 0 ? (stock <= 3 ? 'text-amber-600' : 'text-emerald-700') : 'text-red-600'}`}>
             <span className="h-2 w-2 rounded-full bg-current" />
-            {product.stock > 0 ? (product.stock <= 3 ? `Only ${product.stock} left in stock` : 'In stock, ready to ship') : 'Sold out'}
+            {!variant ? 'Choose an option' : stock > 0 ? (stock <= 3 ? `Only ${stock} left in this option` : 'In stock, ready to ship') : product.stock > 0 ? 'This option is sold out' : 'Sold out'}
           </p>
 
-          {product.colors?.length > 0 && (
+          {colors.length > 0 && (
             <div className="mt-8">
               <p className="label">
                 Color: <span className="font-normal normal-case tracking-normal text-ink-900">{color}</span>
               </p>
               <div className="flex flex-wrap gap-2">
-                {product.colors.map((c) => (
-                  <button key={c} onClick={() => setColor(c)} className={`rounded-[3px] border px-4 py-2.5 text-sm font-semibold ${color === c ? 'border-ink-950 bg-ink-950 text-white' : 'border-ink-300 hover:border-ink-950'}`}>
-                    {c}
-                  </button>
-                ))}
+                {colors.map((c) => {
+                  const out = !variants.some((v) => v.color === c && v.stock > 0);
+                  return (
+                    <button key={c} onClick={() => pickColor(c)} aria-pressed={color === c} className={`rounded-[3px] border px-4 py-2.5 text-sm font-semibold ${color === c ? 'border-ink-950 bg-ink-950 text-white' : 'border-ink-300 hover:border-ink-950'} ${out ? 'line-through opacity-50' : ''}`}>
+                      {c}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {sizes.length > 0 && (
+            <div className="mt-6">
+              <p className="label">
+                Size: <span className="font-normal normal-case tracking-normal text-ink-900">{size || 'Choose a size'}</span>
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {sizes.map((sz) => {
+                  const st = sizeState(sz);
+                  return (
+                    <button
+                      key={sz}
+                      disabled={st === 'missing'}
+                      onClick={() => setSize(sz)}
+                      aria-pressed={size === sz}
+                      title={st === 'out' ? 'Sold out' : st === 'missing' ? 'Not available in this color' : undefined}
+                      className={`min-w-14 rounded-[3px] border px-4 py-2.5 text-sm font-semibold ${size === sz ? 'border-ink-950 bg-ink-950 text-white' : 'border-ink-300 hover:border-ink-950'} ${st !== 'ok' ? 'line-through opacity-40' : ''} disabled:cursor-not-allowed`}
+                    >
+                      {sz}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           )}
 
           <div className="mt-8 flex gap-3">
             <QtyStepper value={Math.min(qty, Math.max(1, available))} max={Math.max(1, available)} onChange={setQty} />
-            <button className="btn-primary flex-1 py-4" disabled={available <= 0} onClick={() => add(product, qty, color)}>
-              {product.stock <= 0 ? 'Sold out' : available <= 0 ? 'All stock in your bag' : 'Add to cart'}
+            <button className="btn-primary flex-1 py-4" disabled={available <= 0} onClick={() => add(product, qty, variant)}>
+              {!variant ? 'Choose an option' : stock <= 0 ? 'Sold out' : available <= 0 ? 'All stock in your bag' : 'Add to cart'}
             </button>
           </div>
           <button
             className="btn-accent mt-3 w-full py-4"
-            disabled={product.stock <= 0}
+            disabled={!variant || stock <= 0}
             onClick={() => {
-              if (available > 0) add(product, qty, color, { silent: true, openDrawer: false });
+              if (available > 0) add(product, qty, variant, { silent: true, openDrawer: false });
               navigate('/checkout');
             }}
           >

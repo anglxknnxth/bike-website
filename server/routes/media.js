@@ -1,12 +1,13 @@
 import { Router } from 'express';
 import { read } from '../lib/jsonDb.js';
-import { requireAdmin } from '../lib/auth.js';
+import { allow, MANAGERS, requireAdmin } from '../lib/auth.js';
+import { logActivity } from '../lib/activity.js';
 import { upload } from '../lib/upload.js';
 import { deleteImage, isReferenced, isValidFolder, listFiles, listFolders, parseUrl } from '../lib/files.js';
 import { httpError } from '../lib/util.js';
 
 const router = Router();
-router.use(requireAdmin);
+router.use(requireAdmin, allow(...MANAGERS));
 
 // Lists every subfolder of server/uploads with its files and whether each file is in use.
 router.get('/', async (req, res) => {
@@ -31,6 +32,7 @@ router.get('/', async (req, res) => {
 router.post('/upload', upload.array('images', 20), async (req, res) => {
   const folder = String(req.query.folder);
   if (!isValidFolder(folder)) throw httpError(400, 'Choose a valid folder');
+  await logActivity(req, 'media.upload', { type: 'media', id: folder, label: folder }, `${(req.files || []).length} file(s)`);
   res.status(201).json((req.files || []).map((f) => ({ name: f.filename, url: `/uploads/${folder}/${f.filename}`, size: f.size })));
 });
 
@@ -41,6 +43,7 @@ router.delete('/', async (req, res) => {
     throw httpError(409, 'This image is still used. Remove it from the product or page first.');
   }
   if (!(await deleteImage(url))) throw httpError(404, 'File not found');
+  await logActivity(req, 'media.delete', { type: 'media', id: url, label: url });
   res.json({ ok: true });
 });
 

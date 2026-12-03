@@ -336,7 +336,7 @@ function CartDrawer() {
                       <Link to={`/product/${i.slug}`} className="text-sm font-bold leading-snug hover:text-brand-600">{i.name}</Link>
                       <span className="text-sm font-bold">{price(i.price * i.qty)}</span>
                     </div>
-                    {i.color && <span className="text-xs text-ink-500">{i.color}</span>}
+                    {(i.color || i.size) && <span className="text-xs text-ink-500">{[i.color, i.size].filter(Boolean).join(' / ')}</span>}
                     <div className="mt-auto flex items-center justify-between pt-2">
                       <QtyStepper size="sm" value={i.qty} max={i.stock} min={1} onChange={(q) => setQty(i.key, q)} />
                       <button onClick={() => remove(i.key)} className="text-xs font-semibold uppercase tracking-wide text-ink-400 underline-offset-4 hover:text-red-600 hover:underline">
@@ -374,6 +374,7 @@ const PAYMENTS = ['VISA', 'Mastercard', 'AMEX', 'GCash', 'Stripe'];
 function Footer() {
   const { settings } = useSettings();
   const { data: categories } = useFetch('/api/categories');
+  const { data: pages } = useFetch('/api/pages');
   const c = settings.contact || {};
   const social = Object.entries(settings.social || {}).filter(([, url]) => url);
   const nl = settings.home?.newsletter || {};
@@ -419,6 +420,9 @@ function Footer() {
             <li><Link to="/track" className="hover:text-white">Track your order</Link></li>
             <li><Link to="/contact" className="hover:text-white">Contact us</Link></li>
             <li><Link to="/about" className="hover:text-white">About us</Link></li>
+            {(pages || []).filter((p) => p.showInFooter).map((p) => (
+              <li key={p.id}><Link to={`/page/${p.slug}`} className="hover:text-white">{p.title}</Link></li>
+            ))}
           </ul>
         </div>
         <div>

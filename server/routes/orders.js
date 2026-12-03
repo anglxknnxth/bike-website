@@ -1,11 +1,18 @@
 import { Router } from 'express';
-import { read } from '../lib/jsonDb.js';
-import { requireAdmin } from '../lib/auth.js';
-import { httpError, str } from '../lib/util.js';
-import { ORDER_STATUSES, findOrder, markOrderCancelled, markOrderPaid, publicOrder, setOrderStatus } from '../lib/orders.js';
+import { read, transact } from '../lib/jsonDb.js';
+import { allow, MANAGERS, requireAdmin } from '../lib/auth.js';
+import { logActivity } from '../lib/activity.js';
+import { httpError, money, newId, str } from '../lib/util.js';
+import { COURIERS, ORDER_STATUSES, findOrder, markOrderCancelled, markOrderPaid, publicOrder, refundOrder, setOrderStatus } from '../lib/orders.js';
 import { getStripe } from '../lib/stripe.js';
+import { parseAddress } from './account.js';
 
 const router = Router();
+
+/** Orders that count as sales, and what they are worth after refunds. */
+export const isSale = (o) => ['paid', 'partially_refunded'].includes(o.paymentStatus) && o.status !== 'cancelled';
+export const netTotal = (o) => o.total - (o.refunds || []).reduce((s, r) => s + r.amount, 0);
+const saleDate = (o) => o.paidAt || o.createdAt;
 
 // Public: customers look up their order with order number + email.
 router.get('/track', async (req, res) => {
@@ -19,54 +26,51 @@ router.get('/track', async (req, res) => {
 
 // ---------- Admin ----------
 
+router.get('/couriers', requireAdmin, (req, res) => res.json(COURIERS));
+
 router.get('/', requireAdmin, async (req, res) => {
   let orders = await read('orders');
   if (req.query.status) orders = orders.filter((o) => o.status === req.query.status);
+  if (req.query.customerId) orders = orders.filter((o) => o.customerId === req.query.customerId);
   if (req.query.q) {
     const t = String(req.query.q).toLowerCase();
-    orders = orders.filter((o) => [o.orderNumber, o.customer.name, o.customer.email, o.customer.phone].join(' ').toLowerCase().includes(t));
+    orders = orders.filter((o) => [o.orderNumber, o.customer.name, o.customer.email, o.customer.phone, o.trackingNumber, o.couponCode].join(' ').toLowerCase().includes(t));
   }
   res.json(orders.sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
 });
 
 router.get('/stats', requireAdmin, async (req, res) => {
   const [orders, products, customers, subscribers] = await Promise.all([read('orders'), read('products'), read('customers'), read('subscribers')]);
-  const paid = orders.filter((o) => o.paymentStatus === 'paid' && o.status !== 'cancelled');
+  const sales = orders.filter(isSale);
   const byStatus = Object.fromEntries(ORDER_STATUSES.map((s) => [s, 0]));
   for (const o of orders) byStatus[o.status] = (byStatus[o.status] || 0) + 1;
-  const paidDate = (o) => o.paidAt || o.createdAt;
-  const sum = (list) => list.reduce((s, o) => s + o.total, 0);
+  const sum = (list) => list.reduce((s, o) => s + netTotal(o), 0);
 
-  // Last 30 days of paid revenue.
   const days = [];
   for (let i = 29; i >= 0; i--) {
     const d = new Date();
     d.setHours(0, 0, 0, 0);
     d.setDate(d.getDate() - i);
     const key = d.toISOString().slice(0, 10);
-    const dayOrders = paid.filter((o) => paidDate(o).slice(0, 10) === key);
-    days.push({ date: key, revenue: sum(dayOrders), orders: dayOrders.length });
+    const list = sales.filter((o) => saleDate(o).slice(0, 10) === key);
+    days.push({ date: key, revenue: sum(list), orders: list.length });
   }
 
-  // Last 12 months of paid revenue.
   const now = new Date();
   const months = [];
   for (let i = 11; i >= 0; i--) {
     const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-    const list = paid.filter((o) => paidDate(o).slice(0, 7) === key);
+    const list = sales.filter((o) => saleDate(o).slice(0, 7) === key);
     months.push({ month: key, revenue: sum(list), orders: list.length });
   }
   const thisMonth = months.at(-1);
   const lastMonth = months.at(-2);
-  const monthKey = thisMonth.month;
-  const prevKey = lastMonth.month;
-  const countIn = (list, key, field = 'createdAt') => list.filter((x) => (x[field] || '').slice(0, 7) === key).length;
-  const todayKey = now.toISOString().slice(0, 10);
+  const countIn = (list, key) => list.filter((x) => (x.createdAt || '').slice(0, 7) === key).length;
 
   res.json({
-    revenue: sum(paid),
-    paidOrders: paid.length,
+    revenue: sum(sales),
+    paidOrders: sales.length,
     totalOrders: orders.length,
     byStatus,
     productCount: products.length,
@@ -80,13 +84,12 @@ router.get('/stats', requireAdmin, async (req, res) => {
     month: {
       revenue: thisMonth.revenue,
       prevRevenue: lastMonth.revenue,
-      orders: countIn(orders, monthKey),
-      prevOrders: countIn(orders, prevKey),
-      customers: countIn(customers, monthKey),
-      prevCustomers: countIn(customers, prevKey),
+      orders: countIn(orders, thisMonth.month),
+      prevOrders: countIn(orders, lastMonth.month),
+      customers: countIn(customers, thisMonth.month),
+      prevCustomers: countIn(customers, lastMonth.month),
       todayRevenue: days.at(-1).revenue,
     },
-    today: todayKey,
   });
 });
 
@@ -96,11 +99,63 @@ router.get('/:id', requireAdmin, async (req, res) => {
   res.json(order);
 });
 
+// Status change. Shipping can carry the courier and tracking number.
 router.patch('/:id', requireAdmin, async (req, res) => {
   const status = str(req.body.status);
   if (!ORDER_STATUSES.includes(status)) throw httpError(400, 'Invalid status');
-  const order = await setOrderStatus(req.params.id, status, str(req.body.note, 300));
+  const extra = {};
+  if (status === 'shipped') {
+    extra.courier = str(req.body.courier, 60);
+    extra.trackingNumber = str(req.body.trackingNumber, 80);
+  }
+  const before = await findOrder((o) => o.id === req.params.id);
+  const order = await setOrderStatus(req.params.id, status, str(req.body.note, 300), req.user.username, extra);
   if (!order) throw httpError(404, 'Order not found');
+  await logActivity(req, 'order.status', { type: 'order', id: order.id, label: order.orderNumber }, `${before?.status} → ${status}`);
+  res.json(order);
+});
+
+// Courier / tracking and delivery details can be corrected at any time.
+router.patch('/:id/details', requireAdmin, async (req, res) => {
+  const changes = [];
+  const order = await transact('orders', (orders) => {
+    const o = orders.find((x) => x.id === req.params.id);
+    if (!o) throw httpError(404, 'Order not found');
+    if (req.body.courier !== undefined) { o.courier = str(req.body.courier, 60); changes.push('courier'); }
+    if (req.body.trackingNumber !== undefined) { o.trackingNumber = str(req.body.trackingNumber, 80); changes.push('tracking'); }
+    if (req.body.customer) {
+      const c = req.body.customer;
+      if (c.name !== undefined) o.customer.name = str(c.name, 100) || o.customer.name;
+      if (c.phone !== undefined) o.customer.phone = str(c.phone, 30);
+      if (c.address) o.customer.address = parseAddress(c.address);
+      changes.push('delivery details');
+    }
+    o.updatedAt = new Date().toISOString();
+    return o;
+  });
+  await logActivity(req, 'order.details', { type: 'order', id: order.id, label: order.orderNumber }, `Updated ${changes.join(', ')}`);
+  res.json(order);
+});
+
+// Internal notes, never shown to the customer.
+router.post('/:id/notes', requireAdmin, async (req, res) => {
+  const text = str(req.body.text, 1000);
+  if (!text) throw httpError(400, 'Write a note first');
+  const order = await transact('orders', (orders) => {
+    const o = orders.find((x) => x.id === req.params.id);
+    if (!o) throw httpError(404, 'Order not found');
+    o.adminNotes = [...(o.adminNotes || []), { id: newId(), text, by: req.user.username, at: new Date().toISOString() }];
+    return o;
+  });
+  await logActivity(req, 'order.note', { type: 'order', id: order.id, label: order.orderNumber });
+  res.json(order);
+});
+
+router.post('/:id/refund', requireAdmin, allow(...MANAGERS), async (req, res) => {
+  const amount = req.body.amount === '' || req.body.amount == null ? null : money(req.body.amount);
+  const order = await refundOrder(req.params.id, { amount, restock: Boolean(req.body.restock), reason: str(req.body.reason, 200), by: req.user.username });
+  const last = order.refunds.at(-1);
+  await logActivity(req, 'order.refund', { type: 'order', id: order.id, label: order.orderNumber }, `₱${last.amount}${req.body.restock ? ', restocked' : ''}`);
   res.json(order);
 });
 

@@ -263,3 +263,11 @@
 .admin-ui.dark :is(.bg-sky-100, .bg-indigo-100) { background: rgba(63, 156, 255, 0.2); color: #8ec5ff; }
 .admin-ui.dark .dark-nav-icon { color: rgba(255, 255, 255, 0.75); }
 .admin-ui.dark .dark-nav-icon:hover { color: #fff; }
+
+/* Printable invoice / packing slip */
+@media print {
+  .no-print { display: none !important; }
+  .page-break { break-before: page; margin-top: 0; }
+  .print-doc { padding: 0; max-width: none; }
+  @page { margin: 14mm; }
+}

@@ -34,7 +34,7 @@ export default function ProductCard({ product }) {
   const onSale = product.compareAtPrice > product.price;
   const soldOut = product.stock <= 0;
   const colors = product.colors || [];
-  const needsColor = colors.length > 1;
+  const needsColor = (product.variants || []).length > 1 || colors.length > 1;
   const [first, second] = product.images || [];
 
   return (
@@ -70,7 +70,7 @@ export default function ProductCard({ product }) {
               Choose options
             </Link>
           ) : (
-            <button className="btn-primary btn-sm w-full" disabled={soldOut} onClick={() => add(product, 1, colors[0] || '')}>
+            <button className="btn-primary btn-sm w-full" disabled={soldOut} onClick={() => add(product, 1)}>
               {soldOut ? 'Sold out' : 'Add to cart'}
             </button>
           )}

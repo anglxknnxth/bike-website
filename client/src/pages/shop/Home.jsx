@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { qs } from '../../api';
 import { useSettings } from '../../context/SettingsContext';
-import { useDocumentTitle, useFetch } from '../../hooks';
+import { useDocumentTitle, useFetch, useMeta } from '../../hooks';
 import { ProductCarousel } from '../../components/ProductCard';
 import { Img, Spinner } from '../../components/ui';
 
@@ -123,6 +123,7 @@ export default function Home() {
   const home = settings.home || {};
   const { data: categories } = useFetch('/api/categories');
   useDocumentTitle(settings.seo?.title ? '' : settings.tagline, settings.seo?.title || settings.storeName);
+  useMeta({ title: settings.seo?.title || settings.storeName, description: settings.seo?.description || settings.tagline, image: settings.home?.slides?.[0]?.image });
   const rows = home.rows || [];
   const services = home.services;
 

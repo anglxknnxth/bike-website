@@ -36,7 +36,7 @@ export default function Cart() {
                     <Link to={`/product/${i.slug}`} className="font-display text-lg font-bold hover:text-brand-600">
                       {i.name}
                     </Link>
-                    {i.color && <p className="text-sm text-ink-500">Color: {i.color}</p>}
+                    {(i.color || i.size) && <p className="text-sm text-ink-500">{[i.color, i.size].filter(Boolean).join(" / ")}</p>}
                     <p className="text-sm text-ink-500">{price(i.price)} each</p>
                   </div>
                   <p className="text-lg font-bold">{price(i.price * i.qty)}</p>

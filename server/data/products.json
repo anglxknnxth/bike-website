@@ -30,7 +30,25 @@
       "/uploads/mountain-bikes/sample-bundok-trail-29-2.jpg"
     ],
     "active": true,
-    "createdAt": "2026-11-30T16:53:17.714Z"
+    "createdAt": "2026-11-30T16:53:17.714Z",
+    "variants": [
+      {
+        "id": "7dhwv36me37x",
+        "color": "Forest Green",
+        "size": "",
+        "sku": "PB-0001-01",
+        "stock": 4
+      },
+      {
+        "id": "g7dfl0ilh83b",
+        "color": "Matte Black",
+        "size": "",
+        "sku": "PB-0001-02",
+        "stock": 3
+      }
+    ],
+    "variantsReview": true,
+    "sizes": []
   },
   {
     "id": "pscdd9599lzw",
@@ -62,7 +80,18 @@
       "/uploads/mountain-bikes/sample-bundok-enduro-fs-2.jpg"
     ],
     "active": true,
-    "createdAt": "2026-11-30T15:53:17.714Z"
+    "createdAt": "2026-11-30T15:53:17.714Z",
+    "variants": [
+      {
+        "id": "4obb7buo9lml",
+        "color": "Sunset Orange",
+        "size": "",
+        "sku": "PB-0002",
+        "stock": 3
+      }
+    ],
+    "variantsReview": false,
+    "sizes": []
   },
   {
     "id": "rkkk33wj6810",
@@ -95,7 +124,25 @@
     ],
     "featured": false,
     "active": true,
-    "createdAt": "2026-11-30T14:53:17.714Z"
+    "createdAt": "2026-11-30T14:53:17.714Z",
+    "variants": [
+      {
+        "id": "dpswg820lgsg",
+        "color": "Ocean Blue",
+        "size": "",
+        "sku": "PB-0003-01",
+        "stock": 6
+      },
+      {
+        "id": "dx0t8xstcpeb",
+        "color": "White",
+        "size": "",
+        "sku": "PB-0003-02",
+        "stock": 6
+      }
+    ],
+    "variantsReview": true,
+    "sizes": []
   },
   {
     "id": "fvm203898uyk",
@@ -128,7 +175,25 @@
       "/uploads/road-bikes/sample-habagat-aero-700c-2.jpg"
     ],
     "active": true,
-    "createdAt": "2026-11-30T13:53:17.714Z"
+    "createdAt": "2026-11-30T13:53:17.714Z",
+    "variants": [
+      {
+        "id": "i2rwedw6y7u6",
+        "color": "Racing Red",
+        "size": "",
+        "sku": "PB-0004-01",
+        "stock": 2
+      },
+      {
+        "id": "e662bbsg9va5",
+        "color": "Stealth Black",
+        "size": "",
+        "sku": "PB-0004-02",
+        "stock": 2
+      }
+    ],
+    "variantsReview": true,
+    "sizes": []
   },
   {
     "id": "avut4ws94vlk",
@@ -161,7 +226,25 @@
     ],
     "featured": false,
     "active": true,
-    "createdAt": "2026-11-30T12:53:17.714Z"
+    "createdAt": "2026-11-30T12:53:17.714Z",
+    "variants": [
+      {
+        "id": "50odrxt6j0p2",
+        "color": "Teal",
+        "size": "",
+        "sku": "PB-0005-01",
+        "stock": 5
+      },
+      {
+        "id": "f0iiu21gg1t5",
+        "color": "Silver",
+        "size": "",
+        "sku": "PB-0005-02",
+        "stock": 5
+      }
+    ],
+    "variantsReview": true,
+    "sizes": []
   },
   {
     "id": "4ielodkxcaom",
@@ -194,7 +277,25 @@
       "/uploads/gravel-bikes/sample-lakbay-gravel-grx-2.jpg"
     ],
     "active": true,
-    "createdAt": "2026-11-30T11:53:17.714Z"
+    "createdAt": "2026-11-30T11:53:17.714Z",
+    "variants": [
+      {
+        "id": "fd1excpumphu",
+        "color": "Earth Brown",
+        "size": "",
+        "sku": "PB-0006-01",
+        "stock": 3
+      },
+      {
+        "id": "5e3wjcuv2goz",
+        "color": "Sand",
+        "size": "",
+        "sku": "PB-0006-02",
+        "stock": 2
+      }
+    ],
+    "variantsReview": true,
+    "sizes": []
   },
   {
     "id": "dhrno2a2y26p",
@@ -226,7 +327,18 @@
     ],
     "featured": false,
     "active": true,
-    "createdAt": "2026-11-30T10:53:17.714Z"
+    "createdAt": "2026-11-30T10:53:17.714Z",
+    "variants": [
+      {
+        "id": "lxsv1084jwy5",
+        "color": "Olive",
+        "size": "",
+        "sku": "PB-0007",
+        "stock": 7
+      }
+    ],
+    "variantsReview": false,
+    "sizes": []
   },
   {
     "id": "z5qwgc6wtyks",
@@ -262,7 +374,25 @@
       "/uploads/e-bikes/sample-agos-e-city-250w-2.jpg"
     ],
     "active": true,
-    "createdAt": "2026-11-30T09:53:17.714Z"
+    "createdAt": "2026-11-30T09:53:17.714Z",
+    "variants": [
+      {
+        "id": "ujbw552z0fd7",
+        "color": "Violet",
+        "size": "",
+        "sku": "PB-0008-01",
+        "stock": 3
+      },
+      {
+        "id": "ocacbmcfpv30",
+        "color": "Pearl White",
+        "size": "",
+        "sku": "PB-0008-02",
+        "stock": 3
+      }
+    ],
+    "variantsReview": true,
+    "sizes": []
   },
   {
     "id": "mz4hbysube2t",
@@ -297,7 +427,18 @@
     ],
     "featured": false,
     "active": true,
-    "createdAt": "2026-11-30T08:53:17.714Z"
+    "createdAt": "2026-11-30T08:53:17.714Z",
+    "variants": [
+      {
+        "id": "mexne3dmmr7h",
+        "color": "Midnight Blue",
+        "size": "",
+        "sku": "PB-0009",
+        "stock": 2
+      }
+    ],
+    "variantsReview": false,
+    "sizes": []
   },
   {
     "id": "hzlcc2shb3p6",
@@ -331,7 +472,32 @@
     ],
     "featured": false,
     "active": true,
-    "createdAt": "2026-11-30T07:53:17.714Z"
+    "createdAt": "2026-11-30T07:53:17.714Z",
+    "variants": [
+      {
+        "id": "5czolvctljte",
+        "color": "Sunny Yellow",
+        "size": "",
+        "sku": "PB-0010-01",
+        "stock": 5
+      },
+      {
+        "id": "5gmsd7c2e95f",
+        "color": "Pink",
+        "size": "",
+        "sku": "PB-0010-02",
+        "stock": 5
+      },
+      {
+        "id": "1dqhs0bhtzwj",
+        "color": "Sky Blue",
+        "size": "",
+        "sku": "PB-0010-03",
+        "stock": 5
+      }
+    ],
+    "variantsReview": true,
+    "sizes": []
   },
   {
     "id": "z26bezavzo9a",
@@ -364,7 +530,25 @@
     ],
     "featured": false,
     "active": true,
-    "createdAt": "2026-11-30T06:53:17.714Z"
+    "createdAt": "2026-11-30T06:53:17.714Z",
+    "variants": [
+      {
+        "id": "jhh4wyapajs4",
+        "color": "Magenta",
+        "size": "",
+        "sku": "PB-0011-01",
+        "stock": 5
+      },
+      {
+        "id": "6b133g7lmcn2",
+        "color": "Lime",
+        "size": "",
+        "sku": "PB-0011-02",
+        "stock": 4
+      }
+    ],
+    "variantsReview": true,
+    "sizes": []
   },
   {
     "id": "e9d5gzpxg1j0",
@@ -394,7 +578,32 @@
       "/uploads/accessories/sample-halo-ventilated-helmet-1.jpg"
     ],
     "active": true,
-    "createdAt": "2026-11-30T05:53:17.714Z"
+    "createdAt": "2026-11-30T05:53:17.714Z",
+    "variants": [
+      {
+        "id": "oat0q8fq86bo",
+        "color": "Green",
+        "size": "",
+        "sku": "PB-0012-01",
+        "stock": 9
+      },
+      {
+        "id": "axmc1lnqqu6d",
+        "color": "Black",
+        "size": "",
+        "sku": "PB-0012-02",
+        "stock": 8
+      },
+      {
+        "id": "d28hehobkxqj",
+        "color": "White",
+        "size": "",
+        "sku": "PB-0012-03",
+        "stock": 8
+      }
+    ],
+    "variantsReview": true,
+    "sizes": []
   },
   {
     "id": "0xzitj9r1j3s",
@@ -421,7 +630,18 @@
     ],
     "featured": false,
     "active": true,
-    "createdAt": "2026-11-30T04:53:17.714Z"
+    "createdAt": "2026-11-30T04:53:17.714Z",
+    "variants": [
+      {
+        "id": "jywsy0vx28tt",
+        "color": "",
+        "size": "",
+        "sku": "PB-0013",
+        "stock": 40
+      }
+    ],
+    "variantsReview": false,
+    "sizes": []
   },
   {
     "id": "1dk7u6ozdsfm",
@@ -447,7 +667,18 @@
     ],
     "featured": false,
     "active": true,
-    "createdAt": "2026-11-30T03:53:17.714Z"
+    "createdAt": "2026-11-30T03:53:17.714Z",
+    "variants": [
+      {
+        "id": "zwo0zc00nmjn",
+        "color": "",
+        "size": "",
+        "sku": "PB-0014",
+        "stock": 18
+      }
+    ],
+    "variantsReview": false,
+    "sizes": []
   },
   {
     "id": "y75ln70xjzt0",
@@ -476,6 +707,31 @@
     ],
     "featured": false,
     "active": true,
-    "createdAt": "2026-11-30T02:53:17.714Z"
+    "createdAt": "2026-11-30T02:53:17.714Z",
+    "variants": [
+      {
+        "id": "qi0uyuugb0ey",
+        "color": "Blue",
+        "size": "",
+        "sku": "PB-0015-01",
+        "stock": 20
+      },
+      {
+        "id": "a2qc17nam63k",
+        "color": "Clear",
+        "size": "",
+        "sku": "PB-0015-02",
+        "stock": 20
+      },
+      {
+        "id": "cj6cn4hqwhsl",
+        "color": "Black",
+        "size": "",
+        "sku": "PB-0015-03",
+        "stock": 20
+      }
+    ],
+    "variantsReview": true,
+    "sizes": []
   }
 ]

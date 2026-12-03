@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { read, transact } from '../lib/jsonDb.js';
-import { requireAdmin } from '../lib/auth.js';
+import { allow, MANAGERS, requireAdmin } from '../lib/auth.js';
+import { logActivity } from '../lib/activity.js';
 import { httpError, int, newId, slugify, str, uniqueSlug } from '../lib/util.js';
 import { SITE_FOLDER, deleteIfUnused, ensureFolder, removeFolderIfEmpty, renameFolder } from '../lib/files.js';
 
@@ -18,7 +19,7 @@ function takenSlugs(categories, exceptId) {
   return new Set([...RESERVED, ...categories.filter((c) => c.id !== exceptId).map((c) => c.slug)]);
 }
 
-router.post('/', requireAdmin, async (req, res) => {
+router.post('/', requireAdmin, allow(...MANAGERS), async (req, res) => {
   const name = str(req.body.name, 80);
   if (!name) throw httpError(400, 'Category name is required');
   const category = await transact('categories', async (categories) => {
@@ -35,10 +36,11 @@ router.post('/', requireAdmin, async (req, res) => {
     categories.push(c);
     return c;
   });
+  await logActivity(req, 'category.create', { type: 'category', id: category.id, label: category.name });
   res.status(201).json(category);
 });
 
-router.put('/:id', requireAdmin, async (req, res) => {
+router.put('/:id', requireAdmin, allow(...MANAGERS), async (req, res) => {
   let renamed = null;
   let oldImage = '';
   const category = await transact('categories', async (categories) => {
@@ -76,10 +78,11 @@ router.put('/:id', requireAdmin, async (req, res) => {
   } else if (oldImage && oldImage !== category.image) {
     await deleteIfUnused([oldImage]);
   }
+  await logActivity(req, 'category.update', { type: 'category', id: category.id, label: category.name }, renamed ? `Folder renamed ${renamed.from} → ${renamed.to}` : '');
   res.json(category);
 });
 
-router.delete('/:id', requireAdmin, async (req, res) => {
+router.delete('/:id', requireAdmin, allow(...MANAGERS), async (req, res) => {
   const products = await read('products');
   if (products.some((p) => p.categoryId === req.params.id)) {
     throw httpError(409, 'This category still has products. Move or delete them first.');
@@ -91,6 +94,7 @@ router.delete('/:id', requireAdmin, async (req, res) => {
   });
   if (removed.image) await deleteIfUnused([removed.image]);
   await removeFolderIfEmpty(removed.slug);
+  await logActivity(req, 'category.delete', { type: 'category', id: removed.id, label: removed.name });
   res.json({ ok: true });
 });
 

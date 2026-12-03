@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { api } from '../../api';
+import { api, formatDate } from '../../api';
 import { useFetch } from '../../hooks';
 import { PageHeader } from '../../components/admin/AdminLayout';
 import ImageUploader from '../../components/admin/ImageUploader';
@@ -16,24 +16,126 @@ const EMPTY = {
   categoryId: '',
   price: '',
   compareAtPrice: '',
-  stock: 0,
   sku: '',
+  saleStartsAt: '',
+  saleEndsAt: '',
+  variants: [{ color: '', size: '', sku: '', stock: 0 }],
   shortDescription: '',
   description: '',
   specs: [],
-  colors: '',
   images: [],
   featured: false,
   active: true,
 };
 
+const toLocal = (iso) => (iso ? new Date(new Date(iso).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '');
 const toForm = (p) => ({
   ...EMPTY,
   ...p,
   compareAtPrice: p.compareAtPrice ?? '',
+  saleStartsAt: toLocal(p.saleStartsAt),
+  saleEndsAt: toLocal(p.saleEndsAt),
   specs: Object.entries(p.specs || {}).map(([key, value]) => ({ key, value })),
-  colors: (p.colors || []).join(', '),
+  variants: p.variants?.length ? p.variants.map((v) => ({ ...v })) : EMPTY.variants,
 });
+const vLabel = (v) => [v.color, v.size].filter(Boolean).join(' / ') || 'Default';
+
+/** Variant table: one row per color/size combination, each with its own SKU and stock. */
+function VariantEditor({ variants, onChange, baseSku }) {
+  const [colors, setColors] = useState('');
+  const [sizes, setSizes] = useState('');
+  const update = (i, k, v) => onChange(variants.map((x, j) => (j === i ? { ...x, [k]: k === 'stock' ? Math.max(0, parseInt(v, 10) || 0) : v } : x)));
+  const generate = () => {
+    const cs = colors.split(',').map((x) => x.trim()).filter(Boolean);
+    const ss = sizes.split(',').map((x) => x.trim()).filter(Boolean);
+    const combos = (cs.length ? cs : ['']).flatMap((c) => (ss.length ? ss : ['']).map((sz) => ({ color: c, size: sz })));
+    // Keep ids and stock of combinations that already exist.
+    onChange(
+      combos.map((c, n) => {
+        const old = variants.find((v) => (v.color || '') === c.color && (v.size || '') === c.size);
+        return old || { ...c, sku: baseSku ? `${baseSku}-${String(n + 1).padStart(2, '0')}` : '', stock: 0 };
+      }),
+    );
+  };
+  const total = variants.reduce((s, v) => s + (Number(v.stock) || 0), 0);
+  return (
+    <div className="space-y-4">
+      <div className="grid gap-3 rounded bg-ink-50 p-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+        <label className="text-sm">
+          <span className="label">Colors</span>
+          <input className="input" placeholder="Matte Black, Forest Green" value={colors} onChange={(e) => setColors(e.target.value)} />
+        </label>
+        <label className="text-sm">
+          <span className="label">Sizes</span>
+          <input className="input" placeholder="S, M, L, XL" value={sizes} onChange={(e) => setSizes(e.target.value)} />
+        </label>
+        <button type="button" className="btn-outline" onClick={generate} disabled={!colors.trim() && !sizes.trim()}>Generate rows</button>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[560px]">
+          <thead>
+            <tr>
+              <th className="admin-th">Color</th>
+              <th className="admin-th">Size</th>
+              <th className="admin-th">SKU</th>
+              <th className="admin-th w-28">Stock</th>
+              <th className="admin-th w-10" />
+            </tr>
+          </thead>
+          <tbody>
+            {variants.map((v, i) => (
+              <tr key={v.id || i} className="border-t border-ink-200">
+                <td className="py-1.5 pr-2"><input className="input" placeholder="None" aria-label="Color" value={v.color} onChange={(e) => update(i, 'color', e.target.value)} /></td>
+                <td className="py-1.5 pr-2"><input className="input" placeholder="None" aria-label="Size" value={v.size} onChange={(e) => update(i, 'size', e.target.value)} /></td>
+                <td className="py-1.5 pr-2"><input className="input font-mono text-sm" aria-label="SKU" value={v.sku} onChange={(e) => update(i, 'sku', e.target.value)} /></td>
+                <td className="py-1.5 pr-2"><input className="input" type="number" min="0" aria-label="Stock" value={v.stock} onChange={(e) => update(i, 'stock', e.target.value)} /></td>
+                <td className="py-1.5 text-right">
+                  <button type="button" className="px-2 text-ink-500 hover:text-red-600 disabled:opacity-30" disabled={variants.length === 1} onClick={() => onChange(variants.filter((_, j) => j !== i))} aria-label={`Remove ${vLabel(v)}`}>✕</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="flex items-center justify-between text-sm">
+        <button type="button" className="btn-outline btn-sm" onClick={() => onChange([...variants, { color: '', size: '', sku: '', stock: 0 }])}>+ Add variant</button>
+        <span>Total stock: <b>{total}</b></span>
+      </div>
+    </div>
+  );
+}
+
+function StockHistory({ productId }) {
+  const { data } = useFetch(`/api/products/admin/${productId}/stocklog`);
+  if (!data) return <Spinner className="py-6" />;
+  if (!data.length) return <p className="text-sm text-ink-500">No stock changes recorded yet.</p>;
+  return (
+    <div className="max-h-72 overflow-y-auto">
+      <table className="w-full text-sm">
+        <thead>
+          <tr>
+            <th className="admin-th">When</th>
+            <th className="admin-th">Variant</th>
+            <th className="admin-th text-right">Change</th>
+            <th className="admin-th">Reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.map((l) => (
+            <tr key={l.id} className="border-t border-ink-200">
+              <td className="px-3 py-2 text-ink-600">{formatDate(l.at)}</td>
+              <td className="px-3 py-2">{l.variantLabel || 'Default'}</td>
+              <td className={`px-3 py-2 text-right font-semibold tabular-nums ${l.delta < 0 ? 'text-red-600' : 'text-emerald-600'}`}>
+                {l.delta > 0 ? '+' : ''}{l.delta} <span className="font-normal text-ink-500">({l.before} → {l.after})</span>
+              </td>
+              <td className="px-3 py-2 text-ink-600">{l.reason}{l.orderNumber ? ` · ${l.orderNumber}` : ''}{l.by && l.by !== 'system' ? ` · ${l.by}` : ''}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 export default function ProductForm() {
   const { id } = useParams();
@@ -74,8 +176,9 @@ export default function ProductForm() {
     const body = {
       ...form,
       specs: Object.fromEntries(form.specs.filter((s) => s.key.trim() && s.value.trim()).map((s) => [s.key.trim(), s.value.trim()])),
-      colors: form.colors.split(',').map((c) => c.trim()).filter(Boolean),
       compareAtPrice: form.compareAtPrice === '' ? null : form.compareAtPrice,
+      saleStartsAt: form.compareAtPrice && form.saleStartsAt ? new Date(form.saleStartsAt).toISOString() : null,
+      saleEndsAt: form.compareAtPrice && form.saleEndsAt ? new Date(form.saleEndsAt).toISOString() : null,
     };
     try {
       if (isNew) await api.post('/api/products', body);
@@ -144,6 +247,19 @@ export default function ProductForm() {
 
           <section className="card p-6">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-bold">Variants and stock</h2>
+              <span className="text-xs text-ink-500">Each color and size combination has its own stock</span>
+            </div>
+            {product?.variantsReview && (
+              <p className="mb-3 rounded border-l-4 border-[#ffc107] bg-[#fff3cd] px-3 py-2 text-sm text-[#856404]">
+                The old single stock number was split evenly between the colors. Check the numbers below and save.
+              </p>
+            )}
+            <VariantEditor variants={form.variants} onChange={(v) => set('variants', v)} baseSku={form.sku} />
+          </section>
+
+          <section className="card p-6">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-bold">Specifications</h2>
               <div className="flex gap-2">
                 {form.specs.length === 0 && (
@@ -172,6 +288,12 @@ export default function ProductForm() {
               </div>
             )}
           </section>
+          {!isNew && (
+            <section className="card p-6">
+              <h2 className="mb-4 font-bold">Stock history</h2>
+              <StockHistory productId={id} />
+            </section>
+          )}
         </div>
 
         <div className="space-y-6">
@@ -206,19 +328,21 @@ export default function ProductForm() {
             <Field label="Price (₱)">
               <input className="input" type="number" min="0" step="0.01" required {...bind('price')} />
             </Field>
-            <Field label="Compare-at price (₱)" hint="Original price, shown crossed out for sales">
+            <Field label="Compare-at price (₱)" hint="Regular price, shown crossed out while on sale">
               <input className="input" type="number" min="0" step="0.01" {...bind('compareAtPrice')} />
             </Field>
-            <Field label="Stock">
-              <input className="input" type="number" min="0" step="1" required {...bind('stock')} />
-            </Field>
+            {Number(form.compareAtPrice) > Number(form.price) && (
+              <div className="space-y-3 rounded bg-ink-50 p-3">
+                <p className="text-sm font-semibold">Sale schedule (optional)</p>
+                <Field label="Sale starts"><input className="input" type="datetime-local" {...bind('saleStartsAt')} /></Field>
+                <Field label="Sale ends"><input className="input" type="datetime-local" {...bind('saleEndsAt')} /></Field>
+                <p className="text-xs text-ink-500">Outside these dates the product sells at the compare-at price. Leave empty to keep the sale on.</p>
+              </div>
+            )}
           </section>
 
           <section className="card space-y-4 p-6">
-            <h2 className="font-bold">Options</h2>
-            <Field label="Colors" hint="Separate with commas. Leave empty if there is only one.">
-              <input className="input" placeholder="Matte Black, Forest Green" {...bind('colors')} />
-            </Field>
+            <h2 className="font-bold">Search and URL</h2>
             <Field label="URL slug" hint="Leave empty to generate from the name">
               <input className="input" {...bind('slug')} />
             </Field>

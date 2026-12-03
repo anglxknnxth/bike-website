@@ -6,6 +6,8 @@
     "role": "admin",
     "passwordHash": "$2b$10$34BUkJj19pJzv.L/33BXJ.M9bJv2x7YQE32FPAlS/ebJadEfcxVPC",
     "createdAt": "2026-11-30T16:43:16.212Z",
-    "username": "admin"
+    "username": "admin",
+    "adminRole": "owner",
+    "lastLoginAt": "2026-12-02T21:41:13.306Z"
   }
 ]

@@ -194,6 +194,13 @@ export default function SiteContent() {
                 {image('logo')}
               </div>
             </Section>
+            <Section title="Business details" description="Printed on invoices.">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label="Registered business name">{text('business.legalName')}</Field>
+                <Field label="TIN" hint="BIR Taxpayer Identification Number">{text('business.tin')}</Field>
+              </div>
+              <Field label="Invoice footer note" hint="e.g. return policy summary or thank-you message">{area('business.invoiceNote', 3)}</Field>
+            </Section>
           </>
         )}
 

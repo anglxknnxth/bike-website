@@ -54,6 +54,7 @@ router.post('/login', async (req, res) => {
   const password = String(req.body.password || '');
   const customer = (await read('customers')).find((c) => c.email === email);
   if (!customer || !(await bcrypt.compare(password, customer.passwordHash))) throw httpError(401, 'Wrong email or password');
+  if (customer.disabled) throw httpError(403, 'This account has been disabled. Please contact the store.');
   res.json({ token: signCustomerToken(customer), customer: publicCustomer(customer) });
 });
 

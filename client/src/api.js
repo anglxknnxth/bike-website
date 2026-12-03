@@ -79,3 +79,21 @@ export const qs = (params) => {
   const s = sp.toString();
   return s ? `?${s}` : '';
 };
+
+/** Downloads a file from an admin endpoint (sends the admin token, saves via a blob link). */
+export async function downloadFile(url, fallbackName = 'download.csv') {
+  const res = await fetch(url, { headers: getToken() ? { Authorization: `Bearer ${getToken()}` } : {} });
+  if (!res.ok) {
+    const data = await res.json().catch(() => null);
+    throw new Error(data?.error || `Download failed (${res.status})`);
+  }
+  const name = /filename="([^"]+)"/.exec(res.headers.get('Content-Disposition') || '')?.[1] || fallbackName;
+  const blob = await res.blob();
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}

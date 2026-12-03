@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import toast from 'react-hot-toast';
-import { api, formatDate } from '../../api';
+import { Link } from 'react-router-dom';
+import { api, downloadFile, formatDate } from '../../api';
+import { useAuth } from '../../context/AuthContext';
 import { useSettings } from '../../context/SettingsContext';
 import { useFetch } from '../../hooks';
 import { PageHeader } from '../../components/admin/AdminLayout';
@@ -34,7 +36,8 @@ function CustomerTable() {
             {shown.map((c) => (
               <tr key={c.id} className="hover:bg-ink-50/60">
                 <td className="admin-td">
-                  <p className="font-medium">{c.name}</p>
+                  <Link to={`/admin/customers/${c.id}`} className="font-medium text-[#007bff] hover:underline">{c.name}</Link>
+                  {c.disabled && <span className="badge bg-danger ml-2">Disabled</span>}
                   <p className="text-xs text-ink-400">{c.email}</p>
                 </td>
                 <td className="admin-td text-ink-600">{c.phone || '–'}</td>
@@ -89,14 +92,21 @@ function Subscribers() {
 }
 
 export default function Customers() {
+  const { user } = useAuth();
+  const manager = ['owner', 'manager'].includes(user?.adminRole);
   const [tab, setTab] = useState('customers');
+  const exportCsv = (type) => downloadFile(`/api/reports/export/${type}.csv`).catch((e) => toast.error(e.message));
   return (
     <>
-      <PageHeader title="Customers" subtitle="Registered shoppers and newsletter subscribers" />
+      <PageHeader
+        title="Customers"
+        subtitle="Registered shoppers and newsletter subscribers"
+        actions={manager && <button className="btn-outline btn-sm" onClick={() => exportCsv(tab === 'customers' ? 'customers' : 'subscribers')}>Export CSV</button>}
+      />
       <div className="mb-4 flex gap-2">
         {[
           ['customers', 'Accounts'],
-          ['subscribers', 'Newsletter'],
+          ...(manager ? [['subscribers', 'Newsletter']] : []),
         ].map(([id, label]) => (
           <button key={id} onClick={() => setTab(id)} className={`rounded-full px-4 py-1.5 text-sm font-medium ${tab === id ? 'bg-ink-900 text-white' : 'bg-white text-ink-600 hover:bg-ink-100'}`}>
             {label}

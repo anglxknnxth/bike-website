@@ -36,6 +36,12 @@ export default function OrderSummary({ order, className = '', linkItems = true }
       </div>
       <div className="space-y-6 p-6">
         <StatusTimeline status={order.status} />
+        {order.trackingNumber || order.courier ? (
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 rounded-md bg-ink-50 px-4 py-3 text-sm">
+            <span><span className="text-ink-500">Courier:</span> <b>{order.courier || 'To be assigned'}</b></span>
+            {order.trackingNumber && <span><span className="text-ink-500">Tracking no.:</span> <b className="font-mono">{order.trackingNumber}</b></span>}
+          </div>
+        ) : null}
         <ul className="divide-y divide-ink-100">
           {order.items.map((i, idx) => (
             <li key={idx} className="flex items-center gap-4 py-3">
@@ -49,7 +55,7 @@ export default function OrderSummary({ order, className = '', linkItems = true }
                   <p className="text-sm font-semibold">{i.name}</p>
                 )}
                 <p className="text-xs text-ink-500">
-                  {i.color ? `${i.color} · ` : ''}
+                  {[i.color, i.size].filter(Boolean).length ? `${[i.color, i.size].filter(Boolean).join(' / ')} · ` : ''}
                   {i.qty} × {price(i.price)}
                 </p>
               </div>
@@ -62,6 +68,12 @@ export default function OrderSummary({ order, className = '', linkItems = true }
             <span className="text-ink-500">Subtotal</span>
             <span>{price(order.subtotal)}</span>
           </div>
+          {order.discount > 0 && (
+            <div className="flex justify-between text-emerald-700">
+              <span>Discount{order.couponCode ? ` (${order.couponCode})` : ''}</span>
+              <span>-{price(order.discount)}</span>
+            </div>
+          )}
           <div className="flex justify-between">
             <span className="text-ink-500">Shipping</span>
             <span>{order.shippingFee ? price(order.shippingFee) : 'Free'}</span>
@@ -70,6 +82,12 @@ export default function OrderSummary({ order, className = '', linkItems = true }
             <span>Total</span>
             <span>{price(order.total)}</span>
           </div>
+          {(order.refunds || []).map((r, idx) => (
+            <div key={idx} className="flex justify-between text-red-600">
+              <span>Refunded {formatDate(r.at, false)}</span>
+              <span>-{price(r.amount)}</span>
+            </div>
+          ))}
         </div>
         <div className="grid gap-4 border-t border-ink-100 pt-4 text-sm sm:grid-cols-2">
           <div>

@@ -49,6 +49,7 @@
     ],
     "createdAt": "2026-12-02T20:34:54.771Z",
     "paidAt": "2026-12-02T20:35:17.263Z",
-    "stripePaymentIntent": "pi_3UiKFDBRc9mp8OaK0XQ1PQOf"
+    "stripePaymentIntent": "pi_3UiKFDBRc9mp8OaK0XQ1PQOf",
+    "adminNotes": []
   }
 ]

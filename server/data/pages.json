@@ -1,0 +1,57 @@
+[
+  {
+    "id": "8wo6gb6pravb",
+    "slug": "faq",
+    "title": "Frequently asked questions",
+    "body": "## Orders\n\n- How do I place an order? Add items to your bag, log in or create an account, then check out. You will pay securely on the next page.\n- Can I change or cancel my order? Message us as soon as possible at hello@padyak.example. We can change or cancel orders that have not shipped yet.\n- How do I track my order? Log in and open My account, or use the Track order page with your order number and email.\n\n## Bikes and sizing\n\n- Which frame size do I need? Each bike lists its available sizes. If you are between sizes, contact us with your height and inseam and we will help you choose.\n- Do bikes arrive assembled? Bikes are built and tuned by our mechanics, then partly packed for shipping. You only need to attach the handlebar, pedals and front wheel. Simple instructions are included.\n\n## Payment\n\n- What payment methods do you accept? Credit and debit cards through our secure payment page.\n- Is my card information safe? Card details are handled by our payment provider and never stored on our servers.",
+    "showInFooter": true,
+    "order": 1,
+    "published": true,
+    "createdAt": "2026-12-02T21:28:51.909Z",
+    "updatedAt": "2026-12-02T21:28:51.909Z"
+  },
+  {
+    "id": "6drh5i653jvk",
+    "slug": "shipping",
+    "title": "Shipping",
+    "body": "We ship nationwide across the Philippines.\n\n## Delivery times\n\n- Metro Manila: 2 to 4 business days\n- Luzon: 3 to 7 business days\n- Visayas and Mindanao: 5 to 10 business days\n\nBulky items like bikes may take a little longer for remote areas. You will get your courier and tracking number once your order ships.\n\n## Shipping fees\n\nThe shipping fee is shown at checkout before you pay. Orders above the free shipping threshold ship for free.\n\n## Store pickup\n\nYou may also pick up your order at our shop. Choose pickup in the order notes and we will message you when it is ready.",
+    "showInFooter": true,
+    "order": 2,
+    "published": true,
+    "createdAt": "2026-12-02T21:28:51.909Z",
+    "updatedAt": "2026-12-02T21:28:51.909Z"
+  },
+  {
+    "id": "hbey1k26sjc7",
+    "slug": "returns-warranty",
+    "title": "Returns and warranty",
+    "body": "## Returns\n\nIf your item arrives damaged, defective or wrong, contact us within 7 days of delivery at hello@padyak.example or +63 917 000 0000 with your order number and photos. We will arrange a repair, replacement or refund.\n\nItems must be unused and in their original packaging for change-of-mind returns. Used bikes, worn helmets and opened consumables cannot be returned for hygiene and safety reasons.\n\n## Warranty\n\n- Frames: 1 year against manufacturing defects\n- Parts and components: 6 months against manufacturing defects\n- Free first tune-up within 30 days of purchase at our shop\n\nWarranty does not cover crash damage, normal wear (tires, brake pads, chains), or damage from improper assembly or modification.\n\n## Refunds\n\nApproved refunds go back to your original payment method. Card refunds usually appear within 5 to 10 banking days.",
+    "showInFooter": true,
+    "order": 3,
+    "published": true,
+    "createdAt": "2026-12-02T21:28:51.909Z",
+    "updatedAt": "2026-12-02T21:28:51.909Z"
+  },
+  {
+    "id": "mtsglxujawzg",
+    "slug": "terms",
+    "title": "Terms and conditions",
+    "body": "These terms apply to all purchases from Padyak Bike Co.. By placing an order, you agree to them.\n\n## Orders and pricing\n\nAll prices are in Philippine pesos. We may cancel an order if an item is out of stock or was listed at a wrong price; you will receive a full refund if you were charged.\n\n## Accounts\n\nYou are responsible for keeping your login details safe. We may disable accounts used for fraud or abuse.\n\n## Liability\n\nRide safely and wear a helmet. We are not liable for injuries caused by improper use, poor maintenance, or modifications not made by our shop.\n\n## Contact\n\nQuestions about these terms? Email hello@padyak.example.",
+    "showInFooter": true,
+    "order": 4,
+    "published": true,
+    "createdAt": "2026-12-02T21:28:51.909Z",
+    "updatedAt": "2026-12-02T21:28:51.909Z"
+  },
+  {
+    "id": "tb5d3gxyezur",
+    "slug": "privacy",
+    "title": "Privacy policy",
+    "body": "Padyak Bike Co. respects your privacy and follows the Data Privacy Act of 2012 (Republic Act No. 10173).\n\n## What we collect\n\n- Your name, email address, mobile number and delivery address\n- Your order history\n- Your newsletter subscription, if you sign up\n\nWe do not store your card details. Payments are processed by our payment provider.\n\n## How we use it\n\n- To process, deliver and support your orders\n- To contact you about your orders\n- To send newsletters, only if you subscribed (you can unsubscribe any time)\n\n## Who we share it with\n\nOnly with couriers and our payment provider, and only what they need to deliver and process your order. We never sell your data.\n\n## Your rights\n\nYou may ask to see, correct or delete your personal data. Email hello@padyak.example and we will respond within a reasonable time.\n\n## Keeping your data\n\nWe keep order records as long as required for accounting and tax purposes, then delete them.",
+    "showInFooter": true,
+    "order": 5,
+    "published": true,
+    "createdAt": "2026-12-02T21:28:51.909Z",
+    "updatedAt": "2026-12-02T21:28:51.909Z"
+  }
+]

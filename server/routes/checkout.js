@@ -5,6 +5,8 @@ import { findOrder, markOrderCancelled, markOrderPaid, publicOrder } from '../li
 import { httpError, int, isEmail, newId, orderNumber, str } from '../lib/util.js';
 import { requireCustomer } from '../lib/auth.js';
 import { parseAddress } from './account.js';
+import { applyCoupon, effectiveProduct } from '../lib/pricing.js';
+import { findVariant, variantsLabel } from '../lib/variants.js';
 
 const router = Router();
 
@@ -54,34 +56,32 @@ router.post('/', requireCustomer, async (req, res) => {
       c.updatedAt = new Date().toISOString();
     });
   }
-  // Lines are keyed by product + color; stock is checked per product across all its colors.
+  // Lines are keyed by product + variant; stock is checked per variant.
+  const [products, settings] = await Promise.all([read('products'), read('settings')]);
   const lines = new Map();
   for (const item of Array.isArray(req.body.items) ? req.body.items.slice(0, 50) : []) {
     const qty = int(item?.qty);
     if (qty <= 0) continue;
-    const productId = String(item.productId);
-    const color = str(item.color, 30);
-    const key = `${productId}|${color}`;
+    const p = products.find((x) => x.id === String(item.productId) && x.active);
+    if (!p) throw httpError(409, 'An item in your cart is no longer available. Please review your cart.');
+    const v = findVariant(p, { variantId: str(item.variantId, 30), color: str(item.color, 30) });
+    if (!v) throw httpError(409, `Please choose an option for ${p.name}`);
+    const key = `${p.id}|${v.id}`;
     const prev = lines.get(key);
-    lines.set(key, { productId, color, qty: (prev?.qty || 0) + qty });
+    lines.set(key, { p, v, qty: (prev?.qty || 0) + qty });
   }
   if (!lines.size) throw httpError(400, 'Your cart is empty');
-
-  const [products, settings] = await Promise.all([read('products'), read('settings')]);
-  const perProduct = new Map();
-  for (const l of lines.values()) perProduct.set(l.productId, (perProduct.get(l.productId) || 0) + l.qty);
-  for (const [productId, qty] of perProduct) {
-    const p = products.find((x) => x.id === productId && x.active);
-    if (!p) throw httpError(409, 'An item in your cart is no longer available. Please review your cart.');
-    if (p.stock < qty) throw httpError(409, p.stock > 0 ? `Only ${p.stock} left of ${p.name}` : `${p.name} is sold out`);
+  for (const { p, v, qty } of lines.values()) {
+    const label = variantsLabel(p, v);
+    if (v.stock < qty) throw httpError(409, v.stock > 0 ? `Only ${v.stock} left of ${label}` : `${label} is sold out`);
   }
-  const items = [...lines.values()].map(({ productId, color, qty }) => {
-    const p = products.find((x) => x.id === productId);
-    const validColor = (p.colors || []).includes(color) ? color : '';
-    return { productId: p.id, name: p.name, slug: p.slug, color: validColor, price: p.price, qty, image: p.images?.[0] || '', lineTotal: p.price * qty };
+  const items = [...lines.values()].map(({ p: raw, v, qty }) => {
+    const p = effectiveProduct(raw);
+    return { productId: p.id, variantId: v.id, sku: v.sku || p.sku || '', name: p.name, slug: p.slug, color: v.color, size: v.size, price: p.price, qty, image: p.images?.[0] || '', lineTotal: p.price * qty };
   });
   const subtotal = items.reduce((s, i) => s + i.lineTotal, 0);
-  const shippingFee = shippingFor(subtotal, settings);
+  const { coupon, discount, freeShipping } = await applyCoupon(req.body.couponCode, { subtotal, customerId: account.id });
+  const shippingFee = freeShipping ? 0 : shippingFor(subtotal - discount, settings);
   const now = new Date().toISOString();
   const currency = String(settings.currency || 'PHP').toLowerCase();
 
@@ -97,8 +97,10 @@ router.post('/', requireCustomer, async (req, res) => {
       notes: str(req.body.notes, 500),
       items,
       subtotal,
+      discount,
+      couponCode: coupon?.code || null,
       shippingFee,
-      total: subtotal + shippingFee,
+      total: subtotal - discount + shippingFee,
       currency: currency.toUpperCase(),
       status: 'pending',
       paymentStatus: 'unpaid',
@@ -117,6 +119,8 @@ router.post('/', requireCustomer, async (req, res) => {
 
   let session;
   try {
+    // Coupons become a one-off Stripe coupon so the Stripe page shows the same total.
+    const discounts = discount > 0 ? [{ coupon: (await stripe.coupons.create({ amount_off: Math.round(discount * 100), currency, duration: 'once', name: `Code ${coupon.code}`, max_redemptions: 1 })).id }] : undefined;
     session = await stripe.checkout.sessions.create({
       mode: 'payment',
       customer_email: customer.email,
@@ -125,7 +129,7 @@ router.post('/', requireCustomer, async (req, res) => {
       line_items: [
         ...items.map((i) => ({
           quantity: i.qty,
-          price_data: { currency, unit_amount: Math.round(i.price * 100), product_data: { name: i.color ? `${i.name} (${i.color})` : i.name, ...imageFor(i.image) } },
+          price_data: { currency, unit_amount: Math.round(i.price * 100), product_data: { name: [i.color, i.size].filter(Boolean).length ? `${i.name} (${[i.color, i.size].filter(Boolean).join(' / ')})` : i.name, ...imageFor(i.image) } },
         })),
         ...(shippingFee > 0
           ? [{ quantity: 1, price_data: { currency, unit_amount: Math.round(shippingFee * 100), product_data: { name: 'Shipping' } } }]
@@ -134,6 +138,7 @@ router.post('/', requireCustomer, async (req, res) => {
       success_url: `${clientUrl}/order/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${clientUrl}/order/cancel?order=${encodeURIComponent(order.orderNumber)}`,
       expires_at: Math.floor(Date.now() / 1000) + 60 * 60,
+      ...(discounts ? { discounts } : {}),
     });
   } catch (err) {
     await markOrderCancelled(order.id, `Stripe error: ${err.message}`);

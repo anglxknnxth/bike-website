@@ -4,7 +4,15 @@ import toast from 'react-hot-toast';
 const CART_KEY = 'padyak_cart';
 const CartContext = createContext(null);
 
-const lineKey = (productId, color) => `${productId}|${color || ''}`;
+export const variantText = (v) => [v?.color, v?.size].filter(Boolean).join(' / ');
+
+/** Picks the variant for an "add to cart": an explicit variant, a color name (older callers) or the only variant. */
+function resolveVariant(product, variantOrColor) {
+  const vs = product.variants || [];
+  if (variantOrColor && typeof variantOrColor === 'object') return variantOrColor;
+  if (typeof variantOrColor === 'string' && variantOrColor) return vs.find((v) => v.color === variantOrColor) || null;
+  return vs.length === 1 ? vs[0] : vs.find((v) => v.stock > 0) || vs[0] || null;
+}
 
 function loadCart() {
   try {
@@ -31,39 +39,45 @@ export function CartProvider({ children }) {
   }, []);
 
   const value = useMemo(() => {
-    const qtyOfProduct = (productId) => items.filter((i) => i.productId === productId).reduce((s, i) => s + i.qty, 0);
+    const qtyInCart = (key) => items.filter((i) => i.key === key).reduce((s, i) => s + i.qty, 0);
 
-    const add = (product, qty = 1, color = '', { silent = false, openDrawer = true } = {}) => {
-      const inCart = qtyOfProduct(product.id);
-      const allowed = Math.max(0, Math.min(qty, product.stock - inCart));
+    /** add(product, qty, variant | colorName, options) */
+    const add = (product, qty = 1, variantOrColor = null, { silent = false, openDrawer = true } = {}) => {
+      const v = resolveVariant(product, variantOrColor);
+      const stock = v ? v.stock : product.stock;
+      const key = `${product.id}|${v?.id || ''}`;
+      const allowed = Math.max(0, Math.min(qty, stock - qtyInCart(key)));
       if (allowed <= 0) {
-        toast.error(product.stock > 0 ? `You already have all ${product.stock} in your cart` : 'Sold out');
+        toast.error(stock > 0 ? `You already have all ${stock} in your bag` : 'Sold out');
         return false;
       }
-      const key = lineKey(product.id, color);
       setItems((prev) => {
         const existing = prev.find((i) => i.key === key);
-        if (existing) return prev.map((i) => (i.key === key ? { ...i, qty: i.qty + allowed, stock: product.stock, price: product.price } : i));
+        if (existing) return prev.map((i) => (i.key === key ? { ...i, qty: i.qty + allowed, stock, price: product.price } : i));
         return [
           ...prev,
-          { key, productId: product.id, slug: product.slug, name: product.name, price: product.price, image: product.images?.[0] || '', color, qty: allowed, stock: product.stock },
+          {
+            key,
+            productId: product.id,
+            variantId: v?.id || '',
+            slug: product.slug,
+            name: product.name,
+            price: product.price,
+            image: product.images?.[0] || '',
+            color: v?.color || '',
+            size: v?.size || '',
+            qty: allowed,
+            stock,
+          },
         ];
       });
-      if (!silent) toast.success(`Added to cart: ${product.name}`);
+      if (!silent) toast.success(`Added to bag: ${product.name}${variantText(v) ? ` (${variantText(v)})` : ''}`);
       if (openDrawer) setDrawerOpen(true);
       return true;
     };
 
     const setQty = (key, qty) =>
-      setItems((prev) =>
-        prev
-          .map((i) => {
-            if (i.key !== key) return i;
-            const others = prev.filter((x) => x.productId === i.productId && x.key !== key).reduce((s, x) => s + x.qty, 0);
-            return { ...i, qty: Math.max(0, Math.min(qty, (i.stock ?? 99) - others)) };
-          })
-          .filter((i) => i.qty > 0),
-      );
+      setItems((prev) => prev.map((i) => (i.key === key ? { ...i, qty: Math.max(0, Math.min(qty, i.stock ?? 99)) } : i)).filter((i) => i.qty > 0));
 
     const remove = (key) => setItems((prev) => prev.filter((i) => i.key !== key));
     const clear = () => setItems([]);
@@ -72,6 +86,7 @@ export function CartProvider({ children }) {
       items,
       count: items.reduce((s, i) => s + i.qty, 0),
       subtotal: items.reduce((s, i) => s + i.price * i.qty, 0),
+      qtyInCart,
       add,
       setQty,
       remove,
